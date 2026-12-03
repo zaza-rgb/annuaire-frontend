@@ -5,11 +5,11 @@ import api from '../../api';
 
 
 // Gestion des catégories, pays et langues (lignes 39 à 41) : une seule page, choisie par la prop `kind`.
-// Routes API : GET /{kind} (public, noms dans la langue demandée),
+// Routes API : GET /admin/{categories|countries} (avec les traductions fr, en et pt), GET /languages (public),
 //              POST /admin/{kind}, PUT /admin/{kind}/{id}, DELETE /admin/{kind}/{id}.
 //
-// À CONFIRMER au premier test : la forme exacte du corps envoyé (fonction buildPayload ci-dessous).
-// Hypothèse : { code, translations: { fr, en, pt } } pour catégories et pays, { code, name } pour les langues.
+// Corps envoyé (fonction buildPayload ci-dessous) :
+// { code, translations: { fr, en, pt } } pour catégories et pays, { code, name } pour les langues.
 
 const LANGS = ['fr', 'en', 'pt'];
 
@@ -67,19 +67,18 @@ export default function AdminCatalog({ kind }) {
     setError('');
     try {
       if (cfg.translated) {
-        // La liste publique renvoie le nom dans la langue demandée : une requête par langue pour récupérer les trois traductions.
-        const lists = await Promise.all(
-          LANGS.map((lng) => api.get(`/${kind}`, { headers: { 'Accept-Language': lng }, params: { per_page: 100 } }).then(unwrap))
+        // Liste admin : une seule requête, chaque élément contient ses traductions (translations[].language.code et name)
+        const list = await api.get(`/admin/${kind}`).then(unwrap);
+        setRows(
+          list.map((it) => {
+            const names = {};
+            (it.translations || []).forEach((tr) => {
+              const code = tr.language?.code;
+              if (code) names[code] = tr.name;
+            });
+            return { id: it.id, code: it.code, names };
+          })
         );
-        const map = new Map();
-        lists.forEach((list, i) => {
-          list.forEach((it) => {
-            const row = map.get(it.id) || { id: it.id, code: it.code, names: {} };
-            row.names[LANGS[i]] = it.name;
-            map.set(it.id, row);
-          });
-        });
-        setRows([...map.values()]);
       } else {
         const list = await api.get(`/${kind}`).then(unwrap);
         setRows(list.map((it) => ({ id: it.id, code: it.code, name: it.name })));

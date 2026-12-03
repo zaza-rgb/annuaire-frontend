@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BadgeCheck, Flag, Globe, Image as ImageIcon, Languages, LayoutDashboard, Star, Store, Tags, Users } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, CalendarDays, Flag, Globe, Image as ImageIcon, Languages, LayoutDashboard, LogOut, Star, Store, Tags, Users } from 'lucide-react';
 
 
 const ITEMS = [
   { to: '/admin', end: true, icon: LayoutDashboard, key: 'dashboard' },
   { to: '/admin/businesses', icon: Store, key: 'businesses' },
+  { to: '/admin/events', icon: CalendarDays, key: 'events' },
   { to: '/admin/reviews', icon: Star, key: 'reviews' },
   { to: '/admin/photos', icon: ImageIcon, key: 'photos' },
   { to: '/admin/reports', icon: Flag, key: 'reports' },
@@ -28,6 +29,12 @@ export default function AdminLayout() {
     return () => document.body.classList.remove('is-admin');
   }, []);
 
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.assign('/login');
+  };
+
   return (
     <div className="admin-shell">
       <aside className="admin-side">
@@ -39,6 +46,14 @@ export default function AdminLayout() {
             </NavLink>
           ))}
         </nav>
+        <div className="admin-side-foot">
+          <Link className="admin-link" to="/">
+            <ArrowLeft size={18} aria-hidden="true" /> {t('admin.nav.backToSite', 'Retour au site')}
+          </Link>
+          <button type="button" className="admin-link admin-link-btn" onClick={logout}>
+            <LogOut size={18} aria-hidden="true" /> {t('admin.nav.logout', 'Déconnexion')}
+          </button>
+        </div>
       </aside>
       <main className="admin-main">
         <Outlet />

@@ -9,11 +9,10 @@
     "profile": "My profile",
     "logout": "Log out",
     "login": "Log in",
-    "signup": "Create an account",
+    "signup": "Sign up",
     "admin": "Administration",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "merchant": "Merchant area",
     "events": "Events",
     "organizer": "My organized events",
     "guide": "User guide",
@@ -25,7 +24,7 @@
     "heroA": "Discover the",
     "heroB": "events",
     "heroC": "of the African community",
-    "lead": "Parties, gatherings, services, sports: find your community close to home.",
+    "lead": "Parties, meetups, worship, sports: find your community near you.",
     "explore": "Explore events",
     "searchPlaceholder": "Search for an event…",
     "cityPlaceholder": "City",
@@ -39,7 +38,7 @@
     "nearMeOn": "Near me: on",
     "radius": "Search radius",
     "geoUnavailable": "Geolocation is not available in this browser.",
-    "geoDenied": "Unable to get your position. Allow location access in your browser.",
+    "geoDenied": "Unable to get your location. Allow location access in your browser.",
     "upcoming": "Upcoming events",
     "viewAll": "View all",
     "searching": "Searching…",
@@ -52,13 +51,13 @@
     "placesLeft": "{{n}} place(s) left",
     "full": "Full",
     "see": "View",
-    "register": "Register"
+    "register": "Sign up"
   },
   "home": {
     "eyebrow": "The Afro directory of Brazil",
     "titleLine": "Experience the richness",
     "titleAccent": "of Africa in Brazil.",
-    "intro": "African and Afro-descendant restaurants, shops, hair salons and tailoring workshops. Lively places, and encounters that start close to you.",
+    "intro": "African and Afro-descendant restaurants, shops, hair salons and tailoring workshops. Lively places, and meetups that start close to home.",
     "searchPlaceholder": "A restaurant, a shop, a neighborhood…",
     "searchAria": "Search for a business",
     "card1Title": "Interactive map",
@@ -66,10 +65,10 @@
     "card2Title": "Moderated reviews",
     "card2Text": "Reliable, verified listings",
     "card3Title": "Direct messaging",
-    "card3Text": "Message the business in one click",
+    "card3Text": "Write to the business in one click",
     "scrollCue": "See more",
     "universEyebrow": "Browse by category",
-    "universTitle": "Everything that makes Africa vibrate, close to home.",
+    "universTitle": "Everything that makes Africa vibrate, near you.",
     "discoverTitle": "Discover",
     "discoverText": "A directory by city, category and country of origin, with photos, opening hours and reviews.",
     "connectTitle": "Connect",
@@ -82,7 +81,7 @@
     "storyCta": "Present my business"
   },
   "footer": {
-    "tagline": "The best Afro places, within reach of your neighborhood.",
+    "tagline": "The best Afro addresses, within reach of your neighborhood.",
     "bridge": "A bridge between Africa and Brazil.",
     "categories": "Restaurants · Shops · Hair · Tailoring",
     "copyright": "© {{year}} afroponte. All rights reserved.",
@@ -102,11 +101,11 @@
   "univers": {
     "restaurants": {
       "title": "Restaurants",
-      "text": "Flavors of Africa, from maffé to thieboudienne."
+      "text": "The flavors of Africa, from maafe to thieboudienne."
     },
     "shops": {
       "title": "Shops",
-      "text": "Fabrics, spices, products from home and fashion."
+      "text": "Fabrics, spices, local products and fashion."
     },
     "beauty": {
       "title": "Hair and beauty",
@@ -114,7 +113,7 @@
     },
     "craft": {
       "title": "Tailoring and crafts",
-      "text": "Wax prints, made-to-measure and workshop know-how."
+      "text": "Wax, custom-made and workshop know-how."
     }
   },
   "band": {
@@ -131,15 +130,17 @@
   "auth": {
     "login": {
       "eyebrow": "Good to see you again",
-      "title": "Step back into the circle.",
+      "title": "Find the circle again.",
       "lead": "Log in to find your favorites and your conversations.",
       "email": "Email address",
       "emailPlaceholder": "you@example.com",
       "password": "Password",
       "submit": "Log in",
-      "submitting": "Logging in...",
+      "submitting": "Logging in…",
       "noAccount": "No account yet?",
-      "createAccount": "Create an account"
+      "createAccount": "Create an account",
+      "pending": "Your account is awaiting approval by an administrator. You will be able to log in as soon as it is approved.",
+      "suspended": "This account is suspended. Contact us if you think this is a mistake."
     },
     "register": {
       "eyebrow": "Join the network",
@@ -153,9 +154,15 @@
       "language": "Preferred language",
       "accountType": "I am",
       "typeUser": "An individual",
-      "typeMerchant": "A business owner",
+      "typeMerchant": "A merchant",
+      "typeOrganizer": "Event organizer",
+      "organizerNote": "Organizer accounts are approved by an administrator before they can create events.",
+      "pendingEyebrow": "Organizer account",
+      "pendingTitle": "Account created, awaiting approval",
+      "pendingText": "An administrator must approve your account before you can create events. You will be able to log in as soon as it is done.",
+      "pendingLogin": "Go to login",
       "submit": "Create my account",
-      "submitting": "Sending...",
+      "submitting": "Sending…",
       "already": "Already registered?",
       "login": "Log in",
       "languagesError": "Unable to load languages. Check that the API is running."
@@ -170,7 +177,7 @@
     "phone": "Phone",
     "language": "Preferred language",
     "save": "Save",
-    "saving": "Saving...",
+    "saving": "Saving…",
     "saved": "Profile saved.",
     "saveError": "Unable to save. Please try again.",
     "accountInfo": "Account information",
@@ -185,7 +192,8 @@
   },
   "roles": {
     "user": "Individual",
-    "merchant": "Business owner",
+    "merchant": "Merchant",
+    "organizer": "Organizer",
     "admin": "Administrator"
   },
   "status": {
@@ -199,8 +207,8 @@
     "notFound": "This listing could not be found.",
     "loadError": "Unable to load the listing.",
     "call": "Call",
-    "fallbackCountry": "Africa & diaspora",
-    "artNote": "A place worth discovering",
+    "fallbackCountry": "Africa and diaspora",
+    "artNote": "A place to discover",
     "contact": "Contact details",
     "origin": "Country of origin",
     "languages": "Languages",
@@ -222,25 +230,15 @@
     "sat": "Saturday",
     "sun": "Sunday"
   },
-  "reviews": {
-    "title": "Reviews",
-    "loading": "Loading…",
-    "loadError": "Unable to load reviews.",
-    "empty": "No reviews yet.",
-    "write": "Write a review",
-    "rating": "Rating",
-    "comment": "Comment",
-    "date": "{{date}} by {{author}}"
-  },
   "map": {
     "you_are_here": "You are here",
     "view_business": "View listing",
-    "not_located": "{{n}} business(es) without a location are not shown on the map."
+    "not_located": "{{n}} business(es) without a position are not shown on the map."
   },
   "explore": {
     "eyebrow": "The directory",
-    "title": "Explore places",
-    "lead": "Independent places, selected for their Afro roots.",
+    "title": "Explore addresses",
+    "lead": "Independent places, chosen for their Afro roots.",
     "search": "Search",
     "searchPlaceholder": "Name, activity, neighborhood…",
     "city": "City",
@@ -255,11 +253,11 @@
     "radiusLabel": "Search radius",
     "radiusOption": "Within {{km}} km",
     "geoUnavailable": "Geolocation is not available in this browser.",
-    "geoDenied": "Unable to get your position. Allow location access in your browser.",
+    "geoDenied": "Unable to get your location. Allow location access in your browser.",
     "loadError": "Unable to load businesses. Check that the API is running.",
     "searching": "Searching…",
-    "found_one": "{{count}} place found",
-    "found_other": "{{count}} places found",
+    "found_one": "{{count}} address found",
+    "found_other": "{{count}} addresses found",
     "noResults": "No results. Try another search.",
     "mapLimit": "The first {{n}} businesses are shown. Refine your search to see the others.",
     "previous": "← Previous",
@@ -268,7 +266,7 @@
   },
   "card": {
     "discover": "Discover",
-    "noReviews": "No reviews yet",
+    "noReviews": "No reviews",
     "reviews_one": "{{count}} review",
     "reviews_other": "{{count}} reviews",
     "distance": "{{km}} km away"
@@ -278,15 +276,15 @@
     "text": "This page does not exist or has been moved."
   },
   "favorites": {
-    "title": "My favourites",
-    "count_one": "{{count}} favourite",
-    "count_other": "{{count}} favourites",
-    "emptyTitle": "No favourites yet",
+    "title": "My favorites",
+    "count_one": "{{count}} favorite",
+    "count_other": "{{count}} favorites",
+    "emptyTitle": "No favorites yet",
     "emptyText": "Tap the heart on a listing to find it here later.",
     "explore": "Explore businesses",
-    "add": "Add to favourites",
-    "remove": "Remove from favourites",
-    "loadError": "Your favourites could not be loaded. Try again in a moment.",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "loadError": "Your favorites could not be loaded. Try again in a moment.",
     "prev": "Previous",
     "next": "Next",
     "page": "Page {{current}} of {{last}}"
@@ -298,9 +296,9 @@
     "comment": "Your comment (optional)",
     "commentPlaceholder": "What you liked, what could be better…",
     "submit": "Send my review",
-    "sent": "Thank you! Your review will appear once it has been approved.",
+    "sent": "Thank you! Your review will appear once approved.",
     "chooseRating": "Choose a rating from 1 to 5.",
-    "already": "You have already reviewed this business.",
+    "already": "You have already left a review for this business.",
     "own": "You cannot rate your own listing.",
     "loginRequired": "Log in to leave a review.",
     "login": "Log in",
@@ -309,7 +307,7 @@
   "messages": {
     "title": "Messages",
     "empty": "No conversations",
-    "emptyText": "Open a business page and choose “Send a message” to write to them.",
+    "emptyText": "Open a business listing and choose “Send a message” to write to it.",
     "select": "Choose a conversation to read its messages.",
     "noMessages": "No messages yet. Write the first one.",
     "placeholder": "Write a message…",
@@ -320,13 +318,13 @@
     "loadError": "Messages could not be loaded. Try again in a moment.",
     "sendError": "The message could not be sent. Check its content and try again.",
     "contact": "Send a message",
-    "contactNoOwner": "This business has no registered owner yet.",
+    "contactNoOwner": "This business does not have a registered owner yet.",
     "contactOwn": "This is your own listing."
   },
   "forbidden": {
     "title": "Access denied",
     "code": "Error 403",
-    "text": "You don't have permission to view this page.",
+    "text": "You do not have permission to view this page.",
     "home": "Back to home",
     "back": "Previous page"
   },
@@ -342,7 +340,10 @@
       "users": "Accounts",
       "categories": "Categories",
       "countries": "Countries",
-      "languages": "Languages"
+      "languages": "Languages",
+      "events": "Events",
+      "backToSite": "Back to site",
+      "logout": "Log out"
     },
     "actionError": "The action failed. Please try again.",
     "dashboard": {
@@ -353,11 +354,12 @@
     "page": "Page {{current}} of {{last}}",
     "queue": {
       "title": {
-        "businesses": "Listings to approve",
+        "businesses": "Listings",
         "reviews": "Reviews to moderate",
         "photos": "Photos to moderate",
         "reports": "Reports",
-        "claims": "Claims"
+        "claims": "Claims",
+        "events": "Events"
       },
       "approve": "Approve",
       "reject": "Reject",
@@ -367,12 +369,16 @@
       "by": "Author",
       "on": "Listing",
       "owner": "Owner",
-      "proposer": "Suggested by",
+      "proposer": "Proposed by",
       "empty": "Nothing to process right now.",
       "filter": "Status",
       "loadError": "Unable to load the list.",
       "noText": "(no text)",
-      "photoAlt": "Uploaded photo"
+      "photoAlt": "Uploaded photo",
+      "organizer": "Organizer",
+      "dates": "Dates",
+      "capacity": "Capacity",
+      "newPhoto": "New photo to review"
     },
     "catalog": {
       "title": {
@@ -387,14 +393,15 @@
       "cancel": "Cancel",
       "code": "Code",
       "name": "Name",
-      "confirm": "Delete \"{{name}}\"?",
-      "empty": "Nothing here yet.",
-      "loadError": "Could not load the list.",
+      "confirm": "Delete “{{name}}”?",
+      "empty": "No items yet.",
+      "loadError": "Unable to load the list.",
       "error": "The operation failed."
     },
     "roles": {
       "user": "Individual",
       "merchant": "Merchant",
+      "organizer": "Organizer",
       "admin": "Administrator"
     },
     "stats": {
@@ -414,6 +421,7 @@
       "messages": "Messages",
       "user": "Individuals",
       "merchant": "Merchants",
+      "organizer": "Organizers",
       "admin": "Administrators"
     },
     "status": {
@@ -424,7 +432,10 @@
       "resolved": "Resolved",
       "dismissed": "Dismissed",
       "active": "Active",
-      "suspended": "Suspended"
+      "suspended": "Suspended",
+      "all": "All statuses",
+      "new_photos": "New photos to review",
+      "cancelled": "Cancelled"
     },
     "users": {
       "title": "Accounts",
@@ -434,12 +445,14 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "created": "Joined",
+      "created": "Registered",
       "suspend": "Suspend",
       "reactivate": "Reactivate",
       "confirmSuspend": "Suspend this account? The user will be logged out.",
       "self": "Your account",
-      "locked": "Protected administrator account"
+      "locked": "Protected administrator account",
+      "pendingOrganizers": "Pending organizers",
+      "confirmReject": "Reject this account? The person will not be able to log in."
     }
   },
   "pages": {
@@ -454,19 +467,19 @@
       "sections": [
         {
           "h": "Our mission",
-          "p": "To make African and Afro-descendant businesses in Brazil easier to find, and to connect the people who run them with the people looking for them: tourists, students, migrants, business travelers and families."
+          "p": "To make African and Afro-descendant businesses in Brazil visible, and to help the people who run them meet the people looking for them: tourists, students, migrants, business people, families."
         },
         {
           "h": "What you can do",
-          "p": "Search for a business by city, category or country of origin, see it on the map, save favorites, leave a review, and write directly to a merchant from the app, without going through WhatsApp."
+          "p": "Search for a business by city, category or country of origin, see it on the map, save your favorites, leave a review, and write directly to a merchant from the app, without going through WhatsApp."
         },
         {
           "h": "For merchants",
-          "p": "Listing your business is free. Every listing is checked before it is published, and reviews and photos are moderated to keep the directory reliable."
+          "p": "Presenting your business is free. Every listing is checked before it is published, and reviews and photos are moderated to keep the directory reliable."
         },
         {
           "h": "A community",
-          "p": "AfroPonte grows with its users: suggest a business that is missing, report wrong information, share your experience."
+          "p": "AfroPonte grows with its users: suggest a business that is missing, report incorrect information, share your experience."
         },
         {
           "h": "Three languages",
@@ -480,7 +493,7 @@
       "sections": [
         {
           "h": "For users",
-          "p": "To contact a merchant, use the in-app messaging from their listing."
+          "p": "To contact a merchant, use the app’s messaging from their listing."
         },
         {
           "h": "For merchants",
@@ -488,17 +501,17 @@
         },
         {
           "h": "Report a problem",
-          "p": "An incorrect listing or inappropriate content? Use the report button, or write to us and tell us which page it is on."
+          "p": "An incorrect listing or inappropriate content? Use the report button, or write to us stating the page concerned."
         }
       ]
     },
     "privacy": {
       "title": "Privacy policy",
-      "intro": "This page explains what data AfroPonte collects, why, and what your rights are, in line with Brazil’s General Data Protection Law (LGPD, Law No. 13,709/2018).",
+      "intro": "This page explains what data AfroPonte collects, why, and what your rights are, in accordance with the Brazilian data protection law (LGPD, Law No. 13,709/2018).",
       "sections": [
         {
           "h": "Data we collect",
-          "p": "Account: name, email address, password (encrypted), phone number (optional), language and account type. Activity: favorites, reviews, photos and messages exchanged in the app. Location: only if you use “Near me”, to calculate nearby businesses."
+          "p": "Account: name, email address, password (encrypted), phone (optional), language and account type. Usage: favorites, reviews, photos and messages exchanged in the app. Location: only if you use “Near me”, to calculate nearby businesses."
         },
         {
           "h": "Why we use it",
@@ -506,57 +519,57 @@
         },
         {
           "h": "Your messages",
-          "p": "Conversations are private. Only reported conversations may be reviewed by the moderation team, to handle the report."
+          "p": "Conversations are private. Only reported conversations may be viewed by the moderation team, to handle the report."
         },
         {
-          "h": "Sharing",
-          "p": "Your data is only shared with the technical providers needed to run the site (hosting, sending emails), or when the law requires it. Reviews and photos you publish are visible to other visitors."
+          "h": "Data sharing",
+          "p": "Your data is only shared with the technical providers needed to run the site (hosting, email sending), or if the law requires it. The reviews and photos you publish are visible to other visitors."
         },
         {
           "h": "Storage on your device",
-          "p": "The site saves your language and your login session in your browser. At this time, it does not use advertising cookies."
+          "p": "The site saves your language and your login session in your browser. To date, it does not use advertising cookies."
         },
         {
-          "h": "Retention",
-          "p": "Your data is kept as long as your account is active. You can ask for your account and data to be deleted at any time."
+          "h": "Retention period",
+          "p": "Your data is kept as long as your account is active. You can ask for your account and your data to be deleted at any time."
         },
         {
           "h": "Your rights",
-          "p": "You can request access, correction, export or deletion of your data, and withdraw your consent. Write to {{email}}."
+          "p": "You can ask for access, correction, export or deletion of your data, and withdraw your consent. Write to {{email}}."
         }
       ]
     },
     "terms": {
       "title": "Terms of use",
-      "intro": "By using AfroPonte, you agree to the rules below.",
+      "intro": "By using AfroPonte, you accept the rules below.",
       "sections": [
         {
           "h": "The service",
-          "p": "AfroPonte is a free directory of African businesses in Brazil, with built-in messaging. We do not sell any product or service ourselves."
+          "p": "AfroPonte is a free directory of African businesses in Brazil, with built-in messaging. We do not sell any products or services ourselves."
         },
         {
           "h": "Your account",
-          "p": "You are responsible for your account and for keeping your password confidential. Give accurate information. An account may be suspended in case of abuse."
+          "p": "You are responsible for your account and for keeping your password confidential. Provide accurate information. An account may be suspended in case of abuse."
         },
         {
           "h": "Merchant listings",
-          "p": "Merchants are responsible for the accuracy of their information (address, opening hours, prices). Each listing is approved by the team before publication, and may be refused or removed if it is false or misleading."
+          "p": "Merchants are responsible for the accuracy of their information (address, opening hours, prices). Every listing is approved by the team before publication, and may be rejected or removed if it is false or misleading."
         },
         {
           "h": "Reviews, photos and messages",
-          "p": "Only post honest content that belongs to you and respects others. Insults, harassment, discrimination, illegal content, fake reviews and spam are forbidden. Content may be moderated or removed."
+          "p": "Only publish content that is honest, that belongs to you and that respects others. Prohibited: insults, harassment, discrimination, illegal content, fake reviews and spam. Content may be moderated or removed."
         },
         {
           "h": "Reports",
-          "p": "You can report a listing, a review, a photo or a message. The team reviews them and may suspend the accounts involved."
+          "p": "You can report a listing, a review, a photo or a message. The team reviews them and may suspend the accounts concerned."
         },
         {
           "h": "Liability",
-          "p": "Listing information comes from merchants and users: we cannot guarantee that it is always accurate. Exchanges and purchases between users and merchants are made at their own responsibility."
+          "p": "The information in listings comes from merchants and users: we cannot guarantee that it is always accurate. Exchanges and purchases between users and merchants are made under their sole responsibility."
         },
         {
           "h": "Changes",
-          "p": "We may change these terms. The update date is shown at the bottom of the page."
+          "p": "We may change these terms. The update date appears at the bottom of the page."
         }
       ]
     },
@@ -574,7 +587,7 @@
         },
         {
           "h": "Intellectual property",
-          "p": "The AfroPonte name, logo, site design and texts are protected. Photos and texts published by users and merchants remain their property; by publishing them, they allow AfroPonte to display them on the site."
+          "p": "The AfroPonte brand, the logo, the site design and its texts are protected. Photos and texts published by users and merchants remain their property; by publishing them, they allow AfroPonte to display them on the site."
         },
         {
           "h": "Personal data",
@@ -582,27 +595,28 @@
         },
         {
           "h": "Report content",
-          "p": "To report unlawful content, use the report button or write to {{email}}."
+          "p": "To report illegal content, use the report button or write to {{email}}."
         }
       ]
     }
   },
   "merchant": {
     "nav": {
-      "dashboard": "My businesses",
-      "add": "Add a business",
+      "dashboard": "Dashboard",
+      "add": "List a business",
       "messages": "Messages",
       "menu": "Merchant area menu",
       "role": "Merchant",
       "soon": "Soon",
-      "backSite": "Back to site",
+      "backSite": "Back to the site",
       "logout": "Log out",
       "business": "My business",
       "photos": "Photo gallery",
       "reviews": "My reviews",
       "stats": "Statistics",
       "notifications": "Notifications",
-      "settings": "Settings"
+      "settings": "Settings",
+      "register": "Register my business"
     },
     "status": {
       "all": "All",
@@ -613,13 +627,13 @@
     "dashboard": {
       "title": "My businesses",
       "subtitle": "Manage your listings, opening hours and photos.",
-      "add": "Register my business",
+      "add": "List my business",
       "loading": "Loading…",
-      "loadError": "Could not load your listings.",
-      "emptyTitle": "You have no business yet",
-      "emptyText": "Register your restaurant, shop or salon so the community can find you.",
+      "loadError": "Unable to load your listings.",
+      "emptyTitle": "You don’t have a business yet",
+      "emptyText": "List your restaurant, shop or salon to be found by the community.",
       "emptyFilter": "No listing in this category.",
-      "pendingNote": "Your listing is being reviewed by our team. It will be visible once approved.",
+      "pendingNote": "Your listing is being reviewed by the team. It will be visible as soon as it is approved.",
       "rejectedNote": "Your listing was rejected. Edit it, then contact us if needed.",
       "edit": "Edit",
       "reviews": "Reviews",
@@ -627,7 +641,7 @@
     },
     "form": {
       "eyebrow": "New business",
-      "title": "Register my business",
+      "title": "List my business",
       "intro": "Fill in the basic information. Spoken languages and opening hours are set afterwards on the edit page.",
       "name": "Business name",
       "category": "Category",
@@ -637,56 +651,57 @@
       "address": "Address",
       "description": "Description",
       "pricing": "Prices",
-      "pricingPlaceholder": "E.g. dish of the day R$25, haircut R$40",
+      "pricingPlaceholder": "E.g.: daily special R$ 25, haircut R$ 40",
       "mapTitle": "Position on the map",
       "mapHint": "Click on the map to place your business (optional).",
       "choose": "Choose…",
-      "submit": "Submit for approval",
+      "submit": "Send for approval",
       "submitting": "Sending…",
-      "loadError": "Could not load the lists.",
+      "loadError": "Unable to load the lists.",
       "error": "Something went wrong. Check the fields and try again.",
-      "forbidden": "Your account is not allowed to register a business.",
-      "geoError": "Could not get your position.",
+      "forbidden": "Your account is not allowed to list a business.",
+      "geoError": "Unable to get your position.",
       "useMyPosition": "Use my position",
-      "clearPosition": "Clear position"
+      "clearPosition": "Clear position",
+      "alreadyHasOne": "You already have a registered business. A merchant account can only have one."
     },
     "edit": {
       "eyebrow": "Edit my listing",
       "notFound": "Listing not found.",
       "forbidden": "You do not have access to this listing.",
-      "loadError": "Could not load the listing.",
+      "loadError": "Unable to load the listing.",
       "back": "Back",
       "viewPublic": "View public page",
-      "created": "Listing created. It will be visible once approved by our team.",
+      "created": "Listing created. It will be visible after approval by the team.",
       "infoTitle": "Information and languages",
       "fixedNote": "The name, category, city and address cannot be changed here.",
       "languagesTitle": "Spoken languages",
       "save": "Save",
       "saving": "Saving…",
       "saved": "Changes saved.",
-      "saveError": "Could not save. Please try again.",
+      "saveError": "Unable to save. Try again.",
       "hoursTitle": "Opening hours",
-      "hoursHint": "Add one or more time slots per day. A day without slots is closed.",
+      "hoursHint": "Add one or more time slots per day. A day without a slot is closed.",
       "closed": "Closed",
-      "opens": "Opens",
-      "closes": "Closes",
+      "opens": "Opening",
+      "closes": "Closing",
       "addSlot": "Add a slot",
       "removeSlot": "Remove",
-      "saveHours": "Save hours",
-      "hoursSaved": "Hours saved.",
-      "hoursIncomplete": "Each slot needs an opening and a closing time.",
+      "saveHours": "Save opening hours",
+      "hoursSaved": "Opening hours saved.",
+      "hoursIncomplete": "Each slot must have an opening and a closing time.",
       "hoursOrder": "The closing time must be after the opening time.",
       "hoursOverlap": "Two slots on the same day overlap.",
       "photosTitle": "Photos",
-      "photosLocked": "You will be able to add photos once your listing is approved.",
-      "photosHint": "JPG, PNG or WebP, 4 MB maximum.",
-      "noPhotos": "No published photo yet.",
+      "photosLocked": "You will be able to add photos as soon as your listing is approved.",
+      "photosHint": "JPG, PNG or WebP formats, 4 MB maximum.",
+      "noPhotos": "No photo published yet.",
       "upload": "Add a photo",
       "uploading": "Uploading…",
       "uploaded": "Photo sent. It will appear after approval.",
-      "photoType": "Unsupported format (JPG, PNG or WebP only).",
-      "photoTooBig": "The photo is larger than 4 MB.",
-      "photoError": "Could not upload the photo."
+      "photoType": "Format not accepted (JPG, PNG or WebP only).",
+      "photoTooBig": "The photo exceeds 4 MB.",
+      "photoError": "Unable to upload the photo."
     },
     "dash": {
       "hello": "Hello {{name}}!",
@@ -701,13 +716,37 @@
       "reviews": "Reviews received",
       "average": "Average rating",
       "messages": "Messages"
+    },
+    "home": {
+      "pageTitle": "Dashboard",
+      "hello": "Hello",
+      "subtitle": "Here is an overview of your activity today.",
+      "ctaView": "View my business",
+      "ctaComplete": "Complete my listing",
+      "ctaRegister": "Register my business",
+      "ctaEdit": "Edit my listing",
+      "pendingNote": "Your listing is being reviewed by our team. It will be visible as soon as it is approved.",
+      "rejectedNote": "Your listing was rejected. You can register your business again.",
+      "kpiStatus": "Listing status",
+      "kpiReviews": "Reviews received",
+      "kpiRating": "Average rating",
+      "kpiMessages": "Unread messages",
+      "chartTitle": "Your reviews over time",
+      "chartRange": "Last 6 months",
+      "latestTitle": "Latest reviews",
+      "seeAll": "See all",
+      "noReviews": "No reviews yet.",
+      "anonymous": "User",
+      "lockedText": "Your customers' reviews will appear here once your listing is approved.",
+      "noBusinessText": "Register your business to appear in the directory.",
+      "loadError": "Could not load the dashboard."
     }
   },
   "guide": {
     "badge": "User guide",
     "titlePre": "How to use ",
     "titlePost": "?",
-    "intro": "Follow this guide step by step to easily discover African restaurants, shops and services near you.",
+    "intro": "Follow this step-by-step guide to easily discover African restaurants, shops and services near you.",
     "heroAlt": "A person browsing AfroPonte on their phone",
     "stepsLabel": "Guide steps",
     "stepLabel": "Step {{n}}",
@@ -722,30 +761,200 @@
         "title": "Open the site",
         "short": "Open AfroPonte from your browser.",
         "alt": "AfroPonte home page",
-        "bubble": "1. Click “Explorer”",
+        "bubble": "1. Click on “Explore”",
         "tip": "You can also use the search bar on the home page or the “Near me” button."
       },
       "choose": {
         "title": "Choose a type of business",
-        "short": "Restaurant, shop, hair salon, sewing workshop…",
-        "alt": "Explorer page with the business categories",
+        "short": "Restaurant, shop, hair salon, tailoring workshop…",
+        "alt": "Explore page with business categories",
         "bubble": "2. Choose the type of business",
-        "tip": "Narrow down by city, country of origin, the Map view or “Near me”."
+        "tip": "Narrow it down with the city, the country of origin, the Map view or “Near me”."
       },
       "details": {
-        "title": "See the details",
-        "short": "Opening hours, address, reviews and photos.",
+        "title": "View the details",
+        "short": "Opening hours, address, reviews and photos of the business.",
         "alt": "List of restaurants with the Discover button",
-        "bubble": "3. Click a card to see the details",
-        "tip": "The page shows opening hours, address and community reviews, and you can add the business to your favorites."
+        "bubble": "3. Click on a card to see the details",
+        "tip": "The listing shows opening hours, address and community reviews, and you can add the business to your favorites."
       },
       "account": {
-        "title": "Sign in",
+        "title": "Log in",
         "short": "Create an account to enjoy all the features.",
         "alt": "Account creation form",
-        "bubble": "4. Create your account or sign in",
+        "bubble": "4. Create your account or log in",
         "tip": "With an account: favorites, reviews, messages to merchants and event registration."
       }
     }
+  },
+  "organizer": {
+    "role": "Organizer",
+    "welcome": "Welcome",
+    "nav": {
+      "dashboard": "Dashboard",
+      "events": "My events",
+      "logout": "Log out",
+      "backToSite": "Back to site",
+      "create": "Create event",
+      "participants": "Attendees"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Manage your events and follow attendance"
+    },
+    "stats": {
+      "created": "Events created",
+      "registrations": "Total registrations",
+      "upcoming": "Upcoming events",
+      "pending": "Awaiting approval",
+      "present": "Check-ins recorded",
+      "rate": "Attendance rate",
+      "rateHint": "Check-ins out of registrations, for approved events that have already started"
+    },
+    "status": {
+      "all": "All",
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "seeAll": "See all",
+    "view": "View event",
+    "filter": "Filter by status",
+    "registered": "{{n}} registered",
+    "left": "{{n}} spots left",
+    "empty": "You don’t have any events yet.",
+    "loadError": "Unable to load your events. Please try again.",
+    "prev": "Previous",
+    "next": "Next",
+    "list": {
+      "subtitle": "Track your events, registrations and status.",
+      "updated": "Event updated.",
+      "emptyFilter": "No events with this status."
+    },
+    "form": {
+      "title": "Event title",
+      "titlePlaceholder": "E.g. Afro-Brazilian Festival",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe your event…",
+      "startsAt": "Start",
+      "endsAt": "End",
+      "city": "City",
+      "capacity": "Number of spots",
+      "address": "Address",
+      "category": "Category",
+      "choose": "Choose…",
+      "languages": "Event languages",
+      "location": "Map position (optional)",
+      "locationHint": "It lets people find the event in the “near me” search.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "useMyPosition": "Use my position",
+      "photoSoon": "Event photo: coming soon.",
+      "cancel": "Cancel",
+      "submit": "Create event",
+      "saving": "Sending…",
+      "subtitle": "Share an event with the community",
+      "created": "Event sent. It will be visible once approved by the administrator.",
+      "needLanguage": "Choose at least one language.",
+      "endBeforeStart": "The end must be after the start.",
+      "genericError": "The event could not be saved. Please try again.",
+      "listsError": "Unable to load categories or languages. Please reload the page.",
+      "photo": "Event photo (optional)",
+      "photoHint": "JPG, PNG or WebP, 4 MB maximum.",
+      "photoRemove": "Remove the selected photo",
+      "photoType": "Accepted formats: JPG, PNG or WebP.",
+      "photoSize": "Image too large (4 MB maximum)."
+    },
+    "edit": {
+      "title": "Edit event",
+      "submit": "Save changes",
+      "loading": "Loading…",
+      "notFound": "Event not found.",
+      "back": "Back to my events",
+      "locked": "This event is cancelled or over: it can no longer be edited.",
+      "noChange": "No changes to save.",
+      "reviewHint": "If you change the title, description, city, address or photo, the event will go back to awaiting approval.",
+      "rejectedHint": "This event was rejected: after editing, it will go back to awaiting approval.",
+      "reviewConfirm": "This change puts the event back in awaiting approval: it will no longer be visible to the public until it is approved again. Continue?"
+    },
+    "actions": {
+      "edit": "Edit",
+      "cancel": "Cancel event",
+      "cancelConfirm": "Cancel “{{title}}”? This cannot be undone. Registered attendees are not notified automatically.",
+      "cancelConflict": "This event is already cancelled or over.",
+      "cancelError": "Cancellation failed. Please try again.",
+      "registrations": "Attendees"
+    },
+    "registrations": {
+      "title": "Attendees",
+      "statRegistered": "Registered",
+      "statPresent": "Present",
+      "statWaiting": "Expected",
+      "statCapacity": "Spots",
+      "checkInTitle": "Entrance check-in",
+      "codeLabel": "Entry code",
+      "codePlaceholder": "Entry code (8 characters)",
+      "submit": "Check in",
+      "codeRequired": "Enter an entry code.",
+      "checkedIn": "Check-in recorded.",
+      "checkedInName": "Check-in recorded: {{name}}.",
+      "alreadyChecked": "Check-in already recorded for this code.",
+      "invalidCode": "Invalid code for this event.",
+      "genericError": "Check-in failed. Please try again.",
+      "search": "Search by name or code",
+      "refresh": "Refresh",
+      "empty": "No attendees yet.",
+      "noMatch": "No results.",
+      "present": "Present",
+      "presentAt": "Present at {{time}}",
+      "waiting": "Not arrived yet",
+      "loadError": "Unable to load attendees.",
+      "privacy": "Only the name and entry code are shown (data protection).",
+      "open": "Attendees"
+    },
+    "broadcast": {
+      "title": "Message attendees",
+      "label": "Message to attendees",
+      "placeholder": "Your message to attendees…",
+      "send": "Send to {{n}} attendees",
+      "retryIn": "Try again in {{s}} s",
+      "confirm": "Send this message to {{n}} attendees?",
+      "required": "Write a message before sending.",
+      "invalid": "The message is invalid.",
+      "none": "No attendees to write to yet.",
+      "sent": "Message sent to {{n}} attendees.",
+      "skipped": "{{n}} attendees skipped (blocked).",
+      "tooMany": "Too many messages. Please wait before trying again.",
+      "forbidden": "Sending is not possible for this event.",
+      "conflict": "Sending refused for this event.",
+      "error": "Sending failed. Please try again.",
+      "limit": "Limit: 5 messages per minute and 20 per hour."
+    },
+    "participants": {
+      "title": "Attendees",
+      "subtitle": "View the list of registered attendees and manage check-ins.",
+      "event": "Event",
+      "noEvents": "No approved events yet: registered attendees will appear here.",
+      "export": "Export",
+      "manage": "Check-in and messages",
+      "colName": "Name",
+      "colCode": "Entry code",
+      "colStatus": "Status",
+      "colTime": "Check-in time"
+    }
+  },
+  "editPage": {
+    "title": "Edit my business",
+    "name": "Business name",
+    "category": "Category",
+    "city": "City",
+    "address": "Address",
+    "cancel": "Cancel",
+    "noPhoto": "No photo",
+    "addPhoto": "Add a photo",
+    "photoFormats": "JPG, PNG or WebP, 4 MB max",
+    "photoAfterApproval": "Available once your listing is approved",
+    "photoRejected": "Rejected"
   }
 }

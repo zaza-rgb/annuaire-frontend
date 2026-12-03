@@ -9,16 +9,15 @@
     "profile": "Meu perfil",
     "logout": "Sair",
     "login": "Entrar",
-    "signup": "Criar uma conta",
+    "signup": "Criar conta",
     "admin": "Administração",
-    "menuOpen": "Abrir o menu",
-    "menuClose": "Fechar o menu",
-    "merchant": "Área do comerciante",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu",
     "events": "Eventos",
     "organizer": "Meus eventos organizados",
     "guide": "Guia de uso",
     "dashboard": "Painel",
-    "logoutQuestion": "Deseja sair da conta?"
+    "logoutQuestion": "Deseja sair?"
   },
   "events": {
     "eyebrow": "Encontros",
@@ -27,22 +26,22 @@
     "heroC": "da comunidade africana",
     "lead": "Festas, encontros, cultos, esporte: encontre sua comunidade perto de você.",
     "explore": "Explorar eventos",
-    "searchPlaceholder": "Pesquisar um evento…",
+    "searchPlaceholder": "Buscar um evento…",
     "cityPlaceholder": "Cidade",
     "language": "Idioma",
     "category": "Categoria",
     "allLanguages": "Todos os idiomas",
     "allCategories": "Todas as categorias",
     "date": "Data",
-    "searchBtn": "Pesquisar",
+    "searchBtn": "Buscar",
     "nearMe": "Perto de mim",
     "nearMeOn": "Perto de mim: ativado",
     "radius": "Raio de busca",
     "geoUnavailable": "A geolocalização não está disponível neste navegador.",
-    "geoDenied": "Não foi possível obter sua posição. Permita a localização no navegador.",
+    "geoDenied": "Não foi possível obter sua localização. Permita o acesso à localização no navegador.",
     "upcoming": "Próximos eventos",
     "viewAll": "Ver todos",
-    "searching": "Pesquisando…",
+    "searching": "Buscando…",
     "count_one": "{{count}} evento encontrado",
     "count_other": "{{count}} eventos encontrados",
     "empty": "Nenhum evento. Tente outra busca.",
@@ -50,7 +49,7 @@
     "registered_one": "{{count}} inscrito",
     "registered_other": "{{count}} inscritos",
     "placesLeft": "{{n}} vaga(s) restante(s)",
-    "full": "Esgotado",
+    "full": "Lotado",
     "see": "Ver",
     "register": "Inscrever-se"
   },
@@ -58,35 +57,35 @@
     "eyebrow": "O guia afro do Brasil",
     "titleLine": "Viva a riqueza",
     "titleAccent": "da África no Brasil.",
-    "intro": "Restaurantes, lojas, salões de cabeleireiro e ateliês de costura africanos e afrodescendentes. Lugares cheios de vida e encontros que começam perto de você.",
+    "intro": "Restaurantes, lojas, salões de beleza e ateliês de costura africanos e afrodescendentes. Lugares cheios de vida e encontros que começam perto de você.",
     "searchPlaceholder": "Um restaurante, uma loja, um bairro…",
-    "searchAria": "Pesquisar um negócio",
+    "searchAria": "Buscar um comércio",
     "card1Title": "Mapa interativo",
     "card1Text": "Encontre lugares perto de você",
     "card2Title": "Avaliações moderadas",
     "card2Text": "Fichas confiáveis e verificadas",
     "card3Title": "Mensagens diretas",
-    "card3Text": "Escreva ao negócio com um clique",
+    "card3Text": "Escreva ao comércio com um clique",
     "scrollCue": "Ver mais",
     "universEyebrow": "Navegar por categoria",
-    "universTitle": "Tudo o que faz a África vibrar, perto de casa.",
+    "universTitle": "Tudo o que faz a África vibrar, perto de você.",
     "discoverTitle": "Descobrir",
     "discoverText": "Um guia por cidade, categoria e país de origem, com fotos, horários e avaliações.",
-    "connectTitle": "Conectar",
-    "connectText": "Entre em contato direto com os negócios, guarde seus favoritos e encontre suas conversas.",
+    "connectTitle": "Conversar",
+    "connectText": "Entre em contato direto com os comércios, guarde seus favoritos e reencontre suas conversas.",
     "growTitle": "Crescer",
     "growText": "Fichas gratuitas, perfis vivos e uma moderação que protege a qualidade.",
-    "storyEyebrow": "Um negócio merece ser encontrado",
-    "storyTitle": "O seu saber-fazer tem lugar no mapa.",
-    "storyText": "Crie a sua vitrine e divulgue o seu negócio além do seu bairro.",
-    "storyCta": "Apresentar meu negócio"
+    "storyEyebrow": "Um comércio merece ser encontrado",
+    "storyTitle": "Seu saber-fazer tem lugar no mapa.",
+    "storyText": "Crie sua vitrine e divulgue sua atividade além do seu bairro.",
+    "storyCta": "Apresentar minha atividade"
   },
   "footer": {
     "tagline": "Os melhores endereços afro, ao alcance do seu bairro.",
     "bridge": "Uma ponte entre a África e o Brasil.",
     "categories": "Restaurantes · Lojas · Cabelo · Costura",
     "copyright": "© {{year}} afroponte. Todos os direitos reservados.",
-    "listBusiness": "Cadastrar um negócio",
+    "listBusiness": "Cadastrar um comércio",
     "login": "Entrar",
     "colExplore": "Explorar",
     "colMerchants": "Comerciantes",
@@ -102,11 +101,11 @@
   "univers": {
     "restaurants": {
       "title": "Restaurantes",
-      "text": "Os sabores da África, do maffé ao thieboudienne."
+      "text": "Os sabores da África, do maafé ao thieboudienne."
     },
     "shops": {
       "title": "Lojas",
-      "text": "Tecidos, especiarias, produtos de origem e moda."
+      "text": "Tecidos, temperos, produtos do país e moda."
     },
     "beauty": {
       "title": "Cabelo e beleza",
@@ -131,19 +130,21 @@
   "auth": {
     "login": {
       "eyebrow": "Que bom ver você de novo",
-      "title": "Volte para a roda.",
-      "lead": "Entre para encontrar seus favoritos e suas conversas.",
+      "title": "Reencontre o círculo.",
+      "lead": "Entre para reencontrar seus favoritos e suas conversas.",
       "email": "Endereço de e-mail",
       "emailPlaceholder": "voce@exemplo.com",
       "password": "Senha",
       "submit": "Entrar",
       "submitting": "Entrando…",
       "noAccount": "Ainda não tem conta?",
-      "createAccount": "Criar uma conta"
+      "createAccount": "Criar conta",
+      "pending": "Sua conta está aguardando validação por um administrador. Você poderá entrar assim que ela for validada.",
+      "suspended": "Esta conta está suspensa. Entre em contato conosco se achar que é um engano."
     },
     "register": {
       "eyebrow": "Junte-se à rede",
-      "title": "Crie o seu espaço.",
+      "title": "Crie seu espaço.",
       "name": "Nome",
       "namePlaceholder": "Seu nome",
       "email": "E-mail",
@@ -154,6 +155,12 @@
       "accountType": "Eu sou",
       "typeUser": "Uma pessoa física",
       "typeMerchant": "Um comerciante",
+      "typeOrganizer": "Organizador de eventos",
+      "organizerNote": "As contas de organizador são validadas por um administrador antes de poderem criar eventos.",
+      "pendingEyebrow": "Conta de organizador",
+      "pendingTitle": "Conta criada, aguardando validação",
+      "pendingText": "Um administrador precisa validar sua conta antes que você possa criar eventos. Você poderá entrar assim que isso for feito.",
+      "pendingLogin": "Ir para o login",
       "submit": "Criar minha conta",
       "submitting": "Enviando…",
       "already": "Já tem cadastro?",
@@ -186,6 +193,7 @@
   "roles": {
     "user": "Pessoa física",
     "merchant": "Comerciante",
+    "organizer": "Organizador",
     "admin": "Administrador"
   },
   "status": {
@@ -210,7 +218,7 @@
     "photos": "Fotos",
     "photoAlt": "Foto de {{name}}",
     "community": "O que a comunidade diz",
-    "noReviews": "Nenhuma avaliação ainda.",
+    "noReviews": "Nenhuma avaliação por enquanto.",
     "member": "Um membro"
   },
   "days": {
@@ -225,13 +233,13 @@
   "map": {
     "you_are_here": "Você está aqui",
     "view_business": "Ver a ficha",
-    "not_located": "{{n}} negócio(s) sem localização não aparecem no mapa."
+    "not_located": "{{n}} comércio(s) sem localização não aparecem no mapa."
   },
   "explore": {
     "eyebrow": "O guia",
     "title": "Explorar endereços",
     "lead": "Lugares independentes, escolhidos por suas raízes afro.",
-    "search": "Pesquisar",
+    "search": "Buscar",
     "searchPlaceholder": "Nome, atividade, bairro…",
     "city": "Cidade",
     "allCities": "Todas as cidades",
@@ -245,20 +253,20 @@
     "radiusLabel": "Raio de busca",
     "radiusOption": "Em um raio de {{km}} km",
     "geoUnavailable": "A geolocalização não está disponível neste navegador.",
-    "geoDenied": "Não foi possível obter sua posição. Permita a localização no navegador.",
-    "loadError": "Não foi possível carregar os negócios. Verifique se a API está em execução.",
-    "searching": "Pesquisando…",
+    "geoDenied": "Não foi possível obter sua localização. Permita o acesso à localização no navegador.",
+    "loadError": "Não foi possível carregar os comércios. Verifique se a API está em execução.",
+    "searching": "Buscando…",
     "found_one": "{{count}} endereço encontrado",
     "found_other": "{{count}} endereços encontrados",
     "noResults": "Nenhum resultado. Tente outra busca.",
-    "mapLimit": "Os primeiros {{n}} negócios estão sendo exibidos. Refine a busca para ver os demais.",
+    "mapLimit": "Os {{n}} primeiros comércios são exibidos. Refine sua busca para ver os outros.",
     "previous": "← Anterior",
     "next": "Próximo →",
     "page": "Página {{current}} de {{last}}"
   },
   "card": {
     "discover": "Descobrir",
-    "noReviews": "Nenhuma avaliação",
+    "noReviews": "Sem avaliações",
     "reviews_one": "{{count}} avaliação",
     "reviews_other": "{{count}} avaliações",
     "distance": "a {{km}} km"
@@ -271,9 +279,9 @@
     "title": "Meus favoritos",
     "count_one": "{{count}} favorito",
     "count_other": "{{count}} favoritos",
-    "emptyTitle": "Nenhum favorito ainda",
-    "emptyText": "Toque no coração em uma ficha para encontrá-la aqui depois.",
-    "explore": "Explorar negócios",
+    "emptyTitle": "Nenhum favorito por enquanto",
+    "emptyText": "Toque no coração de uma ficha para reencontrá-la aqui depois.",
+    "explore": "Explorar comércios",
     "add": "Adicionar aos favoritos",
     "remove": "Remover dos favoritos",
     "loadError": "Não foi possível carregar seus favoritos. Tente novamente em instantes.",
@@ -286,11 +294,11 @@
     "rating": "Sua nota",
     "ratingValue": "{{n}} de 5",
     "comment": "Seu comentário (opcional)",
-    "commentPlaceholder": "O que você gostou, o que poderia melhorar…",
+    "commentPlaceholder": "O que você gostou, o que poderia ser melhor…",
     "submit": "Enviar minha avaliação",
-    "sent": "Obrigado! Sua avaliação aparecerá depois de aprovada.",
+    "sent": "Obrigado! Sua avaliação aparecerá depois de validada.",
     "chooseRating": "Escolha uma nota de 1 a 5.",
-    "already": "Você já avaliou este negócio.",
+    "already": "Você já deixou uma avaliação sobre este comércio.",
     "own": "Você não pode avaliar a sua própria ficha.",
     "loginRequired": "Entre para deixar uma avaliação.",
     "login": "Entrar",
@@ -299,18 +307,18 @@
   "messages": {
     "title": "Mensagens",
     "empty": "Nenhuma conversa",
-    "emptyText": "Abra a ficha de um negócio e escolha “Enviar uma mensagem” para escrever a ele.",
+    "emptyText": "Abra a ficha de um comércio e escolha “Enviar mensagem” para escrever a ele.",
     "select": "Escolha uma conversa para ler as mensagens.",
-    "noMessages": "Nenhuma mensagem ainda. Escreva a primeira.",
-    "placeholder": "Escreva uma mensagem…",
+    "noMessages": "Nenhuma mensagem por enquanto. Escreva a primeira.",
+    "placeholder": "Escrever uma mensagem…",
     "send": "Enviar",
     "back": "Voltar às conversas",
     "unread_one": "{{count}} mensagem não lida",
     "unread_other": "{{count}} mensagens não lidas",
     "loadError": "Não foi possível carregar as mensagens. Tente novamente em instantes.",
     "sendError": "Não foi possível enviar a mensagem. Verifique o conteúdo e tente novamente.",
-    "contact": "Enviar uma mensagem",
-    "contactNoOwner": "Este negócio ainda não tem proprietário cadastrado.",
+    "contact": "Enviar mensagem",
+    "contactNoOwner": "Este comércio ainda não tem um proprietário cadastrado.",
     "contactOwn": "Esta é a sua própria ficha."
   },
   "forbidden": {
@@ -332,7 +340,10 @@
       "users": "Contas",
       "categories": "Categorias",
       "countries": "Países",
-      "languages": "Idiomas"
+      "languages": "Idiomas",
+      "events": "Eventos",
+      "backToSite": "Voltar ao site",
+      "logout": "Sair"
     },
     "actionError": "A ação falhou. Tente novamente.",
     "dashboard": {
@@ -343,26 +354,31 @@
     "page": "Página {{current}} de {{last}}",
     "queue": {
       "title": {
-        "businesses": "Fichas a validar",
-        "reviews": "Avaliações a moderar",
-        "photos": "Fotos a moderar",
+        "businesses": "Fichas",
+        "reviews": "Avaliações para moderar",
+        "photos": "Fotos para moderar",
         "reports": "Denúncias",
-        "claims": "Reivindicações"
+        "claims": "Reivindicações",
+        "events": "Eventos"
       },
-      "approve": "Aprovar",
+      "approve": "Validar",
       "reject": "Recusar",
       "resolve": "Resolver",
-      "dismiss": "Descartar",
+      "dismiss": "Rejeitar",
       "accept": "Aceitar",
       "by": "Autor",
       "on": "Ficha",
       "owner": "Proprietário",
-      "proposer": "Sugerida por",
-      "empty": "Nada a tratar no momento.",
+      "proposer": "Proposta por",
+      "empty": "Nada para tratar no momento.",
       "filter": "Status",
       "loadError": "Não foi possível carregar a lista.",
       "noText": "(sem texto)",
-      "photoAlt": "Foto enviada"
+      "photoAlt": "Foto enviada",
+      "organizer": "Organizador",
+      "dates": "Datas",
+      "capacity": "Vagas",
+      "newPhoto": "Nova foto para validar"
     },
     "catalog": {
       "title": {
@@ -377,24 +393,25 @@
       "cancel": "Cancelar",
       "code": "Código",
       "name": "Nome",
-      "confirm": "Excluir \"{{name}}\"?",
-      "empty": "Nada por aqui ainda.",
+      "confirm": "Excluir “{{name}}”?",
+      "empty": "Nenhum item por enquanto.",
       "loadError": "Não foi possível carregar a lista.",
       "error": "A operação falhou."
     },
     "roles": {
       "user": "Pessoa física",
       "merchant": "Comerciante",
+      "organizer": "Organizador",
       "admin": "Administrador"
     },
     "stats": {
       "users": "Usuários",
       "total": "Total",
-      "by_role": "Por perfil",
+      "by_role": "Por função",
       "suspended": "Suspensos",
       "businesses": "Fichas",
       "pending": "Pendentes",
-      "approved": "Aprovadas",
+      "approved": "Validadas",
       "rejected": "Recusadas",
       "reviews": "Avaliações",
       "photos": "Fotos",
@@ -404,32 +421,38 @@
       "messages": "Mensagens",
       "user": "Pessoas físicas",
       "merchant": "Comerciantes",
+      "organizer": "Organizadores",
       "admin": "Administradores"
     },
     "status": {
       "pending": "Pendente",
-      "approved": "Aprovado",
+      "approved": "Validado",
       "rejected": "Recusado",
       "open": "Aberto",
       "resolved": "Resolvido",
-      "dismissed": "Descartado",
+      "dismissed": "Rejeitado",
       "active": "Ativo",
-      "suspended": "Suspenso"
+      "suspended": "Suspenso",
+      "all": "Todos os status",
+      "new_photos": "Novas fotos para validar",
+      "cancelled": "Cancelado"
     },
     "users": {
       "title": "Contas",
       "all": "Todos",
-      "search": "Pesquisar por nome ou e-mail",
+      "search": "Buscar por nome ou e-mail",
       "count": "{{count}} conta(s)",
       "name": "Nome",
       "email": "E-mail",
-      "role": "Perfil",
+      "role": "Função",
       "created": "Cadastro",
       "suspend": "Suspender",
       "reactivate": "Reativar",
       "confirmSuspend": "Suspender esta conta? O usuário será desconectado.",
       "self": "Sua conta",
-      "locked": "Conta de administrador protegida"
+      "locked": "Conta de administrador protegida",
+      "pendingOrganizers": "Organizadores pendentes",
+      "confirmReject": "Recusar esta conta? A pessoa não poderá entrar."
     }
   },
   "pages": {
@@ -439,24 +462,24 @@
     "contactEmail": "Enviar um e-mail",
     "contactWhatsapp": "Escrever no WhatsApp",
     "about": {
-      "title": "Sobre a AfroPonte",
-      "intro": "A AfroPonte é uma ponte entre a África e o Brasil: um guia que ajuda a encontrar, perto de você, restaurantes, lojas, salões de cabeleireiro e ateliês de costura africanos.",
+      "title": "Sobre o AfroPonte",
+      "intro": "O AfroPonte é uma ponte entre a África e o Brasil: um guia que ajuda a encontrar, perto de você, restaurantes, lojas, salões de beleza e ateliês de costura africanos.",
       "sections": [
         {
           "h": "Nossa missão",
-          "p": "Dar visibilidade aos negócios africanos e afrodescendentes do Brasil e aproximar quem os mantém de quem os procura: turistas, estudantes, imigrantes, empresários e famílias."
+          "p": "Tornar visíveis os comércios africanos e afrodescendentes do Brasil e facilitar o encontro entre quem os mantém e quem os procura: turistas, estudantes, migrantes, empresários, famílias."
         },
         {
           "h": "O que você pode fazer",
-          "p": "Buscar um negócio por cidade, categoria ou país de origem, vê-lo no mapa, salvar seus favoritos, deixar uma avaliação e escrever diretamente ao comerciante pelo aplicativo, sem passar pelo WhatsApp."
+          "p": "Buscar um comércio por cidade, categoria ou país de origem, vê-lo no mapa, guardar seus favoritos, deixar uma avaliação e escrever diretamente a um comerciante pelo aplicativo, sem passar pelo WhatsApp."
         },
         {
           "h": "Para comerciantes",
-          "p": "Divulgar seu negócio é gratuito. Cada cadastro é verificado antes da publicação, e as avaliações e fotos são moderadas para manter o guia confiável."
+          "p": "Apresentar sua atividade é gratuito. Cada ficha é verificada antes de ser publicada, e as avaliações e fotos são moderadas para manter um guia confiável."
         },
         {
           "h": "Uma comunidade",
-          "p": "A AfroPonte cresce com seus usuários: sugira um negócio que está faltando, avise sobre uma informação errada, compartilhe sua experiência."
+          "p": "O AfroPonte cresce com seus usuários: sugira um comércio que está faltando, denuncie uma informação falsa, compartilhe sua experiência."
         },
         {
           "h": "Três idiomas",
@@ -466,49 +489,49 @@
     },
     "contact": {
       "title": "Fale conosco",
-      "intro": "Uma dúvida, uma sugestão, um negócio para adicionar ou um problema para comunicar? Escreva para nós.",
+      "intro": "Uma dúvida, uma sugestão, um comércio para adicionar ou um problema para relatar? Escreva para nós.",
       "sections": [
         {
           "h": "Para usuários",
-          "p": "Para falar com um comerciante, use as mensagens do aplicativo a partir do cadastro dele."
+          "p": "Para falar com um comerciante, use as mensagens do aplicativo a partir da ficha dele."
         },
         {
           "h": "Para comerciantes",
-          "p": "Para cadastrar ou reivindicar seu negócio, crie uma conta de comerciante. Precisa de ajuda? Escreva para nós."
+          "p": "Para cadastrar ou reivindicar sua atividade, crie uma conta de comerciante. Precisa de ajuda? Escreva para nós."
         },
         {
-          "h": "Comunicar um problema",
-          "p": "Um cadastro incorreto ou um conteúdo inadequado? Use o botão de denúncia ou escreva para nós indicando a página."
+          "h": "Relatar um problema",
+          "p": "Uma ficha incorreta ou um conteúdo inadequado? Use o botão de denúncia ou escreva para nós indicando a página em questão."
         }
       ]
     },
     "privacy": {
       "title": "Política de privacidade",
-      "intro": "Esta página explica quais dados a AfroPonte coleta, por quê, e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).",
+      "intro": "Esta página explica quais dados o AfroPonte coleta, por quê, e quais são os seus direitos, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).",
       "sections": [
         {
           "h": "Dados que coletamos",
-          "p": "Conta: nome, e-mail, senha (criptografada), telefone (opcional), idioma e tipo de conta. Uso: favoritos, avaliações, fotos e mensagens trocadas no aplicativo. Localização: somente se você usar “Perto de mim”, para calcular os negócios próximos."
+          "p": "Conta: nome, endereço de e-mail, senha (criptografada), telefone (opcional), idioma e tipo de conta. Uso: favoritos, avaliações, fotos e mensagens trocadas no aplicativo. Localização: somente se você usar “Perto de mim”, para calcular os comércios próximos."
         },
         {
-          "h": "Por que os usamos",
-          "p": "Para criar e proteger sua conta, exibir o guia, permitir as mensagens, moderar conteúdos e melhorar o serviço. Não vendemos seus dados."
+          "h": "Por que os utilizamos",
+          "p": "Para criar e proteger sua conta, exibir o guia, permitir as mensagens, moderar os conteúdos e melhorar o serviço. Não vendemos seus dados."
         },
         {
           "h": "Suas mensagens",
-          "p": "As conversas são privadas. Somente conversas denunciadas podem ser analisadas pela equipe de moderação, para tratar a denúncia."
+          "p": "As conversas são privadas. Somente as conversas denunciadas podem ser consultadas pela equipe de moderação, para tratar a denúncia."
         },
         {
-          "h": "Compartilhamento",
-          "p": "Seus dados só são compartilhados com os prestadores técnicos necessários ao funcionamento do site (hospedagem, envio de e-mails) ou quando a lei exigir. As avaliações e fotos que você publica ficam visíveis para os outros visitantes."
+          "h": "Compartilhamento de dados",
+          "p": "Seus dados só são compartilhados com os prestadores técnicos necessários ao funcionamento do site (hospedagem, envio de e-mails) ou se a lei exigir. As avaliações e fotos que você publica são visíveis para os outros visitantes."
         },
         {
-          "h": "Armazenamento no seu aparelho",
-          "p": "O site guarda no seu navegador o idioma e a sessão de login. Atualmente, não usa cookies de publicidade."
+          "h": "Armazenamento no seu dispositivo",
+          "p": "O site guarda no seu navegador o seu idioma e a sua sessão de login. Até hoje, ele não usa cookies de publicidade."
         },
         {
-          "h": "Tempo de armazenamento",
-          "p": "Seus dados são mantidos enquanto sua conta estiver ativa. Você pode pedir a exclusão da conta e dos dados a qualquer momento."
+          "h": "Prazo de conservação",
+          "p": "Seus dados são conservados enquanto sua conta estiver ativa. Você pode pedir a exclusão da sua conta e dos seus dados a qualquer momento."
         },
         {
           "h": "Seus direitos",
@@ -518,57 +541,57 @@
     },
     "terms": {
       "title": "Termos de uso",
-      "intro": "Ao usar a AfroPonte, você aceita as regras abaixo.",
+      "intro": "Ao usar o AfroPonte, você aceita as regras abaixo.",
       "sections": [
         {
           "h": "O serviço",
-          "p": "A AfroPonte é um guia gratuito de negócios africanos no Brasil, com mensagens integradas. Nós mesmos não vendemos nenhum produto ou serviço."
+          "p": "O AfroPonte é um guia gratuito de comércios africanos no Brasil, com mensagens integradas. Não vendemos nenhum produto nem serviço por conta própria."
         },
         {
           "h": "Sua conta",
-          "p": "Você é responsável pela sua conta e pela confidencialidade da sua senha. Informe dados corretos. Uma conta pode ser suspensa em caso de abuso."
+          "p": "Você é responsável pela sua conta e pela confidencialidade da sua senha. Forneça informações corretas. Uma conta pode ser suspensa em caso de abuso."
         },
         {
-          "h": "Cadastros de comerciantes",
-          "p": "Os comerciantes são responsáveis pela exatidão das informações (endereço, horários, preços). Cada cadastro é aprovado pela equipe antes da publicação e pode ser recusado ou removido se for falso ou enganoso."
+          "h": "Fichas dos comerciantes",
+          "p": "Os comerciantes são responsáveis pela exatidão das suas informações (endereço, horários, preços). Cada ficha é validada pela equipe antes da publicação e pode ser recusada ou retirada se for falsa ou enganosa."
         },
         {
           "h": "Avaliações, fotos e mensagens",
-          "p": "Publique apenas conteúdos honestos, que lhe pertencem e respeitam os outros. São proibidos: insultos, assédio, discriminação, conteúdos ilegais, avaliações falsas e spam. Os conteúdos podem ser moderados ou removidos."
+          "p": "Publique apenas conteúdos honestos, que pertençam a você e respeitem os outros. São proibidos: insultos, assédio, discriminação, conteúdos ilegais, avaliações falsas e spam. Os conteúdos podem ser moderados ou removidos."
         },
         {
           "h": "Denúncias",
-          "p": "Você pode denunciar um cadastro, uma avaliação, uma foto ou uma mensagem. A equipe analisa e pode suspender as contas envolvidas."
+          "p": "Você pode denunciar uma ficha, uma avaliação, uma foto ou uma mensagem. A equipe as analisa e pode suspender as contas envolvidas."
         },
         {
           "h": "Responsabilidade",
-          "p": "As informações dos cadastros vêm dos comerciantes e dos usuários: não podemos garantir que estejam sempre corretas. As trocas e compras entre usuários e comerciantes são feitas sob responsabilidade deles."
+          "p": "As informações das fichas vêm dos comerciantes e dos usuários: não podemos garantir que estejam sempre corretas. As trocas e compras entre usuários e comerciantes são de responsabilidade exclusiva deles."
         },
         {
           "h": "Alterações",
-          "p": "Podemos alterar estes termos. A data de atualização aparece no fim da página."
+          "p": "Podemos alterar estes termos. A data de atualização aparece no final da página."
         }
       ]
     },
     "legal": {
       "title": "Informações legais",
-      "intro": "Informações sobre o responsável pelo site AfroPonte.",
+      "intro": "Informações sobre o editor do site AfroPonte.",
       "sections": [
         {
-          "h": "Responsável",
-          "p": "O site é publicado por {{owner}}. Contato: {{email}}."
+          "h": "Editor",
+          "p": "O site é editado por {{owner}}. Contato: {{email}}."
         },
         {
           "h": "Hospedagem",
-          "p": "O site é hospedado por um prestador de hospedagem web; os dados dele são fornecidos mediante solicitação a {{email}}."
+          "p": "O site é hospedado por um provedor de hospedagem web; os dados dele são informados mediante solicitação a {{email}}."
         },
         {
           "h": "Propriedade intelectual",
-          "p": "O nome AfroPonte, o logotipo, o design do site e seus textos são protegidos. As fotos e textos publicados por usuários e comerciantes continuam sendo deles; ao publicá-los, eles autorizam a AfroPonte a exibi-los no site."
+          "p": "A marca AfroPonte, o logotipo, o design do site e seus textos são protegidos. As fotos e os textos publicados pelos usuários e pelos comerciantes continuam sendo de sua propriedade; ao publicá-los, eles autorizam o AfroPonte a exibi-los no site."
         },
         {
           "h": "Dados pessoais",
-          "p": "O tratamento dos seus dados está descrito na política de privacidade."
+          "p": "O tratamento dos seus dados é descrito na política de privacidade."
         },
         {
           "h": "Denunciar um conteúdo",
@@ -579,8 +602,8 @@
   },
   "merchant": {
     "nav": {
-      "dashboard": "Meus comércios",
-      "add": "Cadastrar comércio",
+      "dashboard": "Painel",
+      "add": "Cadastrar um comércio",
       "messages": "Mensagens",
       "menu": "Menu da área do comerciante",
       "role": "Comerciante",
@@ -592,25 +615,26 @@
       "reviews": "Minhas avaliações",
       "stats": "Estatísticas",
       "notifications": "Notificações",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "register": "Cadastrar meu estabelecimento"
     },
     "status": {
       "all": "Todas",
       "pending": "Pendente",
-      "approved": "Aprovada",
+      "approved": "Validada",
       "rejected": "Recusada"
     },
     "dashboard": {
       "title": "Meus comércios",
-      "subtitle": "Gerencie suas fichas, horários e fotos.",
+      "subtitle": "Gerencie suas fichas, seus horários e suas fotos.",
       "add": "Cadastrar meu comércio",
       "loading": "Carregando…",
       "loadError": "Não foi possível carregar suas fichas.",
-      "emptyTitle": "Você ainda não tem nenhum comércio",
+      "emptyTitle": "Você ainda não tem um comércio",
       "emptyText": "Cadastre seu restaurante, loja ou salão para ser encontrado pela comunidade.",
       "emptyFilter": "Nenhuma ficha nesta categoria.",
-      "pendingNote": "Sua ficha está sendo analisada pela equipe. Ela ficará visível assim que for aprovada.",
-      "rejectedNote": "Sua ficha foi recusada. Edite-a e entre em contato conosco, se necessário.",
+      "pendingNote": "Sua ficha está sendo validada pela equipe. Ela ficará visível assim que for aprovada.",
+      "rejectedNote": "Sua ficha foi recusada. Edite-a e fale conosco se precisar.",
       "edit": "Editar",
       "reviews": "Avaliações",
       "view": "Ver a ficha"
@@ -631,14 +655,15 @@
       "mapTitle": "Posição no mapa",
       "mapHint": "Clique no mapa para marcar seu comércio (opcional).",
       "choose": "Escolher…",
-      "submit": "Enviar para aprovação",
+      "submit": "Enviar para validação",
       "submitting": "Enviando…",
       "loadError": "Não foi possível carregar as listas.",
       "error": "Ocorreu um erro. Verifique os campos e tente novamente.",
       "forbidden": "Sua conta não tem permissão para cadastrar um comércio.",
       "geoError": "Não foi possível obter sua posição.",
       "useMyPosition": "Usar minha posição",
-      "clearPosition": "Apagar posição"
+      "clearPosition": "Limpar a posição",
+      "alreadyHasOne": "Você já tem uma atividade cadastrada. Uma conta de comerciante só pode ter uma."
     },
     "edit": {
       "eyebrow": "Editar minha ficha",
@@ -647,40 +672,40 @@
       "loadError": "Não foi possível carregar a ficha.",
       "back": "Voltar",
       "viewPublic": "Ver a página pública",
-      "created": "Ficha criada. Ela ficará visível após a aprovação da equipe.",
+      "created": "Ficha criada. Ela ficará visível após a validação pela equipe.",
       "infoTitle": "Informações e idiomas",
-      "fixedNote": "O nome, a categoria, a cidade e o endereço não podem ser alterados aqui.",
+      "fixedNote": "O nome, a categoria, a cidade e o endereço não são alterados aqui.",
       "languagesTitle": "Idiomas falados",
       "save": "Salvar",
       "saving": "Salvando…",
       "saved": "Alterações salvas.",
       "saveError": "Não foi possível salvar. Tente novamente.",
       "hoursTitle": "Horário de funcionamento",
-      "hoursHint": "Adicione um ou mais horários por dia. Um dia sem horário fica fechado.",
+      "hoursHint": "Adicione um ou mais intervalos por dia. Um dia sem intervalo fica fechado.",
       "closed": "Fechado",
       "opens": "Abertura",
       "closes": "Fechamento",
-      "addSlot": "Adicionar horário",
+      "addSlot": "Adicionar um intervalo",
       "removeSlot": "Remover",
-      "saveHours": "Salvar horários",
+      "saveHours": "Salvar os horários",
       "hoursSaved": "Horários salvos.",
-      "hoursIncomplete": "Cada horário precisa de uma hora de abertura e de fechamento.",
-      "hoursOrder": "A hora de fechamento deve ser depois da hora de abertura.",
-      "hoursOverlap": "Dois horários do mesmo dia se sobrepõem.",
+      "hoursIncomplete": "Cada intervalo deve ter um horário de abertura e de fechamento.",
+      "hoursOrder": "O horário de fechamento deve ser depois do de abertura.",
+      "hoursOverlap": "Dois intervalos do mesmo dia se sobrepõem.",
       "photosTitle": "Fotos",
-      "photosLocked": "Você poderá adicionar fotos assim que sua ficha for aprovada.",
+      "photosLocked": "Você poderá adicionar fotos assim que sua ficha for validada.",
       "photosHint": "Formatos JPG, PNG ou WebP, no máximo 4 MB.",
       "noPhotos": "Nenhuma foto publicada por enquanto.",
       "upload": "Adicionar uma foto",
       "uploading": "Enviando…",
-      "uploaded": "Foto enviada. Ela aparecerá após a aprovação.",
+      "uploaded": "Foto enviada. Ela aparecerá após a validação.",
       "photoType": "Formato não aceito (somente JPG, PNG ou WebP).",
-      "photoTooBig": "A foto tem mais de 4 MB.",
+      "photoTooBig": "A foto ultrapassa 4 MB.",
       "photoError": "Não foi possível enviar a foto."
     },
     "dash": {
       "hello": "Olá, {{name}}!",
-      "fallbackName": "comerciante",
+      "fallbackName": "chefe",
       "heroText": "Aqui está um resumo da sua atividade hoje.",
       "overviewTitle": "Visão geral",
       "listTitle": "Meus estabelecimentos",
@@ -691,14 +716,38 @@
       "reviews": "Avaliações recebidas",
       "average": "Nota média",
       "messages": "Mensagens"
+    },
+    "home": {
+      "pageTitle": "Painel",
+      "hello": "Olá",
+      "subtitle": "Aqui está uma visão geral da sua atividade hoje.",
+      "ctaView": "Ver meu estabelecimento",
+      "ctaComplete": "Completar minha ficha",
+      "ctaRegister": "Cadastrar meu estabelecimento",
+      "ctaEdit": "Editar minha ficha",
+      "pendingNote": "Sua ficha está sendo analisada pela equipe. Ela ficará visível assim que for aprovada.",
+      "rejectedNote": "Sua ficha foi recusada. Você pode cadastrar seu estabelecimento novamente.",
+      "kpiStatus": "Status da ficha",
+      "kpiReviews": "Avaliações recebidas",
+      "kpiRating": "Nota média",
+      "kpiMessages": "Mensagens não lidas",
+      "chartTitle": "Evolução das suas avaliações",
+      "chartRange": "Últimos 6 meses",
+      "latestTitle": "Últimas avaliações",
+      "seeAll": "Ver tudo",
+      "noReviews": "Nenhuma avaliação por enquanto.",
+      "anonymous": "Usuário",
+      "lockedText": "As avaliações dos seus clientes aparecerão aqui assim que sua ficha for aprovada.",
+      "noBusinessText": "Cadastre seu estabelecimento para aparecer no diretório.",
+      "loadError": "Não foi possível carregar o painel."
     }
   },
   "guide": {
-    "badge": "Guia de utilização",
+    "badge": "Guia de uso",
     "titlePre": "Como usar o ",
     "titlePost": "?",
     "intro": "Siga este guia passo a passo para descobrir facilmente restaurantes, lojas e serviços africanos perto de você.",
-    "heroAlt": "Uma pessoa consulta o AfroPonte no celular",
+    "heroAlt": "Uma pessoa consultando o AfroPonte no celular",
     "stepsLabel": "Etapas do guia",
     "stepLabel": "Etapa {{n}}",
     "done": "Etapa concluída",
@@ -710,7 +759,7 @@
     "steps": {
       "access": {
         "title": "Acessar o site",
-        "short": "Abra o AfroPonte no seu navegador.",
+        "short": "Abra o AfroPonte pelo seu navegador.",
         "alt": "Página inicial do AfroPonte",
         "bubble": "1. Clique em “Explorar”",
         "tip": "Você também pode usar a barra de busca da página inicial ou o botão “Perto de mim”."
@@ -720,14 +769,14 @@
         "short": "Restaurante, loja, salão de beleza, ateliê de costura…",
         "alt": "Página Explorar com as categorias de comércios",
         "bubble": "2. Escolha o tipo de comércio",
-        "tip": "Refine por cidade, país de origem, pela vista Mapa ou por “Perto de mim”."
+        "tip": "Refine com a cidade, o país de origem, a visualização em Mapa ou “Perto de mim”."
       },
       "details": {
         "title": "Ver os detalhes",
         "short": "Horários, endereço, avaliações e fotos do comércio.",
         "alt": "Lista de restaurantes com o botão Descobrir",
         "bubble": "3. Clique em um cartão para ver os detalhes",
-        "tip": "A página mostra horários, endereço e avaliações da comunidade, e você pode adicionar o comércio aos favoritos."
+        "tip": "A ficha mostra os horários, o endereço e as avaliações da comunidade, e você pode adicionar o comércio aos seus favoritos."
       },
       "account": {
         "title": "Entrar",
@@ -737,5 +786,175 @@
         "tip": "Com uma conta: favoritos, avaliações, mensagens aos comerciantes e inscrição em eventos."
       }
     }
+  },
+  "organizer": {
+    "role": "Organizador",
+    "welcome": "Bem-vindo",
+    "nav": {
+      "dashboard": "Painel",
+      "events": "Meus eventos",
+      "logout": "Sair",
+      "backToSite": "Voltar ao site",
+      "create": "Criar evento",
+      "participants": "Participantes"
+    },
+    "dashboard": {
+      "title": "Painel",
+      "subtitle": "Gerencie seus eventos e acompanhe a participação"
+    },
+    "stats": {
+      "created": "Eventos criados",
+      "registrations": "Total de inscritos",
+      "upcoming": "Próximos eventos",
+      "pending": "Aguardando validação",
+      "present": "Presenças registradas",
+      "rate": "Taxa de participação",
+      "rateHint": "Presenças em relação às inscrições, para eventos validados que já começaram"
+    },
+    "status": {
+      "all": "Todos",
+      "pending": "Aguardando validação",
+      "approved": "Validado",
+      "rejected": "Recusado",
+      "cancelled": "Cancelado"
+    },
+    "seeAll": "Ver tudo",
+    "view": "Ver evento",
+    "filter": "Filtrar por status",
+    "registered": "{{n}} inscritos",
+    "left": "{{n}} vagas restantes",
+    "empty": "Você ainda não tem nenhum evento.",
+    "loadError": "Não foi possível carregar seus eventos. Tente novamente.",
+    "prev": "Anterior",
+    "next": "Próximo",
+    "list": {
+      "subtitle": "Acompanhe seus eventos, inscritos e status.",
+      "updated": "Evento atualizado.",
+      "emptyFilter": "Nenhum evento com este status."
+    },
+    "form": {
+      "title": "Título do evento",
+      "titlePlaceholder": "Ex.: Festival afro-brasileiro",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Descreva seu evento…",
+      "startsAt": "Início",
+      "endsAt": "Fim",
+      "city": "Cidade",
+      "capacity": "Número de vagas",
+      "address": "Endereço",
+      "category": "Categoria",
+      "choose": "Escolher…",
+      "languages": "Idiomas do evento",
+      "location": "Posição no mapa (opcional)",
+      "locationHint": "Permite encontrar o evento na busca “perto de mim”.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "useMyPosition": "Usar minha posição",
+      "photoSoon": "Foto do evento: em breve.",
+      "cancel": "Cancelar",
+      "submit": "Criar evento",
+      "saving": "Enviando…",
+      "subtitle": "Compartilhe um evento com a comunidade",
+      "created": "Evento enviado. Ele ficará visível após a validação do administrador.",
+      "needLanguage": "Escolha pelo menos um idioma.",
+      "endBeforeStart": "O fim deve ser depois do início.",
+      "genericError": "Não foi possível salvar o evento. Tente novamente.",
+      "listsError": "Não foi possível carregar as categorias ou os idiomas. Recarregue a página.",
+      "photo": "Foto do evento (opcional)",
+      "photoHint": "JPG, PNG ou WebP, máximo de 4 MB.",
+      "photoRemove": "Remover a foto escolhida",
+      "photoType": "Formatos aceitos: JPG, PNG ou WebP.",
+      "photoSize": "Imagem muito pesada (máximo de 4 MB)."
+    },
+    "edit": {
+      "title": "Editar evento",
+      "submit": "Salvar alterações",
+      "loading": "Carregando…",
+      "notFound": "Evento não encontrado.",
+      "back": "Voltar aos meus eventos",
+      "locked": "Este evento está cancelado ou terminou: não pode mais ser editado.",
+      "noChange": "Nenhuma alteração para salvar.",
+      "reviewHint": "Se você mudar o título, a descrição, a cidade, o endereço ou a foto, o evento voltará a aguardar validação.",
+      "rejectedHint": "Este evento foi recusado: após a edição, ele voltará a aguardar validação.",
+      "reviewConfirm": "Esta alteração coloca o evento de volta em validação: ele deixará de ser visível ao público até ser validado novamente. Continuar?"
+    },
+    "actions": {
+      "edit": "Editar",
+      "cancel": "Cancelar evento",
+      "cancelConfirm": "Cancelar “{{title}}”? Esta ação é definitiva. Os inscritos não são avisados automaticamente.",
+      "cancelConflict": "Este evento já está cancelado ou terminou.",
+      "cancelError": "O cancelamento falhou. Tente novamente.",
+      "registrations": "Inscritos"
+    },
+    "registrations": {
+      "title": "Inscritos",
+      "statRegistered": "Inscritos",
+      "statPresent": "Presentes",
+      "statWaiting": "Esperados",
+      "statCapacity": "Vagas",
+      "checkInTitle": "Registro na entrada",
+      "codeLabel": "Código de entrada",
+      "codePlaceholder": "Código de entrada (8 caracteres)",
+      "submit": "Registrar",
+      "codeRequired": "Digite um código de entrada.",
+      "checkedIn": "Presença registrada.",
+      "checkedInName": "Presença registrada: {{name}}.",
+      "alreadyChecked": "Presença já registrada para este código.",
+      "invalidCode": "Código inválido para este evento.",
+      "genericError": "O registro falhou. Tente novamente.",
+      "search": "Buscar por nome ou código",
+      "refresh": "Atualizar",
+      "empty": "Nenhum inscrito por enquanto.",
+      "noMatch": "Nenhum resultado.",
+      "present": "Presente",
+      "presentAt": "Presente às {{time}}",
+      "waiting": "Ainda não chegou",
+      "loadError": "Não foi possível carregar os inscritos.",
+      "privacy": "Somente o nome e o código de entrada são exibidos (proteção de dados).",
+      "open": "Inscritos"
+    },
+    "broadcast": {
+      "title": "Escrever aos inscritos",
+      "label": "Mensagem aos inscritos",
+      "placeholder": "Sua mensagem aos inscritos…",
+      "send": "Enviar a {{n}} inscritos",
+      "retryIn": "Tentar novamente em {{s}} s",
+      "confirm": "Enviar esta mensagem a {{n}} inscritos?",
+      "required": "Escreva uma mensagem antes de enviar.",
+      "invalid": "A mensagem é inválida.",
+      "none": "Nenhum inscrito para quem escrever por enquanto.",
+      "sent": "Mensagem enviada a {{n}} inscritos.",
+      "skipped": "{{n}} inscritos ignorados (bloqueio).",
+      "tooMany": "Envios demais. Aguarde antes de tentar novamente.",
+      "forbidden": "Envio impossível para este evento.",
+      "conflict": "Envio recusado para este evento.",
+      "error": "O envio falhou. Tente novamente.",
+      "limit": "Limite: 5 envios por minuto e 20 por hora."
+    },
+    "participants": {
+      "title": "Participantes",
+      "subtitle": "Consulte a lista de inscritos e gerencie as presenças.",
+      "event": "Evento",
+      "noEvents": "Nenhum evento validado por enquanto: os inscritos aparecerão aqui.",
+      "export": "Exportar",
+      "manage": "Registro e mensagens",
+      "colName": "Nome",
+      "colCode": "Código de entrada",
+      "colStatus": "Status",
+      "colTime": "Hora de presença"
+    }
+  },
+  "editPage": {
+    "title": "Editar meu estabelecimento",
+    "name": "Nome do estabelecimento",
+    "category": "Categoria",
+    "city": "Cidade",
+    "address": "Endereço",
+    "cancel": "Cancelar",
+    "noPhoto": "Sem foto",
+    "addPhoto": "Adicionar uma foto",
+    "photoFormats": "JPG, PNG ou WebP, máx. 4 MB",
+    "photoAfterApproval": "Disponível após a validação da ficha",
+    "photoRejected": "Recusada"
   }
 }

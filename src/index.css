@@ -776,6 +776,11 @@ body.is-admin .queue-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   body.is-admin .queue-item { flex-wrap: wrap; }
 }
 
+
+
+
+
+
 /* ---------- Comptes : filtres et tableau ---------- */
 body.is-admin .admin-filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 body.is-admin .admin-filters input,
@@ -786,6 +791,33 @@ body.is-admin .admin-filter select {
   border-radius: 12px;
   background: #fffcf6;
 }
+
+/* Ligne « Statut » : espace entre le texte et la liste */
+body.is-admin .admin-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+body.is-admin .admin-filter span {
+  font-weight: 500;
+}
+body.is-admin .admin-filter select {
+  min-width: 160px;
+  max-width: 100%;
+}
+
+/* Empêche le contenu de pousser la page hors de l'écran à droite */
+body.is-admin .admin-main {
+  min-width: 0;
+}
+body.is-admin .admin-head {
+  padding-right: 4px;
+}
+
+
+
+
+
 body.is-admin .admin-table-wrap { overflow-x: auto; padding: 6px 8px; }
 body.is-admin .admin-table { width: 100%; border-collapse: collapse; }
 body.is-admin .admin-table th {
@@ -1118,6 +1150,107 @@ body.is-admin .dash-msg span { color: #77786f; font-size: .85rem; font-weight: 6
 }
 
 
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+
+
+.scroll-nav {
+  position: fixed;
+  right: 18px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(28, 74, 53, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.scroll-nav.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.scroll-nav button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f3e6d3;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.scroll-nav button:hover { background: rgba(255, 255, 255, 0.14); transform: scale(1.08); }
+.scroll-nav button.is-active { background: #e0a43c; color: #1c4a35; }
+
+@media (max-width: 600px) {
+  .scroll-nav { right: 10px; bottom: 16px; }
+  .scroll-nav button { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-nav, .scroll-nav button { transition: none; }
+}
+
+
+/* Toute la carte est cliquable */
+.business-card {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Le lien « Découvrir » étend sa zone cliquable à toute la carte */
+.business-card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Le cœur reste cliquable par-dessus (sans changer sa position actuelle) */
+.business-card .fav-card-heart {
+  z-index: 2;
+}
+
+/* Petit retour visuel au survol et au clavier */
+.business-card:hover .card-link {
+  background: var(--primary, #5a2745);   /* à adapter à ta charte */
+  color: #fff;
+}
+.business-card:focus-within {
+  outline: 2px solid #c8643c;
+  outline-offset: 2px;
+}
+
+
+.alert-info {
+  background: #fdf3df;
+  border: 1px solid #ecd29a;
+  color: #6b4a12;
+}
+
+.status.pending { background: #fdf3df; color: #6b4a12; }
 
 
 
@@ -1126,4 +1259,42 @@ body.is-admin .dash-msg span { color: #77786f; font-size: .85rem; font-weight: 6
 
 
 
+body.is-admin .admin-shell { padding-top: 0; }
+body.is-admin .admin-side {
+  margin-top: 0; top: 0; height: 100vh;
+  position: sticky; align-self: start;
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+body.is-admin .admin-side-foot {
+  display: flex; flex-direction: column; gap: 4px; margin-top: auto;
+  padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .18);
+}
+body.is-admin .admin-side-foot .admin-link {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none;
+}
+body.is-admin .admin-side-foot .admin-link:hover { background: rgba(255, 255, 255, .12); }
+body.is-admin .admin-link-btn { width: 100%; background: none; border: 0; font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; }
 
+
+
+/* Fiches (admin) : même disposition que les événements, photo carrée grande */
+.biz-card { display: block; }
+.biz-row { display: flex; gap: 24px; align-items: center; }
+.biz-cover { flex: 0 0 240px; width: 240px; height: 240px; border-radius: 16px; overflow: hidden; background: rgba(0, 0, 0, 0.05); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #777; text-align: center; }
+.biz-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.biz-info { flex: 1; min-width: 0; }
+.biz-row .queue-actions { flex: 0 0 auto; }
+
+/* Bande de photos sous la fiche (plusieurs photos ou photo à valider) */
+.biz-card .queue-photos { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(0, 0, 0, 0.08); display: flex; flex-wrap: wrap; gap: 12px; }
+.queue-photo-item { display: flex; flex-direction: column; gap: 6px; width: 96px; }
+.queue-photo-item img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+.queue-photo-item .status { align-self: flex-start; }
+.queue-photo-actions { display: flex; flex-direction: column; gap: 4px; }
+
+/* Petits écrans : la photo passe au-dessus du texte, sur toute la largeur */
+@media (max-width: 700px) {
+  .biz-row { flex-wrap: wrap; }
+  .biz-cover { flex: 0 0 100%; width: 100%; height: 220px; }
+}

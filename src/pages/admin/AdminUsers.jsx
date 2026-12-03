@@ -5,6 +5,7 @@ import api from '../../api';
 const PER_PAGE = 15;
 
 // Gestion des comptes (maquette 36, ligne 38) : GET /admin/users, PATCH /admin/users/{id}/status
+// Validation des organisateurs (ligne 70) : valider = active, refuser = suspended
 export default function AdminUsers() {
   const { t, i18n } = useTranslation();
   const me = (() => { try { return JSON.parse(localStorage.getItem('user')); } catch { return null; } })();
@@ -19,7 +20,9 @@ export default function AdminUsers() {
   const [state, setState] = useState('loading');
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState('');
-  const seenRoles = useRef(new Set(['admin', 'merchant']));
+  const seenRoles = useRef(new Set(['user', 'merchant', 'organizer', 'admin']));
+
+  const pendingOrganizersOn = role === 'organizer' && status === 'pending';
 
   useEffect(() => {
     const timer = setTimeout(() => { setDebouncedQ(q.trim()); setPage(1); }, 350);
@@ -48,9 +51,12 @@ export default function AdminUsers() {
 
   useEffect(() => { load(); }, [load]);
 
-  async function toggle(u) {
-    const next = u.status === 'suspended' ? 'active' : 'suspended';
-    if (next === 'suspended' && !window.confirm(t('admin.users.confirmSuspend'))) return;
+  // Change le statut d'un compte : active (valider / réactiver) ou suspended (refuser / suspendre)
+  async function setUserStatus(u, next) {
+    if (next === 'suspended') {
+      const text = u.status === 'pending' ? t('admin.users.confirmReject') : t('admin.users.confirmSuspend');
+      if (!window.confirm(text)) return;
+    }
     setBusyId(u.id);
     setError('');
     try {
@@ -63,6 +69,18 @@ export default function AdminUsers() {
     }
   }
 
+  // Filtre rapide : organisateurs en attente de validation
+  function togglePendingOrganizers() {
+    if (pendingOrganizersOn) {
+      setRole('');
+      setStatus('');
+    } else {
+      setRole('organizer');
+      setStatus('pending');
+    }
+    setPage(1);
+  }
+
   const roleLabel = (r) => t(`admin.roles.${r}`, { defaultValue: r });
 
   return (
@@ -73,6 +91,14 @@ export default function AdminUsers() {
       </div>
 
       <div className="admin-filters">
+        <button
+          type="button"
+          className={`btn ${pendingOrganizersOn ? 'btn-primary' : 'btn-outline'}`}
+          onClick={togglePendingOrganizers}
+          aria-pressed={pendingOrganizersOn}
+        >
+          {t('admin.users.pendingOrganizers')}
+        </button>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('admin.users.search')} aria-label={t('admin.users.search')} />
         <select value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }} aria-label={t('admin.users.role')}>
           <option value="">{t('admin.users.role')} : {t('admin.users.all')}</option>
@@ -81,6 +107,7 @@ export default function AdminUsers() {
         <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label={t('admin.queue.filter')}>
           <option value="">{t('admin.queue.filter')} : {t('admin.users.all')}</option>
           <option value="active">{t('admin.status.active')}</option>
+          <option value="pending">{t('admin.status.pending')}</option>
           <option value="suspended">{t('admin.status.suspended')}</option>
         </select>
       </div>
@@ -117,8 +144,22 @@ export default function AdminUsers() {
                     <td className="admin-cell-action">
                       {locked ? (
                         <span className="muted">{isMe ? t('admin.users.self') : t('admin.users.locked')}</span>
+                      ) : u.status === 'pending' ? (
+                        <>
+                          <button type="button" className="btn btn-green" disabled={busyId === u.id} onClick={() => setUserStatus(u, 'active')}>
+                            {t('admin.queue.approve')}
+                          </button>{' '}
+                          <button type="button" className="btn btn-outline" disabled={busyId === u.id} onClick={() => setUserStatus(u, 'suspended')}>
+                            {t('admin.queue.reject')}
+                          </button>
+                        </>
                       ) : (
-                        <button type="button" className={`btn ${u.status === 'suspended' ? 'btn-green' : 'btn-outline'}`} disabled={busyId === u.id} onClick={() => toggle(u)}>
+                        <button
+                          type="button"
+                          className={`btn ${u.status === 'suspended' ? 'btn-green' : 'btn-outline'}`}
+                          disabled={busyId === u.id}
+                          onClick={() => setUserStatus(u, u.status === 'suspended' ? 'active' : 'suspended')}
+                        >
                           {u.status === 'suspended' ? t('admin.users.reactivate') : t('admin.users.suspend')}
                         </button>
                       )}
@@ -143,5 +184,7 @@ export default function AdminUsers() {
 }
 
 function chip2(s) {
-  return s === 'suspended' ? 'status off' : 'status';
+  if (s === 'suspended') return 'status off';
+  if (s === 'pending') return 'status pending';
+  return 'status';
 }

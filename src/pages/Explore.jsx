@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import BusinessCard from '../components/BusinessCard.jsx';
 import BusinessMap from '../components/BusinessMap.jsx';
+import useDebounce from '../hooks/useDebounce.js';
 
 export default function Explore() {
   const [categories, setCategories] = useState([]);
@@ -11,6 +12,7 @@ export default function Explore() {
   // La recherche de la page d'accueil arrive par l'adresse : /businesses?q=...
   const initialQ = new URLSearchParams(window.location.search).get('q') || '';
   const [search, setSearch] = useState(initialQ);
+  const debouncedSearch = useDebounce(search, 350);
   const [filters, setFilters] = useState({ q: initialQ, city: '', category_id: '', country_id: '' });
   const [geo, setGeo] = useState(null); // position de l'utilisateur (non enregistrée)
   const [radius, setRadius] = useState(10);
@@ -29,14 +31,11 @@ export default function Explore() {
     api.get('/cities').then((res) => setCities(res.data)).catch(() => {});
   }, []);
 
-  // Recherche texte : on attend la fin de la frappe
+  // Recherche texte : relancée automatiquement quand la frappe s'arrête
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setFilters((f) => (f.q === search ? f : { ...f, q: search }));
-      setPage(1);
-    }, 350);
-    return () => clearTimeout(timer);
-  }, [search]);
+    setFilters((f) => (f.q === debouncedSearch ? f : { ...f, q: debouncedSearch }));
+    setPage(1);
+  }, [debouncedSearch]);
 
   // Chargement des commerces
   useEffect(() => {
@@ -101,7 +100,7 @@ export default function Explore() {
 
   return (
     <div className="page">
-      <div className="eyebrow">Le répertoire</div>
+   
       <h2>Explorer les adresses</h2>
       <p className="lead">Des lieux indépendants, sélectionnés pour leur ancrage afro.</p>
 

@@ -1,3 +1,4 @@
+// src/api.js
 import axios from 'axios';
 import i18n from './i18n';
 
@@ -12,6 +13,11 @@ api.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${token}`;
   }
   config.headers['Accept-Language'] = i18n.resolvedLanguage || 'fr';
+
+  // Photo : laisse le navigateur écrire « multipart/form-data; boundary=… »
+  if (config.data instanceof FormData) {
+    config.headers.setContentType(false);
+  }
   return config;
 });
 

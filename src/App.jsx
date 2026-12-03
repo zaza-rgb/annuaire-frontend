@@ -29,6 +29,15 @@ import MerchantDashboard from './pages/merchant/MerchantDashboard.jsx';
 import MerchantForm from './pages/merchant/MerchantForm.jsx';
 import MerchantEdit from './pages/merchant/MerchantEdit.jsx';
 import Guide from './pages/Guide.jsx';
+import MerchantBusiness from './pages/merchant/MerchantBusiness.jsx';
+import ScrollNav from './components/ScrollNav.jsx';
+import OrganizerLayout from './pages/organizer/OrganizerLayout.jsx';
+import OrganizerDashboard from './pages/organizer/OrganizerDashboard.jsx';
+import OrganizerEvents from './pages/organizer/OrganizerEvents.jsx';
+import OrganizerEventNew from './pages/organizer/OrganizerEventNew.jsx';
+import OrganizerEventEdit from './pages/organizer/OrganizerEventEdit.jsx';
+import OrganizerRegistrations from './pages/organizer/OrganizerRegistrations.jsx';
+import OrganizerParticipants from './pages/organizer/OrganizerParticipants.jsx';
 
 function PrivateRoute({ children }) {
   return localStorage.getItem('token') ? children : <Navigate to="/login" replace />;
@@ -46,12 +55,13 @@ function ScrollToTop() {
 export default function App() {
   const [splashDone, setSplashDone] = useState(splashAlreadySeen);
   const { pathname } = useLocation();
+  const hideChrome = pathname.startsWith('/admin') || pathname.startsWith('/organizer');
 
   return (
     <LanguageGate>
       {!splashDone && <Splash onDone={() => setSplashDone(true)} />}
       <ScrollToTop />
-      <Navbar />
+      {!hideChrome && <Navbar />}
       {/* La clé relance une courte animation d'entrée à chaque changement de page */}
       <div key={pathname} className="route-fade">
         <Routes>
@@ -77,12 +87,25 @@ export default function App() {
             <Route index element={<MerchantDashboard />} />
             <Route path="new" element={<MerchantForm />} />
             <Route path=":id/edit" element={<MerchantEdit />} />
+            <Route path="business" element={<MerchantBusiness />} />
+          </Route>
+
+          {/* Espace organisateur */}
+          <Route path="/organizer" element={
+            <ProtectedRoute roles={['organizer']}><OrganizerLayout /></ProtectedRoute>}>
+            <Route index element={<OrganizerDashboard />} />
+            <Route path="events" element={<OrganizerEvents />} />
+            <Route path="events/new" element={<OrganizerEventNew />} />
+            <Route path="events/:id/edit" element={<OrganizerEventEdit />} />
+            <Route path="events/:id/registrations" element={<OrganizerRegistrations />} />
+            <Route path="participants" element={<OrganizerParticipants />} />
           </Route>
 
           {/* Espace administrateur */}
           <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminLayout /></ProtectedRoute>}>
             <Route index element={<AdminDashboard />} />
             <Route path="businesses" element={<AdminQueue key="businesses" kind="businesses" />} />
+            <Route path="events" element={<AdminQueue key="events" kind="events" />} />
             <Route path="reviews" element={<AdminQueue key="reviews" kind="reviews" />} />
             <Route path="photos" element={<AdminQueue key="photos" kind="photos" />} />
             <Route path="reports" element={<AdminQueue key="reports" kind="reports" />} />
@@ -103,7 +126,8 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
-      <Footer />
+      {!hideChrome && <Footer />}
+      {!hideChrome && <ScrollNav />}
     </LanguageGate>
   );
 }

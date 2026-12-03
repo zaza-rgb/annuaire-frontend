@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import { storageUrl } from '../../utils';
-import MerchantNav from '../../components/MerchantNav.jsx';
 import '../../merchant.css';
+import '../../merchant-edit.css';
+
+// Page vers laquelle on revient après l'enregistrement : le tableau de bord commerçant.
+// (La route /merchant/:id n'existe pas dans App.jsx, seulement /merchant, /merchant/new,
+// /merchant/:id/edit et /merchant/business.)
+const BUSINESS_PAGE = () => '/merchant';
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7]; // 1 = lundi … 7 = dimanche (comme l'API)
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -13,6 +18,7 @@ const MAX_PHOTO = 4 * 1024 * 1024;
 
 const hhmm = (v) => (v ? String(v).slice(0, 5) : '');
 const emptyHours = () => Object.fromEntries(DAYS.map((d) => [d, []]));
+const asList = (data) => (Array.isArray(data) ? data : data?.data || []);
 
 function hoursFromList(list) {
   const out = emptyHours();
@@ -32,47 +38,78 @@ function firstError(err) {
   return Array.isArray(first) ? first[0] : String(first);
 }
 
-// Page « Modifier ma fiche » (lignes 21, 22 et 17 de la checklist).
-// La fiche vient de GET /my-businesses (GET /businesses/{id} refuse les fiches non validées).
+// Message le plus précis d'une erreur d'API (422 détaillé, sinon message du serveur)
+const apiError = (err) => firstError(err) || err.response?.data?.message || null;
+
+// Badge d'état d'une photo (rien si elle est validée)
+const badgeStyle = { position: 'absolute', top: 8, left: 8 };
+
+// Page « Modifier mon établissement ».
+// La fiche et ses photos (tous statuts) viennent de GET /my-businesses.
 export default function MerchantEdit() {
   const { t } = useTranslation();
-  const { id } = useParams();
+  const params = useParams();
+  // Accepte les noms de paramètre courants selon la route, sinon prend le premier paramètre
+  const id = params.id ?? params.businessId ?? params.businessID ?? Object.values(params)[0];
   const location = useLocation();
+  const navigate = useNavigate();
   const justCreated = Boolean(location.state?.created);
 
   const [business, setBusiness] = useState(null);
   const [error, setError] = useState('');
   const [countries, setCountries] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [languages, setLanguages] = useState([]);
 
-  const [info, setInfo] = useState({ description: '', pricing: '', phone: '', country_id: '' });
+  const [info, setInfo] = useState({
+    name: '',
+    category_id: '',
+    country_id: '',
+    city: '',
+    address: '',
+    description: '',
+    pricing: '',
+    phone: '',
+  });
   const [languageIds, setLanguageIds] = useState([]);
   const [infoState, setInfoState] = useState({ busy: false, ok: '', err: '' });
 
   const [hours, setHours] = useState(emptyHours());
   const [hoursState, setHoursState] = useState({ busy: false, ok: '', err: '' });
 
-  const [photos, setPhotos] = useState([]);
   const [photoState, setPhotoState] = useState({ busy: false, ok: '', err: '' });
 
   useEffect(() => {
     let alive = true;
-    Promise.all([api.get('/my-businesses', { params: { per_page: 100 } }), api.get('/countries'), api.get('/languages')])
-      .then(([mine, c, l]) => {
+    Promise.all([
+      api.get('/my-businesses', { params: { per_page: 100 } }),
+      api.get('/countries'),
+      api.get('/languages'),
+      api.get('/categories'),
+    ])
+      .then(([mine, c, l, cat]) => {
         if (!alive) return;
-        const b = (mine.data.data || []).find((x) => String(x.id) === String(id));
+        const list = mine.data?.data || [];
+        const b = list.find((x) => String(x.id) === String(id));
         if (!b) {
+          // Diagnostic : ouvre la Console du navigateur pour voir ce message
+          console.warn('Fiche introuvable', { idUrl: id, params, idsApi: list.map((x) => x.id) });
           setError(t('merchant.edit.notFound'));
           return;
         }
         setBusiness(b);
-        setCountries(c.data);
-        setLanguages(l.data);
+        setCountries(asList(c.data));
+        setLanguages(asList(l.data));
+        setCategories(asList(cat.data));
         setInfo({
+          name: b.name || '',
+          category_id: b.category_id || '',
+          country_id: b.country_id || '',
+          city: b.city || '',
+          address: b.address || '',
           description: b.description || '',
           pricing: b.pricing || '',
           phone: b.phone || '',
-          country_id: b.country_id || '',
         });
         setLanguageIds((b.languages || []).map((x) => x.id));
         setHours(hoursFromList(b.opening_hours || b.openingHours));
@@ -86,42 +123,50 @@ export default function MerchantEdit() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  // Les photos publiées ne sont lisibles que sur une fiche validée
-  const loadPhotos = () =>
+  // Recharge la fiche (photos et statuts) sans toucher au formulaire en cours de saisie
+  const refreshBusiness = () =>
     api
-      .get(`/businesses/${id}`)
-      .then((res) => setPhotos(res.data.photos || []))
+      .get('/my-businesses', { params: { per_page: 100 } })
+      .then((res) => {
+        const b = (res.data?.data || []).find((x) => String(x.id) === String(id));
+        if (b) setBusiness(b);
+      })
       .catch(() => {});
-
-  useEffect(() => {
-    if (business?.status === 'approved') loadPhotos();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [business?.status, id]);
 
   // ---------- Informations et langues (PUT /businesses/{id}) ----------
   const saveInfo = async (e) => {
     e.preventDefault();
     setInfoState({ busy: true, ok: '', err: '' });
     const payload = {
+      name: info.name,
+      city: info.city,
+      address: info.address,
       description: info.description,
       pricing: info.pricing,
       phone: info.phone,
       language_ids: languageIds,
     };
+    if (info.category_id) payload.category_id = Number(info.category_id);
     if (info.country_id) payload.country_id = Number(info.country_id);
 
     try {
-      const { data } = await api.put(`/businesses/${id}`, payload);
-      setBusiness((b) => ({ ...b, ...data }));
-      setInfoState({ busy: false, ok: t('merchant.edit.saved'), err: '' });
+      await api.put(`/businesses/${id}`, payload);
+      // Retour à la page de détail de l'établissement
+      navigate(BUSINESS_PAGE(id), { state: { updated: true } });
     } catch (err) {
       const msg = err.response?.status === 422 ? firstError(err) : null;
       setInfoState({ busy: false, ok: '', err: msg || t('merchant.edit.saveError') });
+      // le message d'erreur est en bas du formulaire : on le montre
+      requestAnimationFrame(() =>
+        document.getElementById('me-info-msg')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+      );
     }
   };
 
   const toggleLanguage = (langId) =>
     setLanguageIds((ids) => (ids.includes(langId) ? ids.filter((x) => x !== langId) : [...ids, langId]));
+
+  const set = (field) => (e) => setInfo({ ...info, [field]: e.target.value });
 
   // ---------- Horaires (PUT /businesses/{id}/opening-hours) ----------
   const addSlot = (d) =>
@@ -184,18 +229,17 @@ export default function MerchantEdit() {
     try {
       await api.post(`/businesses/${id}/photos`, body);
       setPhotoState({ busy: false, ok: t('merchant.edit.uploaded'), err: '' });
+      refreshBusiness(); // la photo apparaît dans la galerie, avec son badge « En attente »
     } catch (err) {
-      const msg = err.response?.status === 422 ? firstError(err) : null;
-      setPhotoState({ busy: false, ok: '', err: msg || t('merchant.edit.photoError') });
+      setPhotoState({ busy: false, ok: '', err: apiError(err) || t('merchant.edit.photoError') });
     }
   };
 
   if (error) {
     return (
-      <div className="page">
-        <MerchantNav />
+      <div className="me-page">
         <p className="alert alert-error">{error}</p>
-        <Link to="/merchant" className="btn btn-light">
+        <Link to="/merchant" className="me-btn me-btn-light">
           {t('merchant.edit.back')}
         </Link>
       </div>
@@ -203,133 +247,195 @@ export default function MerchantEdit() {
   }
   if (!business) {
     return (
-      <div className="page">
-        <MerchantNav />
+      <div className="me-page">
         <p>{t('merchant.dashboard.loading')}</p>
       </div>
     );
   }
 
-  const approved = business.status === 'approved';
-  const Msg = ({ s }) => (
-    <>
-      {s.ok && <p className="m-ok">{s.ok}</p>}
-      {s.err && <p className="alert alert-error">{s.err}</p>}
-    </>
+  // Seule une fiche refusée bloque l'ajout de photos
+  const canAddPhoto = business.status !== 'rejected';
+  const photos = business.photos || [];
+  // Photo principale : la première validée, sinon la première envoyée
+  const mainPhoto = photos.find((p) => p.status === 'approved') || photos[0];
+  const cover = mainPhoto?.file_path ? storageUrl(mainPhoto.file_path) : null;
+  // La galerie ne montre que les AUTRES photos : la principale est déjà affichée en haut
+  const otherPhotos = photos.filter((p) => !mainPhoto || p.id !== mainPhoto.id);
+
+  const badgeLabel = (status) =>
+    status === 'rejected'
+      ? t('merchant.edit.photoRejectedBadge', 'Refusée')
+      : t('merchant.edit.photoPending', 'En attente');
+
+  const Msg = ({ s, id: msgId }) => (
+    <div id={msgId}>
+      {s.ok && <p className="me-ok">{s.ok}</p>}
+      {s.err && <p className="me-error">{s.err}</p>}
+    </div>
   );
 
   return (
-    <div className="page">
-      <MerchantNav />
+    <div className="me-page">
+      <h1 className="me-title">{t('editPage.title')}</h1>
 
-      <div className="m-head">
-        <div>
-          <div className="eyebrow">{t('merchant.edit.eyebrow')}</div>
-          <h1>{business.name}</h1>
-          <p className="m-muted">
-            {[business.category?.name, business.address, business.city].filter(Boolean).join(', ')}{' '}
-            <span className={`m-badge m-badge-${business.status}`}>{t(`merchant.status.${business.status}`)}</span>
-          </p>
+      {justCreated && <p className="me-ok">{t('merchant.edit.created')}</p>}
+
+      <div className="me-layout">
+      {/* Fiche : photo + champs principaux, comme sur la maquette */}
+      <form className="me-card me-main" onSubmit={saveInfo}>
+        <div className="me-top">
+          <div className="me-photos">
+            {/* Photo principale (celle qui sert de couverture sur la carte de l'annuaire) */}
+            <div className="me-thumb" style={{ position: 'relative' }}>
+              {cover ? <img src={cover} alt={business.name} /> : <span>{t('editPage.noPhoto')}</span>}
+              {mainPhoto && mainPhoto.status !== 'approved' && (
+                <span className={`me-badge me-badge--${mainPhoto.status}`} style={badgeStyle}>
+                  {badgeLabel(mainPhoto.status)}
+                </span>
+              )}
+            </div>
+
+            {canAddPhoto ? (
+              <label className={`me-upload ${photoState.busy ? 'is-disabled' : ''}`}>
+                <span className="me-upload-icon" aria-hidden="true">
+                  +
+                </span>
+                <strong>{photoState.busy ? t('merchant.edit.uploading') : t('editPage.addPhoto')}</strong>
+                <small>{t('editPage.photoFormats')}</small>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={onPhoto}
+                  disabled={photoState.busy}
+                  hidden
+                />
+              </label>
+            ) : (
+              <button
+                type="button"
+                className="me-upload is-locked"
+                aria-disabled="true"
+                onClick={() => setPhotoState({ busy: false, ok: '', err: t('editPage.photoRejected') })}
+              >
+                <strong>{t('editPage.addPhoto')}</strong>
+                <small>{t('editPage.photoRejected')}</small>
+              </button>
+            )}
+          </div>
+
+          <div className="me-fields">
+            <div className="me-field">
+              <label htmlFor="name">{t('editPage.name')}</label>
+              <input id="name" required maxLength={150} value={info.name} onChange={set('name')} />
+            </div>
+            <div className="me-field">
+              <label htmlFor="category_id">{t('editPage.category')}</label>
+              <select id="category_id" required value={info.category_id} onChange={set('category_id')}>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="me-field">
+              <label htmlFor="country_id">{t('merchant.form.country')}</label>
+              <select id="country_id" value={info.country_id} onChange={set('country_id')}>
+                {countries.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="me-field">
+              <label htmlFor="city">{t('editPage.city')}</label>
+              <input id="city" required maxLength={100} value={info.city} onChange={set('city')} />
+            </div>
+            <div className="me-field me-span">
+              <label htmlFor="address">{t('editPage.address')}</label>
+              <input id="address" required maxLength={255} value={info.address} onChange={set('address')} />
+            </div>
+          </div>
         </div>
-        <div className="m-card-actions">
-          <Link to="/merchant" className="btn btn-light">
-            {t('merchant.edit.back')}
-          </Link>
-          {approved && (
-            <>
-              <Link to={`/merchant/${id}/reviews`} className="btn btn-light">
-                {t('merchant.dashboard.reviews')}
-              </Link>
-              <Link to={`/businesses/${id}`} className="btn btn-ghost">
-                {t('merchant.edit.viewPublic')}
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
 
-      {justCreated && <p className="m-ok">{t('merchant.edit.created')}</p>}
-      {business.status === 'pending' && !justCreated && <p className="m-note">{t('merchant.dashboard.pendingNote')}</p>}
+        <Msg s={photoState} />
 
-      {/* Informations et langues */}
-      <form className="panel" onSubmit={saveInfo}>
-        <h3>{t('merchant.edit.infoTitle')}</h3>
-        <p className="m-muted">{t('merchant.edit.fixedNote')}</p>
+        {/* Galerie : les autres photos de la fiche, avec leur statut (la principale est affichée en haut) */}
+        {otherPhotos.length > 0 && (
+          <ul className="me-gallery">
+            {otherPhotos.map((p) => (
+              <li key={p.id} className="me-gallery-item">
+                <img src={storageUrl(p.file_path)} alt="" loading="lazy" />
+                {p.status !== 'approved' && (
+                  <span className={`me-badge me-badge--${p.status}`}>{badgeLabel(p.status)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
 
-        <div className="field">
+        <div className="me-field">
           <label htmlFor="description">{t('merchant.form.description')}</label>
-          <textarea
-            id="description"
-            rows={5}
-            value={info.description}
-            onChange={(e) => setInfo({ ...info, description: e.target.value })}
-          />
+          <textarea id="description" rows={5} value={info.description} onChange={set('description')} />
         </div>
-        <div className="field">
-          <label htmlFor="pricing">{t('merchant.form.pricing')}</label>
-          <textarea
-            id="pricing"
-            rows={3}
-            placeholder={t('merchant.form.pricingPlaceholder')}
-            value={info.pricing}
-            onChange={(e) => setInfo({ ...info, pricing: e.target.value })}
-          />
-        </div>
-        <div className="form-grid">
-          <div className="field">
-            <label htmlFor="phone">{t('merchant.form.phone')}</label>
-            <input
-              id="phone"
-              maxLength={20}
-              placeholder="+55 …"
-              value={info.phone}
-              onChange={(e) => setInfo({ ...info, phone: e.target.value })}
+
+        <div className="me-cols">
+          <div className="me-field">
+            <label htmlFor="pricing">{t('merchant.form.pricing')}</label>
+            <textarea
+              id="pricing"
+              rows={3}
+              placeholder={t('merchant.form.pricingPlaceholder')}
+              value={info.pricing}
+              onChange={set('pricing')}
             />
           </div>
-          <div className="field">
-            <label htmlFor="country_id">{t('merchant.form.country')}</label>
-            <select
-              id="country_id"
-              value={info.country_id}
-              onChange={(e) => setInfo({ ...info, country_id: e.target.value })}
-            >
-              {countries.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+          <div className="me-field">
+            <label htmlFor="phone">{t('merchant.form.phone')}</label>
+            <input id="phone" maxLength={20} placeholder="+55 …" value={info.phone} onChange={set('phone')} />
           </div>
         </div>
 
-        <fieldset className="m-langs">
+        <fieldset className="me-langs">
           <legend>{t('merchant.edit.languagesTitle')}</legend>
           {languages.map((l) => (
-            <label key={l.id} className="m-check">
+            <label key={l.id} className="me-check">
               <input type="checkbox" checked={languageIds.includes(l.id)} onChange={() => toggleLanguage(l.id)} />
               {l.name}
             </label>
           ))}
         </fieldset>
 
-        <Msg s={infoState} />
-        <button type="submit" className="btn btn-primary" disabled={infoState.busy}>
-          {infoState.busy ? t('merchant.edit.saving') : t('merchant.edit.save')}
-        </button>
+        <Msg s={infoState} id="me-info-msg" />
+
+        <div className="me-actions">
+          <Link to={BUSINESS_PAGE(id)} className="me-btn me-btn-light">
+            {t('editPage.cancel')}
+          </Link>
+          <button type="submit" className="me-btn me-btn-primary" disabled={infoState.busy}>
+            {infoState.busy ? t('merchant.edit.saving') : t('merchant.edit.save')}
+          </button>
+        </div>
       </form>
 
-      {/* Horaires */}
-      <section className="panel">
-        <h3>{t('merchant.edit.hoursTitle')}</h3>
-        <p className="m-muted">{t('merchant.edit.hoursHint')}</p>
+      {/* Horaires : carte à droite de la fiche */}
+      <aside className="me-card me-hours">
+        <h2 className="me-h2">{t('merchant.edit.hoursTitle')}</h2>
+        <p className="me-muted">{t('merchant.edit.hoursHint')}</p>
 
-        {DAYS.map((d, i) => (
-          <div className="m-hours-row" key={d}>
-            <div className="m-hours-day">{t(`days.${DAY_KEYS[i]}`)}</div>
-            <div className="m-hours-slots">
-              {hours[d].length === 0 && <span className="m-muted">{t('merchant.edit.closed')}</span>}
+        <ul className="me-days">
+          {DAYS.map((d, i) => (
+            <li className={`me-day ${hours[d].length ? 'is-open' : 'is-closed'}`} key={d}>
+              <div className="me-day-head">
+                <span className="me-day-name">{t(`days.${DAY_KEYS[i]}`)}</span>
+                {hours[d].length === 0 && <span className="me-pill">{t('merchant.edit.closed')}</span>}
+                <button type="button" className="me-add" onClick={() => addSlot(d)}>
+                  + {t('merchant.edit.addSlot')}
+                </button>
+              </div>
               {hours[d].map((s, k) => (
-                <div className="m-slot" key={k}>
+                <div className="me-slot" key={k}>
                   <input
                     type="time"
                     aria-label={t('merchant.edit.opens')}
@@ -343,55 +449,32 @@ export default function MerchantEdit() {
                     value={s.closes_at}
                     onChange={(e) => editSlot(d, k, 'closes_at', e.target.value)}
                   />
-                  <button type="button" className="btn btn-ghost" onClick={() => removeSlot(d, k)}>
-                    {t('merchant.edit.removeSlot')}
+                  <button
+                    type="button"
+                    className="me-x"
+                    aria-label={t('merchant.edit.removeSlot')}
+                    title={t('merchant.edit.removeSlot')}
+                    onClick={() => removeSlot(d, k)}
+                  >
+                    ×
                   </button>
                 </div>
               ))}
-              <button type="button" className="btn btn-light" onClick={() => addSlot(d)}>
-                {t('merchant.edit.addSlot')}
-              </button>
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ul>
 
         <Msg s={hoursState} />
-        <button type="button" className="btn btn-primary" onClick={saveHours} disabled={hoursState.busy}>
+        <button
+          type="button"
+          className="me-btn me-btn-primary me-btn-block"
+          onClick={saveHours}
+          disabled={hoursState.busy}
+        >
           {hoursState.busy ? t('merchant.edit.saving') : t('merchant.edit.saveHours')}
         </button>
-      </section>
-
-      {/* Photos */}
-      <section className="panel">
-        <h3>{t('merchant.edit.photosTitle')}</h3>
-        {!approved ? (
-          <p className="m-muted">{t('merchant.edit.photosLocked')}</p>
-        ) : (
-          <>
-            <p className="m-muted">{t('merchant.edit.photosHint')}</p>
-            {photos.length === 0 ? (
-              <p className="m-muted">{t('merchant.edit.noPhotos')}</p>
-            ) : (
-              <div className="photo-grid">
-                {photos.map((p) => (
-                  <img key={p.id} src={storageUrl(p.file_path)} alt={t('detail.photoAlt', { name: business.name })} />
-                ))}
-              </div>
-            )}
-            <Msg s={photoState} />
-            <label className={`btn btn-primary m-upload ${photoState.busy ? 'disabled' : ''}`}>
-              {photoState.busy ? t('merchant.edit.uploading') : t('merchant.edit.upload')}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={onPhoto}
-                disabled={photoState.busy}
-                hidden
-              />
-            </label>
-          </>
-        )}
-      </section>
+      </aside>
+      </div>
     </div>
   );
 }

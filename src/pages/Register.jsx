@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Clock } from 'lucide-react';
 import api from '../api';
 
 export default function Register() {
@@ -19,6 +20,7 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [pending, setPending] = useState(false); // compte organisateur créé, en attente de validation
 
   useEffect(() => {
     api
@@ -47,9 +49,16 @@ export default function Register() {
 
     try {
       const res = await api.post('/register', form);
+
+      // Compte organisateur : créé en attente, l'API ne renvoie aucun jeton
+      if (!res.data.token) {
+        setPending(true);
+        return;
+      }
+
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
-      navigate('/businesses');
+      navigate(res.data.user?.role === 'merchant' ? '/merchant/new' : '/businesses');
     } catch (error) {
       if (error.response?.status === 422) {
         setErrors(error.response.data.errors);
@@ -64,10 +73,32 @@ export default function Register() {
   const err = (field) =>
     errors[field] ? <p className="field-error">{errors[field][0]}</p> : null;
 
+  // Écran affiché après l'inscription d'un organisateur
+  if (pending) {
+    return (
+      <div className="page narrow-620">
+        <div className="panel big" style={{ textAlign: 'center' }}>
+          <Clock size={42} aria-hidden="true" />
+          <div className="eyebrow">{t('auth.register.pendingEyebrow', 'Compte organisateur')}</div>
+          <h2>{t('auth.register.pendingTitle', 'Compte créé, en attente de validation')}</h2>
+          <p>
+            {t(
+              'auth.register.pendingText',
+              'Un administrateur doit valider ton compte avant que tu puisses créer des événements. Tu pourras te connecter dès que ce sera fait.'
+            )}
+          </p>
+          <Link className="btn btn-primary" to="/login">
+            {t('auth.register.pendingLogin', 'Aller à la connexion')}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page narrow-620">
       <div className="panel big">
-        <div className="eyebrow">{t('auth.register.eyebrow')}</div>
+        
         <h2>{t('auth.register.title')}</h2>
 
         {message && <p className="alert alert-error">{message}</p>}
@@ -146,8 +177,17 @@ export default function Register() {
               <select id="account_type" name="account_type" value={form.account_type} onChange={handleChange}>
                 <option value="user">{t('auth.register.typeUser')}</option>
                 <option value="merchant">{t('auth.register.typeMerchant')}</option>
+                <option value="organizer">{t('auth.register.typeOrganizer', 'Organisateur d’événements')}</option>
               </select>
               {err('account_type')}
+              {form.account_type === 'organizer' && (
+                <p className="field-hint">
+                  {t(
+                    'auth.register.organizerNote',
+                    'Les comptes organisateurs sont validés par un administrateur avant de pouvoir créer des événements.'
+                  )}
+                </p>
+              )}
             </div>
           </div>
 

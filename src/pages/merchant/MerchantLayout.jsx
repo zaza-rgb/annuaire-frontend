@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   BarChart3,
   Bell,
+  ChevronDown,
   Images,
   LayoutDashboard,
   LogOut,
@@ -16,20 +17,20 @@ import {
 } from 'lucide-react';
 import api from '../../api';
 import '../../merchant-dashboard.css';
+import '../../merchant-layout.css';
 
-// Menu de l'espace commerçant (maquette « Espace Commerçant »).
-// Un élément sans `to` n'a pas encore de page : il est affiché grisé avec « Bientôt ».
-const ITEMS = [
-  { key: 'dashboard', to: '/merchant', end: true, icon: LayoutDashboard },
-  { key: 'business', icon: Store },
-  { key: 'add', to: '/merchant/new', icon: PlusCircle },
-  { key: 'photos', icon: Images },
-  { key: 'reviews', icon: Star },
-  { key: 'messages', to: '/messages', icon: MessageCircle },
-  { key: 'stats', icon: BarChart3 },
-  { key: 'notifications', icon: Bell },
-  { key: 'settings', to: '/profile', icon: Settings },
-];
+// Libellés par défaut si une clé manque dans les fichiers de traduction.
+const DEFAULT_LABELS = {
+  dashboard: 'Tableau de bord',
+  business: 'Mon établissement',
+  register: 'Inscrire mon établissement',
+  photos: 'Galerie photos',
+  reviews: 'Mes avis',
+  messages: 'Messagerie',
+  stats: 'Statistiques',
+  notifications: 'Notifications',
+  settings: 'Paramètres',
+};
 
 function readUser() {
   try {
@@ -39,16 +40,78 @@ function readUser() {
   }
 }
 
-// Route parente de /merchant : menu à gauche, puis la page choisie dans <Outlet />.
+// Menu de l'espace commerçant (maquette « Espace Commerçant »).
+// Un élément sans `to` n'a pas encore de page : il est affiché grisé avec « Bientôt ».
+// Un commerçant n'a qu'une activité : tant qu'il n'en a pas, le menu propose « Inscrire mon établissement » ;
+// dès qu'il en a une (en attente ou validée), cette entrée devient « Mon établissement » (page de sa fiche).
+function buildItems(businessId) {
+  return [
+    { key: 'dashboard', to: '/merchant', end: true, icon: LayoutDashboard },
+    businessId
+      ? { key: 'business', to: `/merchant/${businessId}/edit`, icon: Store }
+      : { key: 'register', to: '/merchant/new', icon: PlusCircle },
+    { key: 'photos', icon: Images },
+    { key: 'reviews', icon: Star },
+    { key: 'messages', to: '/messages', icon: MessageCircle },
+    { key: 'stats', icon: BarChart3 },
+    { key: 'notifications', icon: Bell },
+    { key: 'settings', to: '/profile', icon: Settings },
+  ];
+}
+
+// Titre affiché dans la barre du haut selon la page
+function titleKey(pathname) {
+  if (pathname.endsWith('/new')) return 'register';
+  if (pathname.endsWith('/edit')) return 'business';
+  return 'dashboard';
+}
+
+// Route parente de /merchant : menu à gauche, barre du haut, puis la page choisie dans <Outlet />.
 // Pendant qu'elle est affichée, la navbar et le pied de page du site sont masqués (classe is-merchant).
+// Les pages enfants reçoivent { unread } avec useOutletContext().
 export default function MerchantLayout() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const name = readUser()?.name || '';
+  const [businessId, setBusinessId] = useState(null);
+  const [unread, setUnread] = useState(0);
 
   useEffect(() => {
     document.body.classList.add('is-merchant');
     return () => document.body.classList.remove('is-merchant');
   }, []);
+
+  // On relit la fiche à chaque changement de page : le menu change dès qu'elle est créée.
+  useEffect(() => {
+    let alive = true;
+    api
+      .get('/my-businesses', { params: { per_page: 100 } })
+      .then((res) => {
+        if (!alive) return;
+        const current = (res.data.data || []).find((b) => b.status !== 'rejected');
+        setBusinessId(current ? current.id : null);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [pathname]);
+
+  // Messages non lus (GET /conversations/unread-count), actualisés toutes les 30 secondes
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      api
+        .get('/conversations/unread-count')
+        .then((res) => alive && setUnread(Number(res.data.unread_count) || 0))
+        .catch(() => {});
+    load();
+    const timer = setInterval(load, 30000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [pathname]);
 
   // ATTENTION : à aligner sur le bouton « Déconnexion » de Navbar.jsx
   // (clés du localStorage et adresse de connexion à vérifier).
@@ -63,25 +126,18 @@ export default function MerchantLayout() {
     window.location.assign('/login');
   };
 
+  const label = (key) => t(`merchant.nav.${key}`, { defaultValue: DEFAULT_LABELS[key] });
+  const badge = unread > 99 ? '99+' : unread;
+
   return (
     <div className="mlay">
-      <aside className="mlay-side" aria-label={t('merchant.nav.menu')}>
+      <aside className="mlay-side" aria-label={t('merchant.nav.menu', { defaultValue: 'Menu' })}>
         <Link to="/" className="mlay-brand">
           afro<em>ponte</em>
         </Link>
 
-        <div className="mlay-me">
-          <span className="mlay-me__avatar" aria-hidden="true">
-            {name.charAt(0).toUpperCase() || '?'}
-          </span>
-          <div>
-            <strong>{name}</strong>
-            <span>{t('merchant.nav.role')}</span>
-          </div>
-        </div>
-
         <nav className="mlay-nav">
-          {ITEMS.map(({ key, to, end, icon: Icon }) =>
+          {buildItems(businessId).map(({ key, to, end, icon: Icon }) =>
             to ? (
               <NavLink
                 key={key}
@@ -90,13 +146,14 @@ export default function MerchantLayout() {
                 className={({ isActive }) => `mlay-item${isActive ? ' is-active' : ''}`}
               >
                 <Icon size={18} aria-hidden="true" />
-                <span>{t(`merchant.nav.${key}`)}</span>
+                <span>{label(key)}</span>
+                {key === 'messages' && unread > 0 && <b className="mlay-count">{badge}</b>}
               </NavLink>
             ) : (
               <span key={key} className="mlay-item is-soon" aria-disabled="true">
                 <Icon size={18} aria-hidden="true" />
-                <span>{t(`merchant.nav.${key}`)}</span>
-                <em>{t('merchant.nav.soon')}</em>
+                <span>{label(key)}</span>
+                <em>{t('merchant.nav.soon', { defaultValue: 'Bientôt' })}</em>
               </span>
             ),
           )}
@@ -105,17 +162,37 @@ export default function MerchantLayout() {
         <div className="mlay-foot">
           <Link to="/" className="mlay-item">
             <Undo2 size={18} aria-hidden="true" />
-            <span>{t('merchant.nav.backSite')}</span>
+            <span>{t('merchant.nav.backSite', { defaultValue: 'Retour au site' })}</span>
           </Link>
-          <button type="button" className="mlay-item" onClick={logout}>
+          <button type="button" className="mlay-item mlay-logout" onClick={logout}>
             <LogOut size={18} aria-hidden="true" />
-            <span>{t('merchant.nav.logout')}</span>
+            <span>{t('merchant.nav.logout', { defaultValue: 'Déconnexion' })}</span>
           </button>
         </div>
+
+        <div className="mlay-art" aria-hidden="true" />
       </aside>
 
       <main className="mlay-main">
-        <Outlet />
+        {/* Barre du haut : titre de la page, messages non lus, compte */}
+        <header className="mlay-top">
+          <h1>{label(titleKey(pathname))}</h1>
+          <div className="mlay-top__right">
+            <Link to="/messages" className="mlay-bell" aria-label={label('messages')}>
+              <Bell size={22} />
+              {unread > 0 && <span className="mlay-bell__dot">{badge}</span>}
+            </Link>
+            <Link to="/profile" className="mlay-user">
+              <span className="mlay-user__avatar" aria-hidden="true">
+                {name.charAt(0).toUpperCase() || '?'}
+              </span>
+              <span className="mlay-user__name">{name}</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </header>
+
+        <Outlet context={{ unread }} />
       </main>
     </div>
   );

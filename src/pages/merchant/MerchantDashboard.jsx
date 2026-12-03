@@ -1,253 +1,306 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  ChevronRight,
-  CircleCheck,
-  Clock,
-  MessageCircle,
-  Plus,
-  Star,
-  Store,
-  UserRound,
-} from 'lucide-react';
+import { ArrowRight, CircleCheck, CircleX, Clock, Mail, Star, Store } from 'lucide-react';
 import api from '../../api';
-import { formatRating } from '../../utils';
-import '../../merchant.css';
+import { formatRating, storageUrl } from '../../utils';
+import '../../merchant-home.css';
 
+// Pages réellement disponibles : passe à true quand la page existe (lien « Voir tout », etc.)
+const READY = { reviews: false };
 
-const FILTERS = ['all', 'pending', 'approved', 'rejected'];
+// ---------- Petits outils ----------
+const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
-function readUser() {
-  try {
-    return JSON.parse(localStorage.getItem('user') || 'null');
-  } catch {
-    return null;
+// Nombre d'avis par mois sur les 6 derniers mois (à partir des avis validés renvoyés par GET /businesses/{id})
+function monthlyCounts(reviews, lang) {
+  const now = new Date();
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({
+      key: `${d.getFullYear()}-${d.getMonth()}`,
+      label: d.toLocaleDateString(lang, { month: 'short' }).replace('.', ''),
+      count: 0,
+    });
   }
+  (reviews || []).forEach((r) => {
+    const d = new Date(r.created_at);
+    const m = months.find((x) => x.key === `${d.getFullYear()}-${d.getMonth()}`);
+    if (m) m.count += 1;
+  });
+  return months;
 }
 
-// Tableau de bord du commerçant : GET /my-businesses (ligne 24 de la checklist).
-// On charge toutes les fiches d'un coup (100 au maximum) pour filtrer et compter sans autre appel.
-// Le menu à gauche vient de MerchantLayout (route parente).
-// Visites, consultations et courbe d'activité : à venir avec l'API Statistiques (phase 7.7).
+// « il y a 2 h », « hier », etc.
+function ago(iso, lang) {
+  const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+  const abs = Math.abs(diff);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+  if (abs < 2592000) return rtf.format(Math.round(diff / 86400), 'day');
+  return new Date(iso).toLocaleDateString(lang);
+}
+
+function Stars({ value }) {
+  const n = Math.round(Number(value) || 0);
+  return (
+    <span className="mh-stars" aria-label={`${n}/5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={i <= n ? 'on' : ''}>
+          ★
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Courbe en SVG (aucune bibliothèque) : nombre d'avis par mois
+function LineChart({ data }) {
+  const W = 560;
+  const H = 230;
+  const L = 36;
+  const R = 18;
+  const T = 18;
+  const B = 34;
+  const max = Math.max(1, ...data.map((d) => d.count));
+  const top = max <= 4 ? 4 : Math.ceil(max / 4) * 4;
+  const x = (i) => L + (i * (W - L - R)) / (data.length - 1);
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  const pts = data.map((d, i) => [x(i), y(d.count)]);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
+  const area = `${line} L${x(data.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
+  const ticks = [0, top / 2, top];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="mh-chart" role="img">
+      <defs>
+        <linearGradient id="mhArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1f9d55" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#1f9d55" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+      {ticks.map((v) => (
+        <g key={v}>
+          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="mh-grid" />
+          <text x={L - 8} y={y(v) + 4} textAnchor="end" className="mh-axis">
+            {v}
+          </text>
+        </g>
+      ))}
+      <path d={area} fill="url(#mhArea)" />
+      <path d={line} className="mh-line" fill="none" />
+      {pts.map((p, i) => (
+        <circle key={data[i].key} cx={p[0]} cy={p[1]} r="4.5" className="mh-dot" />
+      ))}
+      {data.map((d, i) => (
+        <text key={d.key} x={x(i)} y={H - 10} textAnchor="middle" className="mh-axis">
+          {capitalize(d.label)}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// Tableau de bord du commerçant : un seul établissement par commerçant.
+// Données : GET /me, GET /my-businesses, GET /conversations/unread-count et,
+// si la fiche est validée, GET /businesses/{id} (photos et avis).
 export default function MerchantDashboard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage || i18n.language || 'fr';
+  const { unread = 0 } = useOutletContext() || {}; // messages non lus, fournis par MerchantLayout
+  const [me, setMe] = useState(null);
   const [items, setItems] = useState(null);
+  const [details, setDetails] = useState(null);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('all');
-  const firstName = (readUser()?.name || '').split(' ')[0] || t('merchant.dash.fallbackName');
 
   useEffect(() => {
     api
       .get('/my-businesses', { params: { per_page: 100 } })
       .then((res) => setItems(res.data.data || []))
-      .catch(() => setError(t('merchant.dashboard.loadError')));
+      .catch(() => setError(t('merchant.home.loadError')));
+    api
+      .get('/me')
+      .then((res) => setMe(res.data.user || res.data))
+      .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const count = (status) =>
-    status === 'all' ? (items || []).length : (items || []).filter((b) => b.status === status).length;
+  // Une seule activité : la fiche en attente ou validée (sinon la plus récente)
+  const business = useMemo(
+    () => (items || []).find((b) => b.status !== 'rejected') || (items || [])[0] || null,
+    [items]
+  );
+  const active = business && business.status !== 'rejected';
+  const approved = business?.status === 'approved';
 
-  const shown = (items || []).filter((b) => filter === 'all' || b.status === filter);
+  useEffect(() => {
+    if (!approved) {
+      setDetails(null);
+      return;
+    }
+    api
+      .get(`/businesses/${business.id}`)
+      .then((res) => setDetails(res.data))
+      .catch(() => {});
+  }, [approved, business?.id]);
 
-  // Chiffres calculés à partir des fiches déjà chargées (aucune autre API)
-  const stats = useMemo(() => {
-    const list = items || [];
-    const reviews = list.reduce((sum, b) => sum + (b.reviews_count || 0), 0);
-    const weighted = list.reduce(
-      (sum, b) => sum + (b.reviews_count ? Number(b.average_rating || 0) * b.reviews_count : 0),
-      0,
+  // Nom : réponse de /me, sinon utilisateur mémorisé par la connexion (évite un instant sans nom)
+  const storedName = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('user') || 'null')?.name || '';
+    } catch {
+      return '';
+    }
+  })();
+  const name = capitalize(me?.name || storedName);
+  const reviews = details?.reviews || [];
+  const months = useMemo(() => monthlyCounts(reviews, lang), [reviews, lang]);
+  const cover = (details?.photos || []).find((p) => !p.review_id) || (details?.photos || [])[0];
+  const hasRating = business && business.average_rating !== null && business.average_rating !== undefined;
+
+  if (error) {
+    return (
+      <div className="mh-page">
+        <p className="mh-alert">{error}</p>
+      </div>
     );
-    return {
-      total: list.length,
-      approved: list.filter((b) => b.status === 'approved').length,
-      pending: list.filter((b) => b.status === 'pending').length,
-      rejected: list.filter((b) => b.status === 'rejected').length,
-      reviews,
-      average: reviews > 0 ? weighted / reviews : null,
-    };
-  }, [items]);
+  }
+  if (!items) {
+    return (
+      <div className="mh-page">
+        <p>{t('merchant.dashboard.loading')}</p>
+      </div>
+    );
+  }
 
-  const cards = [
-    { key: 'total', tone: 'green', icon: Store, value: stats.total },
-    { key: 'approved', tone: 'leaf', icon: CircleCheck, value: stats.approved },
-    { key: 'pending', tone: 'orange', icon: Clock, value: stats.pending },
-    { key: 'reviews', tone: 'plum', icon: MessageCircle, value: stats.reviews },
+  // Bouton principal de la bannière
+  let cta;
+  if (!active) {
+    cta = { to: '/merchant/new', label: t('merchant.home.ctaRegister') };
+  } else if (approved) {
+    cta = { to: `/businesses/${business.id}`, label: t('merchant.home.ctaView') };
+  } else {
+    cta = { to: `/merchant/${business.id}/edit`, label: t('merchant.home.ctaComplete') };
+  }
+
+  const statusIcon =
+    business?.status === 'approved' ? (
+      <CircleCheck size={22} />
+    ) : business?.status === 'rejected' ? (
+      <CircleX size={22} />
+    ) : (
+      <Clock size={22} />
+    );
+
+  const kpis = [
     {
-      key: 'average',
-      tone: 'gold',
-      icon: Star,
-      value: stats.average === null ? '—' : formatRating(stats.average),
+      tone: business?.status === 'approved' ? 'green' : business?.status === 'rejected' ? 'red' : 'orange',
+      icon: statusIcon,
+      value: business ? t(`merchant.status.${business.status}`) : '—',
+      label: t('merchant.home.kpiStatus'),
+      small: true,
     },
+    { tone: 'green', icon: <Star size={22} />, value: business ? business.reviews_count ?? 0 : 0, label: t('merchant.home.kpiReviews') },
+    {
+      tone: 'orange',
+      icon: <Star size={22} fill="currentColor" />,
+      value: hasRating ? formatRating(business.average_rating) : '—',
+      label: t('merchant.home.kpiRating'),
+    },
+    { tone: 'blue', icon: <Mail size={22} />, value: unread, label: t('merchant.home.kpiMessages') },
   ];
 
-  const bars = [
-    { status: 'approved', value: stats.approved },
-    { status: 'pending', value: stats.pending },
-    { status: 'rejected', value: stats.rejected },
-  ];
+  const lastReviews = reviews.slice(0, 3); // GET /businesses/{id} les renvoie du plus récent au plus ancien
 
   return (
-    <div className="dsh">
-      {/* Bannière d'accueil */}
-      <section className="dsh-hero">
-        <div className="dsh-hero__text">
-          <h1>{t('merchant.dash.hello', { name: firstName })}</h1>
-          <p>{t('merchant.dash.heroText')}</p>
-          <Link to="/merchant/new" className="dsh-hero__btn">
-            <Plus size={16} aria-hidden="true" /> {t('merchant.dashboard.add')}
-          </Link>
+    <div className="mh-page">
+      {/* Bannière (la barre du haut est dans MerchantLayout) */}
+      <section className="mh-hero">
+        {cover && (
+          <div
+            className="mh-hero-photo"
+            style={{ backgroundImage: `url(${storageUrl(cover.file_path)})` }}
+            aria-hidden="true"
+          />
+        )}
+        <div className="mh-hero-body">
+          <h2>
+            {t('merchant.home.hello')} <em>{name}</em> !
+          </h2>
+          <p>{t('merchant.home.subtitle')}</p>
+          <div className="mh-hero-actions">
+            <Link to={cta.to} className="mh-cta">
+              {!active ? <Store size={20} /> : null}
+              {cta.label}
+              <ArrowRight size={20} />
+            </Link>
+            {approved && (
+              <Link to={`/merchant/${business.id}/edit`} className="mh-cta-light">
+                {t('merchant.home.ctaEdit')}
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
-      {error && <p className="alert alert-error">{error}</p>}
-      {!items && !error && <p>{t('merchant.dashboard.loading')}</p>}
+      {business?.status === 'pending' && <p className="mh-note">{t('merchant.home.pendingNote')}</p>}
+      {business?.status === 'rejected' && <p className="mh-note mh-note-bad">{t('merchant.home.rejectedNote')}</p>}
 
-      {items && items.length === 0 && (
-        <section className="dsh-panel dsh-empty">
-          <h2>{t('merchant.dashboard.emptyTitle')}</h2>
-          <p>{t('merchant.dashboard.emptyText')}</p>
-          <Link to="/merchant/new" className="btn btn-primary">
-            {t('merchant.dashboard.add')}
-          </Link>
+      {/* Cartes de chiffres */}
+      <section className="mh-kpis">
+        {kpis.map((k) => (
+          <div className="mh-kpi" key={k.label}>
+            <span className={`mh-kpi-icon mh-${k.tone}`}>{k.icon}</span>
+            <div className={`mh-kpi-value ${k.small ? 'small' : ''}`}>{k.value}</div>
+            <div className="mh-kpi-label">{k.label}</div>
+          </div>
+        ))}
+      </section>
+
+      <div className="mh-grid2">
+        {/* Évolution des avis */}
+        <section className="mh-card">
+          <div className="mh-card-head">
+            <h3>{t('merchant.home.chartTitle')}</h3>
+            <span className="mh-pill">{t('merchant.home.chartRange')}</span>
+          </div>
+          {approved ? (
+            <LineChart data={months} />
+          ) : (
+            <p className="mh-empty">{active ? t('merchant.home.lockedText') : t('merchant.home.noBusinessText')}</p>
+          )}
         </section>
-      )}
 
-      {items && items.length > 0 && (
-        <>
-          {/* Cartes de chiffres */}
-          <section className="dsh-stats" aria-label={t('merchant.dash.overviewTitle')}>
-            {cards.map(({ key, tone, icon: Icon, value }) => (
-              <article key={key} className="dsh-stat">
-                <span className={`dsh-stat__icon dsh-tone-${tone}`}>
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <strong className="dsh-stat__value">{value}</strong>
-                <p className="dsh-stat__label">{t(`merchant.dash.${key}`)}</p>
+        {/* Derniers avis */}
+        <section className="mh-card">
+          <div className="mh-card-head">
+            <h3>{t('merchant.home.latestTitle')}</h3>
+            {READY.reviews && approved && (
+              <Link to={`/merchant/${business.id}/reviews`} className="mh-link">
+                {t('merchant.home.seeAll')} <ArrowRight size={16} />
+              </Link>
+            )}
+          </div>
+          {!approved && <p className="mh-empty">{active ? t('merchant.home.lockedText') : t('merchant.home.noBusinessText')}</p>}
+          {approved && lastReviews.length === 0 && <p className="mh-empty">{t('merchant.home.noReviews')}</p>}
+          {approved &&
+            lastReviews.map((r) => (
+              <article className="mh-review" key={r.id}>
+                <span className="mh-avatar big">{(r.user?.name || '?').charAt(0).toUpperCase()}</span>
+                <div className="mh-review-body">
+                  <div className="mh-review-top">
+                    <strong>{r.user?.name || t('merchant.home.anonymous')}</strong>
+                    <span className="mh-muted">{ago(r.created_at, lang)}</span>
+                  </div>
+                  <Stars value={r.rating} />
+                  {r.comment && <p>{r.comment}</p>}
+                </div>
               </article>
             ))}
-          </section>
-
-          <div className="dsh-grid">
-            {/* Liste des établissements */}
-            <section className="dsh-panel">
-              <h2 className="dsh-panel__title">{t('merchant.dash.listTitle')}</h2>
-
-              <div className="m-filters" role="tablist">
-                {FILTERS.map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    role="tab"
-                    aria-selected={filter === f}
-                    className={filter === f ? 'active' : ''}
-                    onClick={() => setFilter(f)}
-                  >
-                    {t(`merchant.status.${f}`)} ({count(f)})
-                  </button>
-                ))}
-              </div>
-
-              {shown.length === 0 && (
-                <p className="m-muted">{t('merchant.dashboard.emptyFilter')}</p>
-              )}
-
-              <div className="dsh-list">
-                {shown.map((b) => {
-                  const hasRating = b.average_rating !== null && b.average_rating !== undefined;
-                  return (
-                    <article key={b.id} className="dsh-biz">
-                      <div className="dsh-biz__logo" aria-hidden="true">
-                        {b.name?.charAt(0).toUpperCase()}
-                      </div>
-
-                      <div className="dsh-biz__body">
-                        <div className="dsh-biz__top">
-                          <h3>{b.name}</h3>
-                          <span className={`m-badge m-badge-${b.status}`}>
-                            {t(`merchant.status.${b.status}`)}
-                          </span>
-                        </div>
-                        <p className="m-muted">
-                          {[b.category?.name, b.city].filter(Boolean).join(', ')}
-                        </p>
-                        <p className="m-rating">
-                          {hasRating ? (
-                            <>
-                              ★ {formatRating(b.average_rating)}{' '}
-                              <span>({t('card.reviews', { count: b.reviews_count })})</span>
-                            </>
-                          ) : (
-                            <span>{t('card.noReviews')}</span>
-                          )}
-                        </p>
-                        {b.status === 'pending' && (
-                          <p className="m-note">{t('merchant.dashboard.pendingNote')}</p>
-                        )}
-                        {b.status === 'rejected' && (
-                          <p className="m-note m-note-bad">{t('merchant.dashboard.rejectedNote')}</p>
-                        )}
-                      </div>
-
-                      <div className="dsh-biz__actions">
-                        <Link to={`/merchant/${b.id}/edit`} className="btn btn-primary">
-                          {t('merchant.dashboard.edit')}
-                        </Link>
-                        {b.status === 'approved' && (
-                          <Link to={`/businesses/${b.id}`} className="btn btn-ghost">
-                            {t('merchant.dashboard.view')}
-                          </Link>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Colonne de droite : répartition + accès rapide */}
-            <aside className="dsh-side">
-              <section className="dsh-panel">
-                <h2 className="dsh-panel__title">{t('merchant.dash.overviewTitle')}</h2>
-                <ul className="dsh-bars">
-                  {bars.map(({ status, value }) => (
-                    <li key={status}>
-                      <div className="dsh-bars__row">
-                        <span>{t(`merchant.status.${status}`)}</span>
-                        <strong>{value}</strong>
-                      </div>
-                      <div className="dsh-bars__track">
-                        <span
-                          className={`dsh-bars__fill dsh-bars__fill--${status}`}
-                          style={{ width: `${stats.total ? (value / stats.total) * 100 : 0}%` }}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="dsh-panel">
-                <h2 className="dsh-panel__title">{t('merchant.dash.quickTitle')}</h2>
-                <nav className="dsh-quick">
-                  <Link to="/merchant/new">
-                    <Plus size={18} aria-hidden="true" /> {t('merchant.dashboard.add')}
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link to="/messages">
-                    <MessageCircle size={18} aria-hidden="true" /> {t('merchant.dash.messages')}
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link to="/profile">
-                    <UserRound size={18} aria-hidden="true" /> {t('nav.profile')}
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
-                </nav>
-              </section>
-            </aside>
-          </div>
-        </>
-      )}
+        </section>
+      </div>
     </div>
   );
 }

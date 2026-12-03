@@ -4,6 +4,8 @@ import { ArrowRight, ChevronLeft, ChevronRight, Clock, LocateFixed, MapPin, Sear
 import { useTranslation } from 'react-i18next';
 import api from '../api';
 import { apiMessage, dateBadge, eventPhotoUrl, timeOnly, toneClass } from '../eventUtils';
+import useDebounce from '../hooks/useDebounce.js';
+import CityCombobox from '../components/CityCombobox.jsx';
 import '../events.css';
 
 const EMPTY = { search: '', city: '', event_category_id: '', language_id: '', date: '' };
@@ -14,9 +16,11 @@ export default function Events() {
 
   const [categories, setCategories] = useState([]);
   const [languages, setLanguages] = useState([]);
+  const [cities, setCities] = useState([]);
 
   const [draft, setDraft] = useState(EMPTY); // ce que la personne tape
-  const [filters, setFilters] = useState(EMPTY); // ce qui est appliqué (bouton Rechercher / Entrée)
+  const [filters, setFilters] = useState(EMPTY); // ce qui est appliqué à la recherche
+  const debouncedDraft = useDebounce(draft, 400); // attend la fin de la frappe
   const [page, setPage] = useState(1);
 
   const [geo, setGeo] = useState(null); // position de l'utilisateur (non enregistrée)
@@ -31,7 +35,14 @@ export default function Events() {
   useEffect(() => {
     api.get('/event-categories').then((res) => setCategories(res.data)).catch(() => {});
     api.get('/languages').then((res) => setLanguages(res.data)).catch(() => {});
+    api.get('/cities').then((res) => setCities(res.data)).catch(() => {});
   }, []);
+
+  // Recherche en direct : dès que la saisie se stabilise, on applique les filtres
+  useEffect(() => {
+    setFilters((f) => (JSON.stringify(f) === JSON.stringify(debouncedDraft) ? f : debouncedDraft));
+    setPage(1);
+  }, [debouncedDraft]);
 
   // Chargement des événements
   useEffect(() => {
@@ -77,6 +88,7 @@ export default function Events() {
 
   const setField = (name, value) => setDraft((d) => ({ ...d, [name]: value }));
 
+  // Clic sur la loupe ou touche Entrée : recherche immédiate, sans attendre
   const submit = (e) => {
     e.preventDefault();
     setFilters(draft);
@@ -112,8 +124,10 @@ export default function Events() {
     setGeo(null);
     setGeoMessage('');
     setPage(1);
+    document.getElementById('ev-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const hasActiveFilters = Object.values(filters).some((v) => v !== '') || !!geo;
   const events = result?.data || [];
   const total = result?.total ?? 0;
 
@@ -121,7 +135,7 @@ export default function Events() {
     <div className="ev">
       <section className="ev-hero">
         <div className="ev-hero-inner">
-          <div className="ev-eyebrow">{t('events.eyebrow', 'Rencontres')}</div>
+          
           <h1>
             {t('events.heroA', 'Découvre les')} <span>{t('events.heroB', 'événements')}</span>{' '}
             {t('events.heroC', 'de la communauté africaine')}
@@ -136,7 +150,14 @@ export default function Events() {
       <div className="ev-wrap ev-wrap-wide">
         <form className="ev-search" onSubmit={submit} role="search">
           <div className="ev-search-input">
-            <Search size={18} />
+            <button
+              type="submit"
+              className="ev-search-icon"
+              aria-label={t('events.searchBtn', 'Rechercher')}
+              title={t('events.searchBtn', 'Rechercher')}
+            >
+              <Search size={18} />
+            </button>
             <input
               type="search"
               aria-label={t('events.searchPlaceholder', 'Rechercher un événement…')}
@@ -146,12 +167,13 @@ export default function Events() {
             />
           </div>
 
-          <input
-            className="ev-city"
-            aria-label={t('events.cityPlaceholder', 'Ville')}
-            placeholder={t('events.cityPlaceholder', 'Ville')}
+          <CityCombobox
             value={draft.city}
-            onChange={(e) => setField('city', e.target.value)}
+            onChange={(v) => setField('city', v)}
+            options={cities}
+            placeholder={t('events.cityPlaceholder', 'Ville')}
+            ariaLabel={t('events.cityPlaceholder', 'Ville')}
+            clearLabel={t('events.clear', 'Effacer')}
           />
 
           <select
@@ -187,10 +209,6 @@ export default function Events() {
             value={draft.date}
             onChange={(e) => setField('date', e.target.value)}
           />
-
-          <button type="submit" className="ev-btn ev-btn-green">
-            <Search size={17} /> {t('events.searchBtn', 'Rechercher')}
-          </button>
 
           <button
             type="button"
@@ -229,9 +247,11 @@ export default function Events() {
 
         <div className="ev-title-row" id="ev-list">
           <h2>{t('events.upcoming', 'Événements à venir')}</h2>
-          <button type="button" className="ev-viewall" onClick={resetAll}>
-            {t('events.viewAll', 'Voir tous')} <ArrowRight size={16} />
-          </button>
+          {hasActiveFilters && (
+            <button type="button" className="ev-viewall" onClick={resetAll}>
+              {t('events.viewAll', 'Voir tous')} <ArrowRight size={16} />
+            </button>
+          )}
         </div>
 
         {error && <p className="ev-alert ev-alert-error">{error}</p>}
@@ -326,3 +346,8 @@ export default function Events() {
     </div>
   );
 }
+
+
+
+
+

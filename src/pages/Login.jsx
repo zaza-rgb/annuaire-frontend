@@ -9,16 +9,33 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
+  const [messageKind, setMessageKind] = useState('error'); // 'error' ou 'info' (compte en attente)
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  // Traduit le refus 403 de l'API (compte en attente ou suspendu)
+  const forbiddenMessage = (apiText = '') => {
+    const text = apiText.toLowerCase();
+    if (text.includes('attente')) {
+      setMessageKind('info');
+      return t('auth.login.pending', apiText);
+    }
+    if (text.includes('suspendu')) {
+      setMessageKind('error');
+      return t('auth.login.suspended', apiText);
+    }
+    setMessageKind('error');
+    return apiText || t('common.error');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
     setMessage('');
+    setMessageKind('error');
     setLoading(true);
 
     try {
@@ -30,12 +47,13 @@ export default function Login() {
       const role = res.data.user?.role;
       if (role === 'merchant') navigate('/merchant');
       else if (role === 'admin') navigate('/admin');
+      else if (role === 'organizer') navigate('/organizer/events');
       else navigate('/businesses');
     } catch (error) {
       if (error.response?.status === 422) {
         setErrors(error.response.data.errors);
       } else if (error.response?.status === 403) {
-        setMessage(error.response.data.message);
+        setMessage(forbiddenMessage(error.response.data?.message));
       } else {
         setMessage(t('common.error'));
       }
@@ -50,11 +68,15 @@ export default function Login() {
   return (
     <div className="page narrow-520">
       <div className="panel big">
-        <div className="eyebrow">{t('auth.login.eyebrow')}</div>
+      
         <h2>{t('auth.login.title')}</h2>
         <p className="lead">{t('auth.login.lead')}</p>
 
-        {message && <p className="alert alert-error">{message}</p>}
+        {message && (
+          <p className={`alert ${messageKind === 'info' ? 'alert-info' : 'alert-error'}`} role="alert">
+            {message}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="field">

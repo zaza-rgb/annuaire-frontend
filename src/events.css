@@ -298,3 +298,69 @@
 /* Pastille de date : crème, texte violet, comme le cœur de la carte commerce */
 .ev-card-img .ev-badge { background: #fffcf6; color: #4b263c; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .ev-card-img .ev-badge small { opacity: .75; }
+
+
+
+
+
+.ev-search-icon {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.ev-search-icon:hover { color: #c8643c; transform: scale(1.12); }
+.ev-search-icon:focus-visible { outline: 2px solid #c8643c; outline-offset: 3px; border-radius: 4px; }
+
+
+.ev-combo { position: relative; }
+.ev-combo .ev-city { width: 100%; padding-right: 38px; }
+
+.ev-combo-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: #7a6a62;
+  cursor: pointer;
+}
+.ev-combo-btn:hover { color: #c8643c; }
+
+.ev-combo-list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fffdf8;
+  border: 1px solid #eadfd3;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(60, 30, 20, 0.14);
+}
+.ev-combo-list button {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.ev-combo-list button:hover { background: #f3e9df; }
+.ev-combo-list button.is-selected { background: #f3e9df; font-weight: 600; }
