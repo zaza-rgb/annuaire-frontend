@@ -8,14 +8,26 @@ const VALIDATE = [
   { status: 'approved', label: 'approve', cls: 'btn-green' },
   { status: 'rejected', label: 'reject', cls: 'btn-outline' },
 ];
+// Avis publiés dès l'envoi : l'admin peut seulement les masquer (rejected) ou les rétablir (approved)
+const REVIEW_ACTIONS = [
+  { status: 'approved', label: 'restore', cls: 'btn-green' },
+  { status: 'rejected', label: 'hide', cls: 'btn-outline' },
+];
 
-// Une seule page pour six files de modération (maquettes 38, 39, 42, 43, 44 + événements).
+// Une seule page pour sept files de modération (fiches, avis, avis signalés, photos, signalements, revendications, événements).
 const QUEUES = {
   // « Fiches » : toutes les fiches. Valider une fiche valide aussi les photos en attente de la fiche
   // (dont la photo envoyée à l'inscription). Les photos ajoutées plus tard se valident dans « Photos ».
   // Le filtre « new_photos » liste les fiches déjà validées qui ont une nouvelle photo à valider.
   businesses: { list: '/admin/businesses', patch: (id) => `/admin/businesses/${id}/status`, filters: ['all', 'pending', 'new_photos', 'approved', 'rejected'], open: 'all', actions: VALIDATE, reversible: true },
-  reviews: { list: '/admin/reviews', patch: (id) => `/admin/reviews/${id}/status`, filters: ['pending', 'approved', 'rejected'], open: 'pending', actions: VALIDATE, reversible: true },
+  // « Avis » : les avis publiés (par défaut). Masquer = rejected, Rétablir = approved.
+  reviews: { list: '/admin/reviews', patch: (id) => `/admin/reviews/${id}/status`, filters: ['approved', 'rejected'], open: 'approved', actions: REVIEW_ACTIONS, reversible: true },
+  // « Avis signalés » : GET /admin/review-reports et PATCH /admin/review-reports/{id} avec { action: hide | dismiss }
+  reviewReports: {
+    list: '/admin/review-reports', patch: (id) => `/admin/review-reports/${id}`, body: (next) => ({ action: next }),
+    filters: ['open', 'resolved', 'dismissed'], open: 'open', reversible: false,
+    actions: [{ status: 'hide', label: 'hideReview', cls: 'btn-green' }, { status: 'dismiss', label: 'dismissReport', cls: 'btn-outline' }],
+  },
   // « Photos » : photos que le commerçant ajoute à sa fiche (kind=business, par défaut)
   // ou photos jointes aux avis des visiteurs (kind=review)
   photos: { list: '/admin/photos', patch: (id) => `/admin/photos/${id}/status`, filters: ['pending', 'approved', 'rejected'], open: 'pending', actions: VALIDATE, reversible: true, kinds: ['business', 'review'] },
@@ -32,7 +44,27 @@ const QUEUES = {
 };
 
 // Libellés par défaut du filtre « type de photo » (utilisés si la clé de traduction n'existe pas)
-const KIND_LABELS = { business: 'Photos de fiche', review: "Photos d'avis" };
+const KIND_LABELS = {
+  business: 'Photos de fiche',
+  review: "Photos d'avis",
+  cover: 'Nouvelle photo principale',
+  gallery: 'Photo de galerie',
+};
+
+// Libellés par défaut des nouveaux boutons et du titre « Avis signalés » (si la traduction n'existe pas encore)
+const ACTION_LABELS = {
+  hide: 'Masquer',
+  restore: 'Rétablir',
+  hideReview: "Masquer l'avis",
+  dismissReport: 'Rejeter le signalement',
+};
+const REASON_LABELS = {
+  insult: 'Insultes ou propos injurieux',
+  fake: 'Faux avis',
+  spam: 'Publicité ou spam',
+  off_topic: 'Hors sujet',
+  other: 'Autre',
+};
 
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -83,17 +115,40 @@ function Body({ kind, item, t }) {
           <p className="queue-meta">{t('admin.queue.on')} : {biz || '—'} · {t('admin.queue.by')} : {who(item.user)}</p>
         </>
       );
-    case 'photos':
+    case 'reviewReports': {
+      // Un signalement : motif + commentaire du signalement, puis l'avis concerné
+      const rv = item.review;
+      return (
+        <>
+          <h3>{rv?.business?.name || '—'}</h3>
+          <p>
+            <strong>{t(`review.report.reasons.${item.reason}`, { defaultValue: REASON_LABELS[item.reason] || item.reason })}</strong>
+            {item.comment ? ` : ${item.comment}` : ''}
+          </p>
+          {rv && <div className="rating">{stars(rv.rating)}</div>}
+          <p>{rv?.comment || <span className="muted">{t('admin.queue.noText')}</span>}</p>
+          <p className="queue-meta">
+            {t('admin.queue.reviewBy', 'Avis de')} : {rv?.user?.name || '—'}
+            {rv?.status === 'rejected' && ` · ${t('admin.queue.hidden', 'Avis masqué')}`}
+          </p>
+          <p className="queue-meta">{t('admin.queue.reportedBy', 'Signalé par')} : {who(item.user)}</p>
+        </>
+      );
+    }
+    case 'photos': {
+      // Photo d'avis, nouvelle photo principale de la fiche, ou photo de galerie
+      const photoKind = item.review_id ? 'review' : item.is_cover ? 'cover' : 'gallery';
       return (
         <>
           <h3>{biz || '—'}</h3>
           <p className="queue-meta">
-            {t(`admin.queue.kind.${item.review_id ? 'review' : 'business'}`, { defaultValue: KIND_LABELS[item.review_id ? 'review' : 'business'] })}
+            {t(`admin.queue.kind.${photoKind}`, { defaultValue: KIND_LABELS[photoKind] })}
             {' · '}
             {t('admin.queue.by')} : {who(item.user)}
           </p>
         </>
       );
+    }
     case 'reports':
       return (
         <>
@@ -162,7 +217,8 @@ export default function AdminQueue({ kind }) {
     setBusyId(item.id);
     setError('');
     try {
-      await api.patch(cfg.patch(item.id), { status: next });
+      // Corps de la requête : { status } par défaut, { action } pour les avis signalés
+      await api.patch(cfg.patch(item.id), cfg.body ? cfg.body(next) : { status: next });
       await load(true);
     } catch (e) {
       setError(e.response?.data?.message || t('admin.actionError'));
@@ -171,10 +227,15 @@ export default function AdminQueue({ kind }) {
     }
   }
 
+  // Libellé d'un bouton d'action (avec texte français par défaut pour les nouveaux boutons)
+  const actionText = (label) => t(`admin.queue.${label}`, { defaultValue: ACTION_LABELS[label] });
+
   return (
     <>
       <div className="admin-head">
-        <h1 className="admin-h1">{t(`admin.queue.title.${kind}`)}</h1>
+        <h1 className="admin-h1">
+          {t(`admin.queue.title.${kind}`, { defaultValue: kind === 'reviewReports' ? 'Avis signalés' : undefined })}
+        </h1>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           {cfg.kinds && (
             <label className="admin-filter">
@@ -213,9 +274,14 @@ export default function AdminQueue({ kind }) {
           // grande photo carrée à gauche, texte à côté, boutons à droite
           if (kind === 'businesses' || kind === 'events') {
             const isBiz = kind === 'businesses';
-            // Fiche : première photo validée (sinon la première envoyée). Événement : sa photo.
+            // Fiche : photo principale validée, sinon la photo principale en attente
+            // (à défaut, la première photo). Événement : sa photo.
             const bizPhotos = isBiz ? item.photos || [] : [];
-            const mainPhoto = isBiz ? bizPhotos.find((p) => p.status === 'approved') || bizPhotos[0] : null;
+            const mainPhoto = isBiz
+              ? bizPhotos.find((p) => p.is_cover && p.status === 'approved')
+                || bizPhotos.find((p) => p.is_cover)
+                || bizPhotos[0]
+              : null;
             const coverPath = isBiz ? mainPhoto?.file_path : item.photo_path;
             return (
               <li key={item.id} className="panel biz-card">
@@ -244,7 +310,7 @@ export default function AdminQueue({ kind }) {
                     <div className="queue-actions">
                       {actions.map((a) => (
                         <button key={a.status} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status)}>
-                          {t(`admin.queue.${a.label}`)}
+                          {actionText(a.label)}
                         </button>
                       ))}
                     </div>
@@ -279,7 +345,7 @@ export default function AdminQueue({ kind }) {
                 <div className="queue-actions">
                   {actions.map((a) => (
                     <button key={a.status} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status)}>
-                      {t(`admin.queue.${a.label}`)}
+                      {actionText(a.label)}
                     </button>
                   ))}
                 </div>

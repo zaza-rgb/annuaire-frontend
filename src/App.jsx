@@ -8,6 +8,8 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Home from './pages/Home.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
+import VerifyEmail from './pages/VerifyEmail.jsx';
+import TwoFactorSetup from './pages/TwoFactorSetup.jsx';
 import ProfileEdit from './pages/ProfileEdit.jsx';
 import Profile from './pages/Profile.jsx';
 import Explore from './pages/Explore.jsx';
@@ -24,10 +26,12 @@ import AdminCatalog from './pages/admin/AdminCatalog.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import Events from './pages/Events.jsx';
 import EventDetail from './pages/EventDetail.jsx';
+import EventRegisterForm from './pages/EventRegisterForm.jsx';
 import MerchantLayout from './pages/merchant/MerchantLayout.jsx';
 import MerchantDashboard from './pages/merchant/MerchantDashboard.jsx';
 import MerchantForm from './pages/merchant/MerchantForm.jsx';
 import MerchantEdit from './pages/merchant/MerchantEdit.jsx';
+import MerchantGallery from './pages/merchant/MerchantGallery.jsx';
 import Guide from './pages/Guide.jsx';
 import MerchantBusiness from './pages/merchant/MerchantBusiness.jsx';
 import ScrollNav from './components/ScrollNav.jsx';
@@ -38,6 +42,9 @@ import OrganizerEventNew from './pages/organizer/OrganizerEventNew.jsx';
 import OrganizerEventEdit from './pages/organizer/OrganizerEventEdit.jsx';
 import OrganizerRegistrations from './pages/organizer/OrganizerRegistrations.jsx';
 import OrganizerParticipants from './pages/organizer/OrganizerParticipants.jsx';
+import MerchantReviews from './pages/merchant/MerchantReviews.jsx';
+import MerchantStats from './pages/merchant/MerchantStats.jsx';
+import MerchantNotifications from './pages/merchant/MerchantNotifications.jsx';
 
 function PrivateRoute({ children }) {
   return localStorage.getItem('token') ? children : <Navigate to="/login" replace />;
@@ -70,6 +77,8 @@ export default function App() {
           <Route path="/businesses/:id" element={<BusinessDetail />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          {/* Page ouverte depuis le lien reçu par e-mail (l'API y redirige avec ?status=success|invalid|expired) */}
+          <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
           <Route path="/profile/edit" element={<PrivateRoute><ProfileEdit /></PrivateRoute>} />
           <Route path="/favorites" element={<PrivateRoute><Favorites /></PrivateRoute>} />
@@ -77,17 +86,22 @@ export default function App() {
           <Route path="/messages/:id" element={<PrivateRoute><Messages /></PrivateRoute>} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/:id" element={<EventDetail />} />
+          <Route path="/events/:id/register" element={<PrivateRoute><EventRegisterForm /></PrivateRoute>} />
 
           {/* Guide d'utilisation (public) */}
           <Route path="/guide" element={<Guide />} />
 
-          {/* Espace commerçant : MerchantLayout affiche le menu à gauche, les pages s'affichent à droite.
-              Les écrans photos, avis, statistiques, notifications seront ajoutés ici plus tard. */}
+          {/* Espace commerçant : MerchantLayout affiche le menu à gauche, les pages s'affichent à droite. */}
           <Route path="/merchant" element={<PrivateRoute><MerchantLayout /></PrivateRoute>}>
             <Route index element={<MerchantDashboard />} />
             <Route path="new" element={<MerchantForm />} />
             <Route path=":id/edit" element={<MerchantEdit />} />
+            <Route path="gallery" element={<MerchantGallery />} />
+            <Route path="reviews" element={<MerchantReviews />} />
+            <Route path="stats" element={<MerchantStats />} />
+            <Route path="notifications" element={<MerchantNotifications />} />
             <Route path="business" element={<MerchantBusiness />} />
+            <Route path="security" element={<TwoFactorSetup />} />
           </Route>
 
           {/* Espace organisateur */}
@@ -99,6 +113,7 @@ export default function App() {
             <Route path="events/:id/edit" element={<OrganizerEventEdit />} />
             <Route path="events/:id/registrations" element={<OrganizerRegistrations />} />
             <Route path="participants" element={<OrganizerParticipants />} />
+            <Route path="security" element={<TwoFactorSetup />} />
           </Route>
 
           {/* Espace administrateur */}
@@ -107,6 +122,7 @@ export default function App() {
             <Route path="businesses" element={<AdminQueue key="businesses" kind="businesses" />} />
             <Route path="events" element={<AdminQueue key="events" kind="events" />} />
             <Route path="reviews" element={<AdminQueue key="reviews" kind="reviews" />} />
+            <Route path="review-reports" element={<AdminQueue key="reviewReports" kind="reviewReports" />} />
             <Route path="photos" element={<AdminQueue key="photos" kind="photos" />} />
             <Route path="reports" element={<AdminQueue key="reports" kind="reports" />} />
             <Route path="claims" element={<AdminQueue key="claims" kind="claims" />} />

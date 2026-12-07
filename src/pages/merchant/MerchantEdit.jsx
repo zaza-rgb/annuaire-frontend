@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
@@ -8,7 +8,7 @@ import '../../merchant-edit.css';
 
 // Page vers laquelle on revient après l'enregistrement : le tableau de bord commerçant.
 // (La route /merchant/:id n'existe pas dans App.jsx, seulement /merchant, /merchant/new,
-// /merchant/:id/edit et /merchant/business.)
+// /merchant/:id/edit, /merchant/gallery et /merchant/business.)
 const BUSINESS_PAGE = () => '/merchant';
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7]; // 1 = lundi … 7 = dimanche (comme l'API)
@@ -41,11 +41,13 @@ function firstError(err) {
 // Message le plus précis d'une erreur d'API (422 détaillé, sinon message du serveur)
 const apiError = (err) => firstError(err) || err.response?.data?.message || null;
 
-// Badge d'état d'une photo (rien si elle est validée)
+// Badge d'état posé sur la photo principale quand elle n'est pas encore validée
 const badgeStyle = { position: 'absolute', top: 8, left: 8 };
 
 // Page « Modifier mon établissement ».
 // La fiche et ses photos (tous statuts) viennent de GET /my-businesses.
+// Une seule photo se gère ici : la photo principale (celle des cartes d'Explorer).
+// Les photos de galerie se gèrent sur la page « Galerie photos » ; ici on ne voit que les validées.
 export default function MerchantEdit() {
   const { t } = useTranslation();
   const params = useParams();
@@ -53,6 +55,7 @@ export default function MerchantEdit() {
   const id = params.id ?? params.businessId ?? params.businessID ?? Object.values(params)[0];
   const location = useLocation();
   const navigate = useNavigate();
+  const fileRef = useRef(null);
   const justCreated = Boolean(location.state?.created);
 
   const [business, setBusiness] = useState(null);
@@ -209,7 +212,7 @@ export default function MerchantEdit() {
     }
   };
 
-  // ---------- Photos (POST /businesses/{id}/photos, multipart) ----------
+  // ---------- Photo principale (POST /businesses/{id}/photos, type=cover, multipart) ----------
   const onPhoto = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = ''; // permet de renvoyer le même fichier
@@ -226,10 +229,11 @@ export default function MerchantEdit() {
     setPhotoState({ busy: true, ok: '', err: '' });
     const body = new FormData();
     body.append('photo', file);
+    body.append('type', 'cover');
     try {
       await api.post(`/businesses/${id}/photos`, body);
       setPhotoState({ busy: false, ok: t('merchant.edit.uploaded'), err: '' });
-      refreshBusiness(); // la photo apparaît dans la galerie, avec son badge « En attente »
+      refreshBusiness(); // la nouvelle photo apparaît avec son badge « En attente »
     } catch (err) {
       setPhotoState({ busy: false, ok: '', err: apiError(err) || t('merchant.edit.photoError') });
     }
@@ -253,14 +257,22 @@ export default function MerchantEdit() {
     );
   }
 
-  // Seule une fiche refusée bloque l'ajout de photos
+  // Seule une fiche refusée bloque l'envoi de photos
   const canAddPhoto = business.status !== 'rejected';
   const photos = business.photos || [];
-  // Photo principale : la première validée, sinon la première envoyée
-  const mainPhoto = photos.find((p) => p.status === 'approved') || photos[0];
-  const cover = mainPhoto?.file_path ? storageUrl(mainPhoto.file_path) : null;
-  // La galerie ne montre que les AUTRES photos : la principale est déjà affichée en haut
-  const otherPhotos = photos.filter((p) => !mainPhoto || p.id !== mainPhoto.id);
+
+  // Photo principale : celle qui est validée (affichée aux visiteurs). Si aucune n'est validée,
+  // on montre la dernière envoyée. Une nouvelle photo en attente ne remplace l'ancienne qu'après validation.
+  const covers = photos.filter((p) => p.is_cover).sort((a, b) => a.id - b.id);
+  const latestCover = covers[covers.length - 1];
+  const approvedCover = [...covers].reverse().find((p) => p.status === 'approved');
+  const shownCover = approvedCover || latestCover;
+  const cover = shownCover?.file_path ? storageUrl(shownCover.file_path) : null;
+  // Nouvelle photo envoyée en remplacement (en attente ou refusée) pendant que l'ancienne reste affichée
+  const replacement = approvedCover && latestCover && latestCover.id !== approvedCover.id ? latestCover : null;
+
+  // Aperçu de la galerie : seulement les photos validées (la gestion se fait sur « Galerie photos »)
+  const gallery = photos.filter((p) => !p.is_cover && p.status === 'approved');
 
   const badgeLabel = (status) =>
     status === 'rejected'
@@ -285,32 +297,28 @@ export default function MerchantEdit() {
       <form className="me-card me-main" onSubmit={saveInfo}>
         <div className="me-top">
           <div className="me-photos">
-            {/* Photo principale (celle qui sert de couverture sur la carte de l'annuaire) */}
-            <div className="me-thumb" style={{ position: 'relative' }}>
-              {cover ? <img src={cover} alt={business.name} /> : <span>{t('editPage.noPhoto')}</span>}
-              {mainPhoto && mainPhoto.status !== 'approved' && (
-                <span className={`me-badge me-badge--${mainPhoto.status}`} style={badgeStyle}>
-                  {badgeLabel(mainPhoto.status)}
-                </span>
-              )}
-            </div>
+            {/* Un seul champ photo sur cette page : la photo principale (couverture des cartes d'Explorer) */}
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onPhoto}
+              disabled={photoState.busy}
+              hidden
+            />
 
-            {canAddPhoto ? (
-              <label className={`me-upload ${photoState.busy ? 'is-disabled' : ''}`}>
-                <span className="me-upload-icon" aria-hidden="true">
-                  +
-                </span>
-                <strong>{photoState.busy ? t('merchant.edit.uploading') : t('editPage.addPhoto')}</strong>
-                <small>{t('editPage.photoFormats')}</small>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={onPhoto}
-                  disabled={photoState.busy}
-                  hidden
-                />
-              </label>
-            ) : (
+            {cover && (
+              <div className="me-thumb" style={{ position: 'relative' }}>
+                <img src={cover} alt={business.name} />
+                {shownCover.status !== 'approved' && (
+                  <span className={`me-badge me-badge--${shownCover.status}`} style={badgeStyle}>
+                    {badgeLabel(shownCover.status)}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {!canAddPhoto ? (
               <button
                 type="button"
                 className="me-upload is-locked"
@@ -320,6 +328,39 @@ export default function MerchantEdit() {
                 <strong>{t('editPage.addPhoto')}</strong>
                 <small>{t('editPage.photoRejected')}</small>
               </button>
+            ) : cover ? (
+              <button
+                type="button"
+                className="me-add"
+                onClick={() => fileRef.current?.click()}
+                disabled={photoState.busy}
+              >
+                {photoState.busy ? t('merchant.edit.uploading') : t('merchant.edit.changePhoto', 'Changer la photo')}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`me-upload ${photoState.busy ? 'is-disabled' : ''}`}
+                onClick={() => fileRef.current?.click()}
+                disabled={photoState.busy}
+              >
+                <span className="me-upload-icon" aria-hidden="true">
+                  +
+                </span>
+                <strong>{photoState.busy ? t('merchant.edit.uploading') : t('editPage.addPhoto')}</strong>
+                <small>{t('editPage.photoFormats')}</small>
+              </button>
+            )}
+
+            {replacement && (
+              <p className="me-muted">
+                {replacement.status === 'pending'
+                  ? t(
+                      'merchant.edit.coverPending',
+                      'Votre nouvelle photo est en attente de validation. L’ancienne reste affichée en attendant.',
+                    )
+                  : t('merchant.edit.coverRejected', 'Votre nouvelle photo a été refusée. L’ancienne reste affichée.')}
+              </p>
             )}
           </div>
 
@@ -361,19 +402,28 @@ export default function MerchantEdit() {
 
         <Msg s={photoState} />
 
-        {/* Galerie : les autres photos de la fiche, avec leur statut (la principale est affichée en haut) */}
-        {otherPhotos.length > 0 && (
-          <ul className="me-gallery">
-            {otherPhotos.map((p) => (
-              <li key={p.id} className="me-gallery-item">
-                <img src={storageUrl(p.file_path)} alt="" loading="lazy" />
-                {p.status !== 'approved' && (
-                  <span className={`me-badge me-badge--${p.status}`}>{badgeLabel(p.status)}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* Vue d'ensemble : photos validées de la galerie (lecture seule). L'ajout se fait sur « Galerie photos ». */}
+        <div className="me-field">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+            <label>{t('merchant.edit.galleryTitle', 'Photos de la galerie')}</label>
+            <Link to="/merchant/gallery" className="me-add">
+              {t('merchant.edit.manageGallery', 'Gérer la galerie')}
+            </Link>
+          </div>
+          {gallery.length > 0 ? (
+            <ul className="me-gallery">
+              {gallery.map((p) => (
+                <li key={p.id} className="me-gallery-item">
+                  <img src={storageUrl(p.file_path)} alt="" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="me-muted">
+              {t('merchant.edit.galleryEmpty', 'Aucune photo validée dans la galerie pour l’instant.')}
+            </p>
+          )}
+        </div>
 
         <div className="me-field">
           <label htmlFor="description">{t('merchant.form.description')}</label>

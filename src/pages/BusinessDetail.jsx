@@ -7,9 +7,26 @@ import ContactButton from '../components/ContactButton.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
 import ReviewForm from '../components/ReviewForm.jsx';
 import ReviewReply from '../components/ReviewReply.jsx';
+import ReportReviewButton from '../components/ReportReviewButton.jsx';
 
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DATE_LOCALES = { fr: 'fr-FR', en: 'en-US', pt: 'pt-BR' };
+
+// Statistiques du commerçant : compte une visite (type « view »), un clic sur « Appeler » (« call »)
+// ou sur « Envoyer un message » (« message ») via POST /businesses/{id}/views.
+// Une visite n'est comptée qu'une fois par session et par fiche. Un échec n'a aucun effet pour le visiteur.
+function track(businessId, type) {
+  if (type === 'view') {
+    const key = `viewed:${businessId}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      /* stockage indisponible : on compte quand même */
+    }
+  }
+  api.post(`/businesses/${businessId}/views`, { type }).catch(() => {});
+}
 
 // day_of_week : 1 = lundi … 7 = dimanche (ou 0 = dimanche si la base utilise 0 à 6)
 function dayIndex(value, sundayIsZero) {
@@ -25,6 +42,8 @@ export default function BusinessDetail() {
   const { id } = useParams();
   const [business, setBusiness] = useState(null);
   const [error, setError] = useState('');
+  // Identifiant de l'utilisateur connecté : sert à ne pas proposer « Signaler » sur son propre avis
+  const [myId, setMyId] = useState(null);
 
   // Recharge la fiche sans repasser par l'écran « chargement »
   // (utilisé après l'envoi d'un avis ou d'une réponse)
@@ -45,6 +64,20 @@ export default function BusinessDetail() {
       );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  // Compte la visite une fois la fiche chargée (statistiques du commerçant)
+  useEffect(() => {
+    if (business?.id) track(business.id, 'view');
+  }, [business?.id]);
+
+  // Qui est connecté ? (seulement s'il y a une session)
+  useEffect(() => {
+    if (!localStorage.getItem('token')) return;
+    api
+      .get('/me')
+      .then((res) => setMyId((res.data?.user ?? res.data)?.id ?? null))
+      .catch(() => {});
+  }, []);
 
   if (error) {
     return (
@@ -74,7 +107,11 @@ export default function BusinessDetail() {
       .map((h) => `${hhmm(h.opens_at)}–${hhmm(h.closes_at)}`),
   }));
   const reviews = b.reviews || [];
-  const photos = b.photos || [];
+  // L'API n'envoie que les photos validées. La photo principale va dans l'encadré du haut ;
+  // la section « Photos » du bas montre les autres (galerie, puis photos jointes aux avis).
+  const allPhotos = b.photos || [];
+  const coverPhoto = allPhotos.find((p) => p.is_cover);
+  const photos = allPhotos.filter((p) => !coverPhoto || p.id !== coverPhoto.id);
   const languages = (b.languages || []).map((l) => l.name).join(', ');
   const hasRating = b.average_rating !== null && b.average_rating !== undefined;
   const dateLocale = DATE_LOCALES[i18n.resolvedLanguage] || 'fr-FR';
@@ -104,21 +141,68 @@ export default function BusinessDetail() {
           {b.description && <p>{b.description}</p>}
           <div className="hero-actions">
             {b.phone && (
-              <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="btn btn-primary">
+              <a
+                href={`tel:${b.phone.replace(/\s/g, '')}`}
+                className="btn btn-primary"
+                onClick={() => track(b.id, 'call')}
+              >
                 {t('detail.call')}
               </a>
             )}
-            <ContactButton business={b} />
+            {/* display: contents : l'enveloppe ne change pas la mise en page, elle sert seulement à compter le clic */}
+            <span style={{ display: 'contents' }} onClickCapture={() => track(b.id, 'message')}>
+              <ContactButton business={b} />
+            </span>
             <FavoriteButton businessId={b.id} />
           </div>
         </div>
-        <div className="hero-art short">
-          <div className="art-sun" />
-          <div className="art-note">
-            <strong>{b.country?.name || t('detail.fallbackCountry')}</strong>
-            {t('detail.artNote')}
+
+        {coverPhoto ? (
+          // Photo principale dans le grand encadré, avec le pays en bas à gauche
+          <div
+            className="hero-photo"
+            role="img"
+            aria-label={t('detail.photoAlt', { name: b.name })}
+            style={{
+              position: 'relative',
+              height: 300,
+              borderRadius: 24,
+              overflow: 'hidden',
+              backgroundImage: `url("${storageUrl(coverPhoto.file_path)}")`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              backgroundColor: 'var(--sand, #e9dccb)',
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                left: 20,
+                bottom: 20,
+                padding: '10px 16px',
+                borderRadius: 14,
+                background: 'var(--cream, #fffdf8)',
+                boxShadow: '0 6px 18px rgba(0, 0, 0, 0.18)',
+                lineHeight: 1.3,
+              }}
+            >
+              <strong style={{ display: 'block', fontSize: 18 }}>
+                {b.country?.name || t('detail.fallbackCountry')}
+              </strong>
+              <span style={{ fontSize: 13 }}>{t('detail.artNote')}</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          // Pas de photo principale validée : on garde l'illustration
+          <div className="hero-art short">
+            <div className="art-sun" />
+            <div className="art-note">
+              <strong>{b.country?.name || t('detail.fallbackCountry')}</strong>
+              {t('detail.artNote')}
+            </div>
+          </div>
+        )}
       </section>
 
       <div className="form-grid">
@@ -181,25 +265,36 @@ export default function BusinessDetail() {
       <section className="panel">
         <h3>{t('detail.community')}</h3>
         {reviews.length === 0 && <p>{t('detail.noReviews')}</p>}
-        {reviews.map((r) => (
-          <div key={r.id} className="review">
-            <div className="rating">{stars(r.rating)}</div>
-            {r.comment && <p>« {r.comment} »</p>}
-            <small>
-              {r.user?.name || t('detail.member')}
-              {r.created_at && ` · ${new Date(r.created_at).toLocaleDateString(dateLocale)}`}
-            </small>
+        {reviews.map((r) => {
+          // Son propre avis : pas de bouton « Signaler » (l'API répondrait 403)
+          const isMine = myId !== null && String(r.user_id ?? r.user?.id) === String(myId);
+          return (
+            <div key={r.id} className="review">
+              <div className="rating">{stars(r.rating)}</div>
+              {r.comment && <p>« {r.comment} »</p>}
+              <small>
+                {r.user?.name || t('detail.member')}
+                {r.created_at && ` · ${new Date(r.created_at).toLocaleDateString(dateLocale)}`}
+              </small>
 
-            {r.merchant_reply && (
-              <div className="review-reply" style={{ marginTop: 8, paddingLeft: 12, borderLeft: '3px solid var(--gold)' }}>
-                <strong>{t('detail.ownerReply')}</strong>
-                <p>{r.merchant_reply}</p>
-              </div>
-            )}
+              {r.merchant_reply && (
+                <div className="review-reply" style={{ marginTop: 8, paddingLeft: 12, borderLeft: '3px solid var(--gold)' }}>
+                  <strong>{t('detail.ownerReply')}</strong>
+                  <p>{r.merchant_reply}</p>
+                </div>
+              )}
 
-            <ReviewReply review={r} ownerId={b.owner_id} onReplied={reload} />
-          </div>
-        ))}
+              <ReviewReply review={r} ownerId={b.owner_id} onReplied={reload} />
+
+              {/* Signaler un avis abusif (sans connexion : invite à se connecter) */}
+              {!isMine && (
+                <div className="review-report" style={{ marginTop: 8 }}>
+                  <ReportReviewButton reviewId={r.id} className="btn btn-light" />
+                </div>
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <ReviewForm businessId={b.id} onSubmitted={reload} />

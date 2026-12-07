@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -11,11 +11,13 @@ import {
   MessageCircle,
   PlusCircle,
   Settings,
+  ShieldCheck,
   Star,
   Store,
   Undo2,
 } from 'lucide-react';
 import api from '../../api';
+import VerificationBanner from '../../components/VerificationBanner.jsx';
 import '../../merchant-dashboard.css';
 import '../../merchant-layout.css';
 
@@ -30,6 +32,7 @@ const DEFAULT_LABELS = {
   stats: 'Statistiques',
   notifications: 'Notifications',
   settings: 'Paramètres',
+  security: 'Sécurité',
 };
 
 function readUser() {
@@ -50,11 +53,17 @@ function buildItems(businessId) {
     businessId
       ? { key: 'business', to: `/merchant/${businessId}/edit`, icon: Store }
       : { key: 'register', to: '/merchant/new', icon: PlusCircle },
-    { key: 'photos', icon: Images },
-    { key: 'reviews', icon: Star },
+    // Galerie photos : page /merchant/gallery (photos facultatives, validées par l'admin)
+    { key: 'photos', to: '/merchant/gallery', icon: Images },
+    // Mes avis : page /merchant/reviews (avis validés, réponses du commerçant)
+    { key: 'reviews', to: '/merchant/reviews', icon: Star },
     { key: 'messages', to: '/messages', icon: MessageCircle },
-    { key: 'stats', icon: BarChart3 },
-    { key: 'notifications', icon: Bell },
+    // Statistiques : page /merchant/stats (visites, consultations, note, messages)
+    { key: 'stats', to: '/merchant/stats', icon: BarChart3 },
+    // Notifications : page /merchant/notifications (avis reçus, décisions de l'équipe)
+    { key: 'notifications', to: '/merchant/notifications', icon: Bell },
+    // Sécurité : page /merchant/security (Google Authenticator)
+    { key: 'security', to: '/merchant/security', icon: ShieldCheck },
     { key: 'settings', to: '/profile', icon: Settings },
   ];
 }
@@ -63,18 +72,27 @@ function buildItems(businessId) {
 function titleKey(pathname) {
   if (pathname.endsWith('/new')) return 'register';
   if (pathname.endsWith('/edit')) return 'business';
+  if (pathname.endsWith('/gallery')) return 'photos';
+  if (pathname.endsWith('/reviews')) return 'reviews';
+  if (pathname.endsWith('/stats')) return 'stats';
+  if (pathname.endsWith('/notifications')) return 'notifications';
+  if (pathname.endsWith('/security')) return 'security';
   return 'dashboard';
 }
 
 // Route parente de /merchant : menu à gauche, barre du haut, puis la page choisie dans <Outlet />.
 // Pendant qu'elle est affichée, la navbar et le pied de page du site sont masqués (classe is-merchant).
-// Les pages enfants reçoivent { unread } avec useOutletContext().
+// Les pages enfants reçoivent { unread, notifUnread, refreshNotifications } avec useOutletContext() :
+// - unread : messages non lus
+// - notifUnread : notifications non lues
+// - refreshNotifications() : relit le compteur de notifications (à appeler après avoir marqué comme lu)
 export default function MerchantLayout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const name = readUser()?.name || '';
   const [businessId, setBusinessId] = useState(null);
   const [unread, setUnread] = useState(0);
+  const [notifUnread, setNotifUnread] = useState(0);
 
   useEffect(() => {
     document.body.classList.add('is-merchant');
@@ -113,6 +131,23 @@ export default function MerchantLayout() {
     };
   }, [pathname]);
 
+  // Notifications non lues (GET /notifications/unread-count → { count }).
+  // Relues à chaque changement de page, toutes les 30 secondes, et à la demande des pages enfants.
+  const refreshNotifications = useCallback(
+    () =>
+      api
+        .get('/notifications/unread-count')
+        .then((res) => setNotifUnread(Number(res.data.count) || 0))
+        .catch(() => {}),
+    [],
+  );
+
+  useEffect(() => {
+    refreshNotifications();
+    const timer = setInterval(refreshNotifications, 30000);
+    return () => clearInterval(timer);
+  }, [pathname, refreshNotifications]);
+
   // ATTENTION : à aligner sur le bouton « Déconnexion » de Navbar.jsx
   // (clés du localStorage et adresse de connexion à vérifier).
   const logout = async () => {
@@ -127,7 +162,9 @@ export default function MerchantLayout() {
   };
 
   const label = (key) => t(`merchant.nav.${key}`, { defaultValue: DEFAULT_LABELS[key] });
-  const badge = unread > 99 ? '99+' : unread;
+  const fmt = (n) => (n > 99 ? '99+' : n);
+  // Nombre affiché en pastille à côté de chaque entrée du menu
+  const counts = { messages: unread, notifications: notifUnread };
 
   return (
     <div className="mlay">
@@ -147,7 +184,7 @@ export default function MerchantLayout() {
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{label(key)}</span>
-                {key === 'messages' && unread > 0 && <b className="mlay-count">{badge}</b>}
+                {counts[key] > 0 && <b className="mlay-count">{fmt(counts[key])}</b>}
               </NavLink>
             ) : (
               <span key={key} className="mlay-item is-soon" aria-disabled="true">
@@ -174,13 +211,17 @@ export default function MerchantLayout() {
       </aside>
 
       <main className="mlay-main">
-        {/* Barre du haut : titre de la page, messages non lus, compte */}
+        {/* Barre du haut : titre de la page, notifications non lues, compte */}
         <header className="mlay-top">
           <h1>{label(titleKey(pathname))}</h1>
           <div className="mlay-top__right">
-            <Link to="/messages" className="mlay-bell" aria-label={label('messages')}>
+            <Link
+              to="/merchant/notifications"
+              className="mlay-bell"
+              aria-label={label('notifications')}
+            >
               <Bell size={22} />
-              {unread > 0 && <span className="mlay-bell__dot">{badge}</span>}
+              {notifUnread > 0 && <span className="mlay-bell__dot">{fmt(notifUnread)}</span>}
             </Link>
             <Link to="/profile" className="mlay-user">
               <span className="mlay-user__avatar" aria-hidden="true">
@@ -192,7 +233,10 @@ export default function MerchantLayout() {
           </div>
         </header>
 
-        <Outlet context={{ unread }} />
+        {/* E-mail à vérifier, Google Authenticator à activer */}
+        <VerificationBanner />
+
+        <Outlet context={{ unread, notifUnread, refreshNotifications }} />
       </main>
     </div>
   );

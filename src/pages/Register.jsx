@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Clock } from 'lucide-react';
 import api from '../api';
@@ -7,6 +7,11 @@ import api from '../api';
 export default function Register() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Page à retrouver après la création du compte (ex. l'événement qu'on voulait rejoindre).
+  // Elle n'existe que si le visiteur vient d'un bouton d'inscription à un événement.
+  const rawFrom = location.state?.from;
+  const from = typeof rawFrom === 'string' && rawFrom.startsWith('/events/') ? rawFrom : null;
   const [languages, setLanguages] = useState([]);
   const [form, setForm] = useState({
     name: '',
@@ -58,6 +63,13 @@ export default function Register() {
 
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
+
+      // Si le visiteur venait d'un événement, on le ramène là où il voulait aller
+      if (from) {
+        navigate(from, { replace: true });
+        return;
+      }
+
       navigate(res.data.user?.role === 'merchant' ? '/merchant/new' : '/businesses');
     } catch (error) {
       if (error.response?.status === 422) {
@@ -86,6 +98,9 @@ export default function Register() {
               'auth.register.pendingText',
               'Un administrateur doit valider ton compte avant que tu puisses créer des événements. Tu pourras te connecter dès que ce sera fait.'
             )}
+          </p>
+          <p>
+            {t('auth.register.emailSentNote', 'Un lien de vérification a été envoyé à ton e-mail.')}
           </p>
           <Link className="btn btn-primary" to="/login">
             {t('auth.register.pendingLogin', 'Aller à la connexion')}
@@ -197,7 +212,10 @@ export default function Register() {
         </form>
 
         <p className="auth-foot">
-          {t('auth.register.already')} <Link to="/login">{t('auth.register.login')}</Link>
+          {t('auth.register.already')}{' '}
+          <Link to="/login" state={from ? { from } : undefined}>
+            {t('auth.register.login')}
+          </Link>
         </p>
       </div>
     </div>

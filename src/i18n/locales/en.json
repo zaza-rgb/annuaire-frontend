@@ -51,7 +51,23 @@
     "placesLeft": "{{n}} place(s) left",
     "full": "Full",
     "see": "View",
-    "register": "Sign up"
+    "register": "Sign up",
+    "yourTicket": "Your ticket",
+    "registerForm": {
+      "title": "Event registration",
+      "subtitle": "Check your details to receive your ticket.",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "consent": "I accept the terms of use and the privacy policy.",
+      "consentRequired": "You must accept the terms to register.",
+      "submit": "Confirm my registration",
+      "submitting": "Registering…",
+      "success": "Registration confirmed. Keep your entry code.",
+      "alreadyRegistered": "You are already registered for this event.",
+      "backToEvent": "Back to the event",
+      "summary": "Summary"
+    }
   },
   "home": {
     "eyebrow": "The Afro directory of Brazil",
@@ -62,8 +78,8 @@
     "searchAria": "Search for a business",
     "card1Title": "Interactive map",
     "card1Text": "Find places around you",
-    "card2Title": "Moderated reviews",
-    "card2Text": "Reliable, verified listings",
+    "card2Title": "Community reviews",
+    "card2Text": "An abusive review can be reported in one click.",
     "card3Title": "Direct messaging",
     "card3Text": "Write to the business in one click",
     "scrollCue": "See more",
@@ -140,7 +156,21 @@
       "noAccount": "No account yet?",
       "createAccount": "Create an account",
       "pending": "Your account is awaiting approval by an administrator. You will be able to log in as soon as it is approved.",
-      "suspended": "This account is suspended. Contact us if you think this is a mistake."
+      "suspended": "This account is suspended. Contact us if you think this is a mistake.",
+      "twoFactorTitle": "Two-step verification",
+      "twoFactorLead": "Enter the 6-digit code from Google Authenticator.",
+      "recoveryLead": "Enter one of your recovery codes.",
+      "codeLabel": "Code",
+      "recoveryLabel": "Recovery code",
+      "useRecovery": "Use a recovery code",
+      "useApp": "Use the app",
+      "verify": "Confirm",
+      "verifying": "Checking…",
+      "backToLogin": "Back",
+      "emailLead": "We sent a 6-digit code to {{email}}.",
+      "resend": "Resend the code",
+      "resendIn": "Resend in {{s}} s",
+      "resent": "New code sent."
     },
     "register": {
       "eyebrow": "Join the network",
@@ -165,7 +195,8 @@
       "submitting": "Sending…",
       "already": "Already registered?",
       "login": "Log in",
-      "languagesError": "Unable to load languages. Check that the API is running."
+      "languagesError": "Unable to load languages. Check that the API is running.",
+      "emailSentNote": "A verification link was sent to your e-mail."
     }
   },
   "profile": {
@@ -219,7 +250,8 @@
     "photoAlt": "Photo of {{name}}",
     "community": "What the community says",
     "noReviews": "No reviews yet.",
-    "member": "A member"
+    "member": "A member",
+    "ownerReply": "Reply from the owner"
   },
   "days": {
     "mon": "Monday",
@@ -296,13 +328,36 @@
     "comment": "Your comment (optional)",
     "commentPlaceholder": "What you liked, what could be better…",
     "submit": "Send my review",
-    "sent": "Thank you! Your review will appear once approved.",
+    "sent": "Thank you! Your review is published.",
     "chooseRating": "Choose a rating from 1 to 5.",
     "already": "You have already left a review for this business.",
     "own": "You cannot rate your own listing.",
     "loginRequired": "Log in to leave a review.",
     "login": "Log in",
-    "error": "Your review could not be sent. Try again."
+    "error": "Your review could not be sent. Try again.",
+    "report": {
+      "button": "Report",
+      "loginToReport": "Log in to report",
+      "reason": "Reason",
+      "choose": "Choose…",
+      "chooseReason": "Please choose a reason.",
+      "comment": "Comment (optional)",
+      "send": "Send report",
+      "cancel": "Cancel",
+      "sent": "Thank you, your report has been sent.",
+      "already": "You have already reported this review.",
+      "own": "You cannot report your own review.",
+      "notFound": "This review is no longer available.",
+      "tooMany": "Too many requests, try again in a minute.",
+      "error": "Could not send the report.",
+      "reasons": {
+        "insult": "Insults or abusive language",
+        "fake": "Fake review",
+        "spam": "Advertising or spam",
+        "off_topic": "Off topic",
+        "other": "Other"
+      }
+    }
   },
   "messages": {
     "title": "Messages",
@@ -343,7 +398,8 @@
       "languages": "Languages",
       "events": "Events",
       "backToSite": "Back to site",
-      "logout": "Log out"
+      "logout": "Log out",
+      "reviewReports": "Reported reviews"
     },
     "actionError": "The action failed. Please try again.",
     "dashboard": {
@@ -359,7 +415,8 @@
         "photos": "Photos to moderate",
         "reports": "Reports",
         "claims": "Claims",
-        "events": "Events"
+        "events": "Events",
+        "reviewReports": "Reported reviews"
       },
       "approve": "Approve",
       "reject": "Reject",
@@ -378,7 +435,14 @@
       "organizer": "Organizer",
       "dates": "Dates",
       "capacity": "Capacity",
-      "newPhoto": "New photo to review"
+      "newPhoto": "New photo to review",
+      "hide": "Hide",
+      "restore": "Restore",
+      "hideReview": "Hide review",
+      "dismissReport": "Dismiss report",
+      "reviewBy": "Review by",
+      "reportedBy": "Reported by",
+      "hidden": "Review hidden"
     },
     "catalog": {
       "title": {
@@ -616,7 +680,8 @@
       "stats": "Statistics",
       "notifications": "Notifications",
       "settings": "Settings",
-      "register": "Register my business"
+      "register": "Register my business",
+      "security": "Security"
     },
     "status": {
       "all": "All",
@@ -701,7 +766,9 @@
       "uploaded": "Photo sent. It will appear after approval.",
       "photoType": "Format not accepted (JPG, PNG or WebP only).",
       "photoTooBig": "The photo exceeds 4 MB.",
-      "photoError": "Unable to upload the photo."
+      "photoError": "Unable to upload the photo.",
+      "photoPending": "Pending",
+      "photoRejectedBadge": "Rejected"
     },
     "dash": {
       "hello": "Hello {{name}}!",
@@ -740,6 +807,122 @@
       "lockedText": "Your customers' reviews will appear here once your listing is approved.",
       "noBusinessText": "Register your business to appear in the directory.",
       "loadError": "Could not load the dashboard."
+    },
+    "gallery": {
+      "title": "Photo gallery",
+      "intro": "Add optional photos to showcase your business. They appear on your listing once approved by the team.",
+      "pendingNote": "Your listing is pending: its photos will be approved at the same time.",
+      "noBusiness": "Register your business first to add photos.",
+      "photos": "photos",
+      "hint": "Drag an image here or click",
+      "full": "You have reached the photo limit.",
+      "approved": "Approved",
+      "enlarge": "Enlarge photo",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting…",
+      "deleted": "Photo deleted.",
+      "deleteError": "Unable to delete.",
+      "confirmTitle": "Delete this photo?",
+      "confirmText": "It has not been approved yet. Deletion is permanent.",
+      "emptyTitle": "No photos yet",
+      "emptyText": "Show your storefront, your dishes or your products: an illustrated listing makes people want to visit."
+    },
+    "reviews": {
+      "intro": "Here are the approved reviews on your listing. Replying to your customers shows you care and builds trust with future visitors.",
+      "noBusiness": "Register your business first to receive reviews.",
+      "average": "Average rating",
+      "count": "{{n}} reviews",
+      "distribution": "Rating breakdown",
+      "toAnswerLabel": "To do",
+      "toAnswer": "reviews to answer",
+      "rate": "{{n}}% answered",
+      "rateNone": "No reviews to handle",
+      "filterAll": "All",
+      "filterUnanswered": "Unanswered",
+      "filterAnswered": "Answered",
+      "emptyTitle": "No reviews yet",
+      "emptyFilter": "No reviews in this category",
+      "emptyText": "Reviews approved by the team will appear here as soon as a customer leaves one.",
+      "anonymous": "Customer",
+      "noComment": "Rating without a comment.",
+      "placeholder": "Thank your customer or add a clarification…",
+      "saving": "Sending…",
+      "publish": "Publish reply",
+      "yourReply": "Your reply",
+      "confirmDelete": "Delete this reply?",
+      "edit": "Edit",
+      "reply": "Reply",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{last}}",
+      "replySaved": "Reply published.",
+      "replyError": "Unable to save the reply.",
+      "replyDeleted": "Reply deleted.",
+      "deleteError": "Unable to delete."
+    },
+    "stats": {
+      "intro": "Follow your listing's audience: visits, contacts and reviews.",
+      "periodLabel": "Period",
+      "period7d": "Last 7 days",
+      "periodMonth": "This month",
+      "period6m": "Last 6 months",
+      "period12m": "Last 12 months",
+      "visits": "Visits",
+      "consultations": "Contacts",
+      "rating": "Average rating",
+      "messages": "Messages",
+      "hintVisits": "Number of times your listing was opened (your own visits excluded).",
+      "hintConsultations": "Clicks on “Call” and “Send a message” from your listing.",
+      "hintRating": "Average of all your approved reviews.",
+      "hintMessages": "Messages received from your customers during the period.",
+      "vsPrevious": "compared with the previous period",
+      "actionsTitle": "Visitor actions",
+      "actionsTotal": "actions",
+      "actionCalls": "Calls",
+      "actionConversations": "Conversations",
+      "actionFavorites": "Favorites",
+      "actionReviews": "Reviews",
+      "activityTitle": "Your activity over time",
+      "noBusiness": "Register your business first to see your statistics."
+    },
+    "notifications": {
+      "intro": "Keep track of what happens on your listing: new reviews, the team's decisions on your listing and photos, and answers to your requests.",
+      "filterLabel": "Filter notifications",
+      "filter": {
+        "all": "All",
+        "unread": "Unread"
+      },
+      "markAll": "Mark all as read",
+      "loading": "Loading…",
+      "loadError": "Unable to load your notifications.",
+      "actionError": "The action failed. Try again.",
+      "empty": "No notifications yet. They will appear here as soon as something happens on your listing.",
+      "emptyUnread": "All caught up. No new notifications.",
+      "unreadLabel": "Unread",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{last}}",
+      "kinds": {
+        "review_created": "New review on “{{business_name}}”: {{rating}} out of 5.",
+        "business_approved": "Your listing “{{business_name}}” has been approved. It is now visible in the directory.",
+        "business_rejected": "Your listing “{{business_name}}” was rejected. Edit it, then contact us if needed.",
+        "photo_approved": "A photo of “{{business_name}}” has been approved.",
+        "photo_rejected": "A photo of “{{business_name}}” was rejected.",
+        "claim_approved": "Your claim for “{{business_name}}” has been accepted. You are now its owner.",
+        "claim_rejected": "Your claim for “{{business_name}}” was rejected.",
+        "unknown": "New notification."
+      },
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "links": {
+        "reviews": "View my reviews",
+        "gallery": "View the gallery",
+        "business": "View my listing"
+      }
     }
   },
   "guide": {
@@ -796,7 +979,8 @@
       "logout": "Log out",
       "backToSite": "Back to site",
       "create": "Create event",
-      "participants": "Attendees"
+      "participants": "Attendees",
+      "security": "Security"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -956,5 +1140,56 @@
     "photoFormats": "JPG, PNG or WebP, 4 MB max",
     "photoAfterApproval": "Available once your listing is approved",
     "photoRejected": "Rejected"
+  },
+  "verification": {
+    "bannerEmail": "Verify your e-mail address: a verification link was sent to you.",
+    "resend": "Resend the link",
+    "resent": "Link sent. Check your inbox.",
+    "resendError": "Unable to send the link right now.",
+    "tooMany": "Too many requests. Try again later.",
+    "bannerTwoFactor": "Turn on Google Authenticator to secure your account.",
+    "activate": "Turn on",
+    "successTitle": "E-mail verified",
+    "successText": "Your e-mail address is confirmed. Thank you!",
+    "invalidTitle": "Invalid link",
+    "invalidText": "This link is not valid. Ask for a new link from your account.",
+    "expiredTitle": "Link expired",
+    "expiredText": "This link has expired. Log in to receive a new one.",
+    "goLogin": "Go to login",
+    "goHome": "Go to the home page"
+  },
+  "twoFactor": {
+    "title": "Account security",
+    "lead": "Google Authenticator asks for a code that changes every 30 seconds when you log in.",
+    "notAvailable": "This protection is only for merchants and organizers.",
+    "enabledTitle": "Google Authenticator is on",
+    "disabledTitle": "Google Authenticator is off",
+    "start": "Turn on Google Authenticator",
+    "step1": "1. Scan this QR code with the Google Authenticator app (or a similar app).",
+    "manual": "Or type this key by hand:",
+    "step2": "2. Enter the 6-digit code shown in the app.",
+    "codeLabel": "6-digit code",
+    "confirm": "Confirm",
+    "confirming": "Checking…",
+    "recoveryTitle": "Your recovery codes",
+    "recoveryText": "Keep them somewhere safe. Each one works once if you lose your phone. They won't be shown again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "saved": "I've saved my codes",
+    "done": "Finish",
+    "password": "Password",
+    "codeOrRecovery": "App code or recovery code",
+    "regenerate": "Make new recovery codes",
+    "disable": "Turn off Google Authenticator",
+    "disabledOk": "Google Authenticator is turned off.",
+    "loadError": "Unable to load the page.",
+    "setupError": "Unable to start the setup.",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "backToSpace": "Back to my space",
+    "emailActive": "E-mail code is on",
+    "emailText": "Each time you log in, a 6-digit code is sent to your e-mail address. For more security, you can use Google Authenticator instead.",
+    "switch": "Use Google Authenticator"
   }
 }

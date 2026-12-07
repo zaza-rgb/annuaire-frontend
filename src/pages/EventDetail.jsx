@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Check, Flag, Languages, Link2, Mail, MapPin, Messa
 import { useTranslation } from 'react-i18next';
 import api from '../api';
 import { apiMessage, dateBadge, eventPhotoUrl, formatEventDate, toneClass } from '../eventUtils';
+import TicketCard from '../components/TicketCard';
 import '../events.css';
 
 export default function EventDetail() {
@@ -50,27 +51,14 @@ export default function EventDetail() {
 
   const fail = (e, fallback) => setFeedback({ type: 'error', text: apiMessage(e, fallback) });
 
-  const register = async () => {
-    if (!loggedIn) {
-      navigate('/login');
-      return;
-    }
-    setBusy(true);
-    setFeedback(null);
-    try {
-      const { data } = await api.post(`/events/${id}/registrations`);
-      setRegistration(data);
-      setFeedback({
-        type: 'success',
-        text: t('events.registeredOk', "Inscription confirmée. Garde ton code d'entrée."),
-      });
-      loadEvent().catch(() => {});
-    } catch (e) {
-      fail(e, t('events.registerError', "Impossible de t'inscrire."));
-    } finally {
-      setBusy(false);
-    }
-  };
+  // L'inscription se fait maintenant sur la page du formulaire (/events/:id/register)
+ const goToRegister = () => {
+  if (loggedIn) {
+    navigate(`/events/${id}/register`);
+  } else {
+    navigate('/login', { state: { from: `/events/${id}` } });
+  }
+};
 
   const unregister = async () => {
     if (!window.confirm(t('events.confirmUnregister', 'Te désinscrire de cet événement ?'))) return;
@@ -275,13 +263,7 @@ export default function EventDetail() {
               </li>
             </ul>
 
-            {registration && (
-              <div className="ev-panel">
-                <h3>{t('events.yourCode', "Ton code d'entrée")}</h3>
-                <div className="ev-code">{registration.entry_code}</div>
-                <small>{t('events.codeHint', "Présente ce code à l'entrée.")}</small>
-              </div>
-            )}
+            {registration && <TicketCard registration={registration} />}
 
             <div className="ev-actions">
               {registration ? (
@@ -289,7 +271,7 @@ export default function EventDetail() {
                   {t('events.unregister', 'Me désinscrire')}
                 </button>
               ) : (
-                <button className="ev-btn ev-btn-orange ev-btn-block" disabled={busy || full} onClick={register}>
+                <button className="ev-btn ev-btn-orange ev-btn-block" disabled={busy || full} onClick={goToRegister}>
                   {full ? t('events.full', 'Complet') : `${t('events.registerEvent', "S'inscrire à l'événement")}`}
                 </button>
               )}

@@ -10,7 +10,7 @@ export default function BusinessCard({ business: b, categoryName }) {
   const photoClass = PHOTO_STYLES[b.id % PHOTO_STYLES.length];
   const hasRating = b.average_rating !== null && b.average_rating !== undefined;
 
-  // Couverture : première photo validée de la fiche (champ cover_path envoyé par l'API).
+  // Couverture : photo principale validée de la fiche (champ cover_path envoyé par l'API).
   // Sans photo, on garde le dégradé de couleur.
   const cover = b.cover_path ? storageUrl(b.cover_path) : null;
   const coverStyle = cover

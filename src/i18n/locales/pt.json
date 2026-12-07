@@ -51,7 +51,23 @@
     "placesLeft": "{{n}} vaga(s) restante(s)",
     "full": "Lotado",
     "see": "Ver",
-    "register": "Inscrever-se"
+    "register": "Inscrever-se",
+    "yourTicket": "Seu ingresso",
+    "registerForm": {
+      "title": "Inscrição no evento",
+      "subtitle": "Confira seus dados para receber seu ingresso.",
+      "fullName": "Nome completo",
+      "email": "E-mail",
+      "phone": "Telefone (opcional)",
+      "consent": "Aceito os termos de uso e a política de privacidade.",
+      "consentRequired": "Você precisa aceitar os termos para se inscrever.",
+      "submit": "Confirmar minha inscrição",
+      "submitting": "Inscrevendo…",
+      "success": "Inscrição confirmada. Guarde seu código de entrada.",
+      "alreadyRegistered": "Você já está inscrito neste evento.",
+      "backToEvent": "Voltar ao evento",
+      "summary": "Resumo"
+    }
   },
   "home": {
     "eyebrow": "O guia afro do Brasil",
@@ -62,8 +78,8 @@
     "searchAria": "Buscar um comércio",
     "card1Title": "Mapa interativo",
     "card1Text": "Encontre lugares perto de você",
-    "card2Title": "Avaliações moderadas",
-    "card2Text": "Fichas confiáveis e verificadas",
+    "card2Title": "Avaliações da comunidade",
+    "card2Text": "Uma avaliação abusiva se denuncia com um clique.",
     "card3Title": "Mensagens diretas",
     "card3Text": "Escreva ao comércio com um clique",
     "scrollCue": "Ver mais",
@@ -140,7 +156,21 @@
       "noAccount": "Ainda não tem conta?",
       "createAccount": "Criar conta",
       "pending": "Sua conta está aguardando validação por um administrador. Você poderá entrar assim que ela for validada.",
-      "suspended": "Esta conta está suspensa. Entre em contato conosco se achar que é um engano."
+      "suspended": "Esta conta está suspensa. Entre em contato conosco se achar que é um engano.",
+      "twoFactorTitle": "Verificação em duas etapas",
+      "twoFactorLead": "Digite o código de 6 dígitos do Google Authenticator.",
+      "recoveryLead": "Digite um dos seus códigos de recuperação.",
+      "codeLabel": "Código",
+      "recoveryLabel": "Código de recuperação",
+      "useRecovery": "Usar um código de recuperação",
+      "useApp": "Usar o aplicativo",
+      "verify": "Validar",
+      "verifying": "Verificando…",
+      "backToLogin": "Voltar",
+      "emailLead": "Enviamos um código de 6 dígitos para {{email}}.",
+      "resend": "Reenviar o código",
+      "resendIn": "Reenviar em {{s}} s",
+      "resent": "Novo código enviado."
     },
     "register": {
       "eyebrow": "Junte-se à rede",
@@ -165,7 +195,8 @@
       "submitting": "Enviando…",
       "already": "Já tem cadastro?",
       "login": "Entrar",
-      "languagesError": "Não foi possível carregar os idiomas. Verifique se a API está em execução."
+      "languagesError": "Não foi possível carregar os idiomas. Verifique se a API está em execução.",
+      "emailSentNote": "Enviamos um link de verificação para o seu e-mail."
     }
   },
   "profile": {
@@ -219,7 +250,8 @@
     "photoAlt": "Foto de {{name}}",
     "community": "O que a comunidade diz",
     "noReviews": "Nenhuma avaliação por enquanto.",
-    "member": "Um membro"
+    "member": "Um membro",
+    "ownerReply": "Resposta do comerciante"
   },
   "days": {
     "mon": "Segunda-feira",
@@ -296,13 +328,36 @@
     "comment": "Seu comentário (opcional)",
     "commentPlaceholder": "O que você gostou, o que poderia ser melhor…",
     "submit": "Enviar minha avaliação",
-    "sent": "Obrigado! Sua avaliação aparecerá depois de validada.",
+    "sent": "Obrigado! Sua avaliação foi publicada.",
     "chooseRating": "Escolha uma nota de 1 a 5.",
     "already": "Você já deixou uma avaliação sobre este comércio.",
     "own": "Você não pode avaliar a sua própria ficha.",
     "loginRequired": "Entre para deixar uma avaliação.",
     "login": "Entrar",
-    "error": "Não foi possível enviar sua avaliação. Tente novamente."
+    "error": "Não foi possível enviar sua avaliação. Tente novamente.",
+    "report": {
+      "button": "Denunciar",
+      "loginToReport": "Entrar para denunciar",
+      "reason": "Motivo",
+      "choose": "Escolher…",
+      "chooseReason": "Escolha um motivo.",
+      "comment": "Comentário (opcional)",
+      "send": "Enviar denúncia",
+      "cancel": "Cancelar",
+      "sent": "Obrigado, sua denúncia foi enviada.",
+      "already": "Você já denunciou esta avaliação.",
+      "own": "Você não pode denunciar sua própria avaliação.",
+      "notFound": "Esta avaliação não está mais disponível.",
+      "tooMany": "Muitas solicitações, tente novamente em um minuto.",
+      "error": "Não foi possível enviar a denúncia.",
+      "reasons": {
+        "insult": "Insultos ou linguagem ofensiva",
+        "fake": "Avaliação falsa",
+        "spam": "Publicidade ou spam",
+        "off_topic": "Fora do assunto",
+        "other": "Outro"
+      }
+    }
   },
   "messages": {
     "title": "Mensagens",
@@ -343,7 +398,8 @@
       "languages": "Idiomas",
       "events": "Eventos",
       "backToSite": "Voltar ao site",
-      "logout": "Sair"
+      "logout": "Sair",
+      "reviewReports": "Avaliações denunciadas"
     },
     "actionError": "A ação falhou. Tente novamente.",
     "dashboard": {
@@ -359,7 +415,8 @@
         "photos": "Fotos para moderar",
         "reports": "Denúncias",
         "claims": "Reivindicações",
-        "events": "Eventos"
+        "events": "Eventos",
+        "reviewReports": "Avaliações denunciadas"
       },
       "approve": "Validar",
       "reject": "Recusar",
@@ -378,7 +435,14 @@
       "organizer": "Organizador",
       "dates": "Datas",
       "capacity": "Vagas",
-      "newPhoto": "Nova foto para validar"
+      "newPhoto": "Nova foto para validar",
+      "hide": "Ocultar",
+      "restore": "Restaurar",
+      "hideReview": "Ocultar avaliação",
+      "dismissReport": "Rejeitar denúncia",
+      "reviewBy": "Avaliação de",
+      "reportedBy": "Denunciado por",
+      "hidden": "Avaliação oculta"
     },
     "catalog": {
       "title": {
@@ -616,7 +680,8 @@
       "stats": "Estatísticas",
       "notifications": "Notificações",
       "settings": "Configurações",
-      "register": "Cadastrar meu estabelecimento"
+      "register": "Cadastrar meu estabelecimento",
+      "security": "Segurança"
     },
     "status": {
       "all": "Todas",
@@ -701,7 +766,9 @@
       "uploaded": "Foto enviada. Ela aparecerá após a validação.",
       "photoType": "Formato não aceito (somente JPG, PNG ou WebP).",
       "photoTooBig": "A foto ultrapassa 4 MB.",
-      "photoError": "Não foi possível enviar a foto."
+      "photoError": "Não foi possível enviar a foto.",
+      "photoPending": "Pendente",
+      "photoRejectedBadge": "Recusada"
     },
     "dash": {
       "hello": "Olá, {{name}}!",
@@ -740,6 +807,122 @@
       "lockedText": "As avaliações dos seus clientes aparecerão aqui assim que sua ficha for aprovada.",
       "noBusinessText": "Cadastre seu estabelecimento para aparecer no diretório.",
       "loadError": "Não foi possível carregar o painel."
+    },
+    "gallery": {
+      "title": "Galeria de fotos",
+      "intro": "Adicione fotos opcionais para apresentar seu estabelecimento. Elas aparecem na sua ficha depois de validadas pela equipe.",
+      "pendingNote": "Sua ficha está pendente: as fotos serão validadas junto com ela.",
+      "noBusiness": "Cadastre primeiro seu estabelecimento para adicionar fotos.",
+      "photos": "fotos",
+      "hint": "Arraste uma imagem aqui ou clique",
+      "full": "Você atingiu o limite de fotos.",
+      "approved": "Validada",
+      "enlarge": "Ampliar a foto",
+      "close": "Fechar",
+      "prev": "Anterior",
+      "next": "Próxima",
+      "cancel": "Cancelar",
+      "delete": "Excluir",
+      "deleting": "Excluindo…",
+      "deleted": "Foto excluída.",
+      "deleteError": "Não foi possível excluir.",
+      "confirmTitle": "Excluir esta foto?",
+      "confirmText": "Ela ainda não foi validada. A exclusão é definitiva.",
+      "emptyTitle": "Nenhuma foto por enquanto",
+      "emptyText": "Mostre sua fachada, seus pratos ou seus produtos: uma ficha ilustrada dá vontade de visitar."
+    },
+    "reviews": {
+      "intro": "Aqui estão as avaliações validadas da sua ficha. Responder aos clientes mostra atenção e dá confiança aos futuros visitantes.",
+      "noBusiness": "Cadastre primeiro seu estabelecimento para receber avaliações.",
+      "average": "Nota média",
+      "count": "{{n}} avaliações",
+      "distribution": "Distribuição das notas",
+      "toAnswerLabel": "A tratar",
+      "toAnswer": "avaliações a responder",
+      "rate": "{{n}}% respondidas",
+      "rateNone": "Nenhuma avaliação a tratar",
+      "filterAll": "Todas",
+      "filterUnanswered": "Sem resposta",
+      "filterAnswered": "Com resposta",
+      "emptyTitle": "Nenhuma avaliação por enquanto",
+      "emptyFilter": "Nenhuma avaliação nesta categoria",
+      "emptyText": "As avaliações validadas pela equipe aparecerão aqui assim que um cliente deixar uma.",
+      "anonymous": "Cliente",
+      "noComment": "Nota sem comentário.",
+      "placeholder": "Agradeça ao cliente ou acrescente um esclarecimento…",
+      "saving": "Enviando…",
+      "publish": "Publicar a resposta",
+      "yourReply": "Sua resposta",
+      "confirmDelete": "Excluir esta resposta?",
+      "edit": "Editar",
+      "reply": "Responder",
+      "prev": "Anterior",
+      "next": "Próximo",
+      "pageOf": "Página {{page}} de {{last}}",
+      "replySaved": "Resposta publicada.",
+      "replyError": "Não foi possível salvar a resposta.",
+      "replyDeleted": "Resposta excluída.",
+      "deleteError": "Não foi possível excluir."
+    },
+    "stats": {
+      "intro": "Acompanhe o público da sua ficha: visitas, contatos e avaliações.",
+      "periodLabel": "Período",
+      "period7d": "Últimos 7 dias",
+      "periodMonth": "Este mês",
+      "period6m": "Últimos 6 meses",
+      "period12m": "Últimos 12 meses",
+      "visits": "Visitas",
+      "consultations": "Contatos",
+      "rating": "Nota média",
+      "messages": "Mensagens",
+      "hintVisits": "Número de vezes que sua ficha foi aberta (sem contar suas próprias visitas).",
+      "hintConsultations": "Cliques em “Ligar” e “Enviar mensagem” a partir da sua ficha.",
+      "hintRating": "Média de todas as suas avaliações validadas.",
+      "hintMessages": "Mensagens recebidas dos seus clientes durante o período.",
+      "vsPrevious": "em relação ao período anterior",
+      "actionsTitle": "Ações dos visitantes",
+      "actionsTotal": "ações",
+      "actionCalls": "Ligações",
+      "actionConversations": "Conversas",
+      "actionFavorites": "Favoritos",
+      "actionReviews": "Avaliações",
+      "activityTitle": "Evolução da sua atividade",
+      "noBusiness": "Cadastre primeiro seu estabelecimento para ver suas estatísticas."
+    },
+    "notifications": {
+      "intro": "Acompanhe o que acontece na sua ficha: novas avaliações, decisões da equipe sobre sua ficha e suas fotos, respostas às suas solicitações.",
+      "filterLabel": "Filtrar notificações",
+      "filter": {
+        "all": "Todas",
+        "unread": "Não lidas"
+      },
+      "markAll": "Marcar tudo como lido",
+      "loading": "Carregando…",
+      "loadError": "Não foi possível carregar suas notificações.",
+      "actionError": "A ação falhou. Tente novamente.",
+      "empty": "Nenhuma notificação por enquanto. Elas aparecerão aqui assim que algo acontecer na sua ficha.",
+      "emptyUnread": "Tudo lido. Nenhuma notificação nova.",
+      "unreadLabel": "Não lida",
+      "prev": "Anterior",
+      "next": "Próximo",
+      "pageOf": "Página {{page}} de {{last}}",
+      "kinds": {
+        "review_created": "Nova avaliação em “{{business_name}}”: {{rating}} de 5.",
+        "business_approved": "Sua ficha “{{business_name}}” foi validada. Ela já está visível no guia.",
+        "business_rejected": "Sua ficha “{{business_name}}” foi recusada. Edite-a e fale conosco se precisar.",
+        "photo_approved": "Uma foto de “{{business_name}}” foi validada.",
+        "photo_rejected": "Uma foto de “{{business_name}}” foi recusada.",
+        "claim_approved": "Sua solicitação de reivindicação de “{{business_name}}” foi aceita. Você agora é o proprietário.",
+        "claim_rejected": "Sua solicitação de reivindicação de “{{business_name}}” foi recusada.",
+        "unknown": "Nova notificação."
+      },
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "links": {
+        "reviews": "Ver minhas avaliações",
+        "gallery": "Ver a galeria",
+        "business": "Ver minha ficha"
+      }
     }
   },
   "guide": {
@@ -796,7 +979,8 @@
       "logout": "Sair",
       "backToSite": "Voltar ao site",
       "create": "Criar evento",
-      "participants": "Participantes"
+      "participants": "Participantes",
+      "security": "Segurança"
     },
     "dashboard": {
       "title": "Painel",
@@ -956,5 +1140,56 @@
     "photoFormats": "JPG, PNG ou WebP, máx. 4 MB",
     "photoAfterApproval": "Disponível após a validação da ficha",
     "photoRejected": "Recusada"
+  },
+  "verification": {
+    "bannerEmail": "Confirme seu e-mail: enviamos um link de verificação para você.",
+    "resend": "Reenviar o link",
+    "resent": "Link enviado. Confira sua caixa de entrada.",
+    "resendError": "Não foi possível enviar o link agora.",
+    "tooMany": "Muitas solicitações. Tente novamente mais tarde.",
+    "bannerTwoFactor": "Ative o Google Authenticator para proteger sua conta.",
+    "activate": "Ativar",
+    "successTitle": "E-mail confirmado",
+    "successText": "Seu endereço de e-mail foi confirmado. Obrigado!",
+    "invalidTitle": "Link inválido",
+    "invalidText": "Este link não é válido. Peça um novo link no seu espaço.",
+    "expiredTitle": "Link expirado",
+    "expiredText": "Este link expirou. Entre na sua conta para receber um novo.",
+    "goLogin": "Ir para o login",
+    "goHome": "Ir para o início"
+  },
+  "twoFactor": {
+    "title": "Segurança da conta",
+    "lead": "O Google Authenticator pede um código que muda a cada 30 segundos quando você entra na conta.",
+    "notAvailable": "Esta proteção é exclusiva para lojistas e organizadores.",
+    "enabledTitle": "O Google Authenticator está ativado",
+    "disabledTitle": "O Google Authenticator não está ativado",
+    "start": "Ativar o Google Authenticator",
+    "step1": "1. Escaneie este QR code com o aplicativo Google Authenticator (ou outro equivalente).",
+    "manual": "Ou digite esta chave manualmente:",
+    "step2": "2. Digite o código de 6 dígitos mostrado no aplicativo.",
+    "codeLabel": "Código de 6 dígitos",
+    "confirm": "Confirmar",
+    "confirming": "Verificando…",
+    "recoveryTitle": "Seus códigos de recuperação",
+    "recoveryText": "Guarde-os em um lugar seguro. Cada um funciona uma única vez se você perder o celular. Eles não serão mostrados novamente.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "download": "Baixar",
+    "saved": "Já guardei meus códigos",
+    "done": "Concluir",
+    "password": "Senha",
+    "codeOrRecovery": "Código do aplicativo ou código de recuperação",
+    "regenerate": "Gerar novos códigos de recuperação",
+    "disable": "Desativar o Google Authenticator",
+    "disabledOk": "O Google Authenticator foi desativado.",
+    "loadError": "Não foi possível carregar a página.",
+    "setupError": "Não foi possível iniciar a ativação.",
+    "cancel": "Cancelar",
+    "loading": "Carregando…",
+    "backToSpace": "Voltar ao meu espaço",
+    "emailActive": "Código por e-mail ativado",
+    "emailText": "A cada login, um código de 6 dígitos é enviado para o seu e-mail. Para mais segurança, você pode usar o Google Authenticator no lugar.",
+    "switch": "Usar o Google Authenticator"
   }
 }
