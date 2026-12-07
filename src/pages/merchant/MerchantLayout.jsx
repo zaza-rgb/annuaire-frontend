@@ -15,6 +15,7 @@ import {
   Star,
   Store,
   Undo2,
+  User,
 } from 'lucide-react';
 import api from '../../api';
 import VerificationBanner from '../../components/VerificationBanner.jsx';
@@ -26,6 +27,7 @@ const DEFAULT_LABELS = {
   dashboard: 'Tableau de bord',
   business: 'Mon établissement',
   register: 'Inscrire mon établissement',
+  profile: 'Profil',
   photos: 'Galerie photos',
   reviews: 'Mes avis',
   messages: 'Messagerie',
@@ -53,6 +55,8 @@ function buildItems(businessId) {
     businessId
       ? { key: 'business', to: `/merchant/${businessId}/edit`, icon: Store }
       : { key: 'register', to: '/merchant/new', icon: PlusCircle },
+    // Profil : page /merchant/profile (téléphone, ville, type de vendeur ; obligatoire pour créer une fiche)
+    { key: 'profile', to: '/merchant/profile', icon: User },
     // Galerie photos : page /merchant/gallery (photos facultatives, validées par l'admin)
     { key: 'photos', to: '/merchant/gallery', icon: Images },
     // Mes avis : page /merchant/reviews (avis validés, réponses du commerçant)
@@ -72,6 +76,7 @@ function buildItems(businessId) {
 function titleKey(pathname) {
   if (pathname.endsWith('/new')) return 'register';
   if (pathname.endsWith('/edit')) return 'business';
+  if (pathname.endsWith('/profile')) return 'profile';
   if (pathname.endsWith('/gallery')) return 'photos';
   if (pathname.endsWith('/reviews')) return 'reviews';
   if (pathname.endsWith('/stats')) return 'stats';

@@ -42,9 +42,11 @@ import OrganizerEventNew from './pages/organizer/OrganizerEventNew.jsx';
 import OrganizerEventEdit from './pages/organizer/OrganizerEventEdit.jsx';
 import OrganizerRegistrations from './pages/organizer/OrganizerRegistrations.jsx';
 import OrganizerParticipants from './pages/organizer/OrganizerParticipants.jsx';
+import OrganizerProfile from './pages/organizer/OrganizerProfile.jsx';
 import MerchantReviews from './pages/merchant/MerchantReviews.jsx';
 import MerchantStats from './pages/merchant/MerchantStats.jsx';
 import MerchantNotifications from './pages/merchant/MerchantNotifications.jsx';
+import MerchantProfile from './pages/merchant/MerchantProfile.jsx';
 
 function PrivateRoute({ children }) {
   return localStorage.getItem('token') ? children : <Navigate to="/login" replace />;
@@ -96,6 +98,7 @@ export default function App() {
             <Route index element={<MerchantDashboard />} />
             <Route path="new" element={<MerchantForm />} />
             <Route path=":id/edit" element={<MerchantEdit />} />
+            <Route path="profile" element={<MerchantProfile />} />
             <Route path="gallery" element={<MerchantGallery />} />
             <Route path="reviews" element={<MerchantReviews />} />
             <Route path="stats" element={<MerchantStats />} />
@@ -113,6 +116,7 @@ export default function App() {
             <Route path="events/:id/edit" element={<OrganizerEventEdit />} />
             <Route path="events/:id/registrations" element={<OrganizerRegistrations />} />
             <Route path="participants" element={<OrganizerParticipants />} />
+            <Route path="profile" element={<OrganizerProfile />} />
             <Route path="security" element={<TwoFactorSetup />} />
           </Route>
 

@@ -219,7 +219,154 @@
     "edit": "Edit",
     "notProvided": "Not provided",
     "cancel": "Cancel",
-    "back": "Back"
+    "back": "Back",
+    "organizer": {
+      "title": "Organization profile",
+      "intro": "Fill in your organization details so you can submit events.",
+      "loading": "Loading profile…",
+      "retry": "Try again",
+      "status": {
+        "complete": "Profile complete.",
+        "incomplete": "Profile incomplete.",
+        "missingIntro": "Still to fill in:",
+        "progress": "{{done}} of {{total}} required fields filled in"
+      },
+      "missing": {
+        "organization_name": "organization name",
+        "organizer_type": "organizer type",
+        "phone": "phone",
+        "city": "city",
+        "description": "description"
+      },
+      "fields": {
+        "organization_name": {
+          "label": "Organization name",
+          "hint": "Separate from your account name.",
+          "placeholder": "E.g. Roots of Africa Association"
+        },
+        "organizer_type": {
+          "label": "You organize as",
+          "options": {
+            "individual": "Individual",
+            "association": "Association",
+            "business": "Business",
+            "church_or_community": "Church or community"
+          }
+        },
+        "phone": {
+          "label": "Phone",
+          "hint": "Brazilian number: +55 followed by 10 or 11 digits. It is not verified by SMS."
+        },
+        "whatsapp": {
+          "label": "WhatsApp (optional)",
+          "hint": "Same format as the phone number."
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Description",
+          "hint": "Introduce your organization and the events you run.",
+          "counter": "{{current}} / {{max}}"
+        },
+        "logo": {
+          "label": "Logo (optional)",
+          "hint": "JPG, PNG or WebP, 2 MB maximum.",
+          "choose": "Choose a logo",
+          "change": "Change logo",
+          "remove": "Remove logo"
+        }
+      },
+      "sections": {
+        "identity": "Your organization",
+        "contact": "Contact",
+        "presentation": "About"
+      },
+      "save": "Save profile",
+      "saving": "Saving…",
+      "saved": "Profile saved.",
+      "errors": {
+        "required": "This field is required.",
+        "phone": "Enter +55 followed by 10 or 11 digits.",
+        "tooLong": "1,000 characters maximum.",
+        "logoType": "Choose a JPG, PNG or WebP image.",
+        "logoSize": "The logo is larger than 2 MB.",
+        "fixFields": "Fix the highlighted fields.",
+        "generic": "Could not save the profile. Try again.",
+        "load": "Could not load the profile."
+      }
+    },
+    "merchant": {
+      "title": "Seller profile",
+      "intro": "We ask for this information only once. You need it to create your listing.",
+      "loading": "Loading your profile…",
+      "retry": "Try again",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Profile saved.",
+      "backToDashboard": "Back to the dashboard",
+      "status": {
+        "complete": "Profile complete",
+        "incomplete": "Profile incomplete",
+        "progress": "{{done}} of {{total}} required fields filled in",
+        "missingIntro": "Still to fill in:"
+      },
+      "sections": {
+        "identity": "Your business",
+        "contact": "Contact",
+        "presentation": "About you"
+      },
+      "fields": {
+        "seller_type": {
+          "label": "You sell as",
+          "options": {
+            "individual": "Individual",
+            "company": "Company"
+          }
+        },
+        "tax_id": {
+          "label": "CPF or CNPJ",
+          "hint": "Optional.",
+          "placeholder": "CPF or CNPJ"
+        },
+        "phone": {
+          "label": "Phone",
+          "hint": "Brazilian number starting with +55, including the area code."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "hint": "Optional. Same format as the phone number."
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Tell us about yourself",
+          "hint": "Optional. A few sentences about you and your business.",
+          "counter": "{{current}} / {{max}} characters"
+        }
+      },
+      "missing": {
+        "seller_type": "seller type",
+        "phone": "phone",
+        "city": "city"
+      },
+      "errors": {
+        "required": "This field is required.",
+        "phone": "Enter a Brazilian number: +55, then 10 or 11 digits.",
+        "tooLong": "This text is too long.",
+        "fixFields": "Please fix the highlighted fields.",
+        "generic": "Your profile could not be saved. Please try again.",
+        "load": "Could not load your profile."
+      },
+      "banner": {
+        "title": "Your profile is incomplete",
+        "text": "Add your seller type, phone number and city: you need them to create your listing.",
+        "cta": "Complete my profile"
+      }
+    }
   },
   "roles": {
     "user": "Individual",
@@ -681,7 +828,8 @@
       "notifications": "Notifications",
       "settings": "Settings",
       "register": "Register my business",
-      "security": "Security"
+      "security": "Security",
+      "profile": "Profile"
     },
     "status": {
       "all": "All",
@@ -980,7 +1128,8 @@
       "backToSite": "Back to site",
       "create": "Create event",
       "participants": "Attendees",
-      "security": "Security"
+      "security": "Security",
+      "profile": "Profile"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -1048,7 +1197,16 @@
       "photoHint": "JPG, PNG or WebP, 4 MB maximum.",
       "photoRemove": "Remove the selected photo",
       "photoType": "Accepted formats: JPG, PNG or WebP.",
-      "photoSize": "Image too large (4 MB maximum)."
+      "photoSize": "Image too large (4 MB maximum).",
+      "missingTitle": "Before submitting an event, complete these steps.",
+      "missingEmail": "Verify your email address using the link we sent you.",
+      "resendLink": "Resend the link",
+      "resentOk": "Link sent.",
+      "resentLimit": "Too many requests. Try again in an hour.",
+      "resentError": "Could not send it right now.",
+      "missingSecurity": "Set up your two-step verification",
+      "missingProfile": "Complete your organization profile",
+      "pending": "Your account is waiting for an administrator to approve it."
     },
     "edit": {
       "title": "Edit event",
@@ -1126,6 +1284,34 @@
       "colCode": "Entry code",
       "colStatus": "Status",
       "colTime": "Check-in time"
+    },
+    "pending": {
+      "banner": "Your account is waiting for approval by an administrator.",
+      "title": "Account pending approval",
+      "text": "An administrator must approve your account before you can create events. You will be able to use everything as soon as it is done.",
+      "todo": "In the meantime, you can:",
+      "stepEmail": "verify your e-mail address (the link has been sent to you);",
+      "stepSecurity": "turn on Google Authenticator in the Security tab (optional).",
+      "goSecurity": "Open Security",
+      "chip": "Pending",
+      "stepCreated": "Account created",
+      "stepReview": "Approval by an administrator",
+      "stepAccess": "Full access",
+      "meanwhile": "In the meantime",
+      "done": "Done",
+      "todoBadge": "To do",
+      "optional": "Optional",
+      "emailTitle": "Verify your e-mail address",
+      "emailDone": "E-mail address verified",
+      "emailText": "A link has been sent to you: click it to confirm your address. You can send it again from the banner at the top of the page.",
+      "securityTitle": "Turn on Google Authenticator",
+      "securityDone": "Google Authenticator is on",
+      "securityText": "A one-time code protects your sign-in, on top of the code sent by e-mail.",
+      "locked": "Available after approval",
+      "profileTitle": "Complete your organization profile",
+      "profileDone": "Organization profile complete",
+      "profileText": "Name, type, phone, city and description are required to submit an event.",
+      "goProfile": "Open profile"
     }
   },
   "editPage": {
@@ -1156,7 +1342,9 @@
     "expiredTitle": "Link expired",
     "expiredText": "This link has expired. Log in to receive a new one.",
     "goLogin": "Go to login",
-    "goHome": "Go to the home page"
+    "goHome": "Go to the home page",
+    "expiredTextLoggedIn": "This link has expired. Request a new one from your account area.",
+    "goSpace": "Go to my account area"
   },
   "twoFactor": {
     "title": "Account security",

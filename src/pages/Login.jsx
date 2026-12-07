@@ -68,7 +68,7 @@ export default function Login() {
     const role = data.user?.role;
     if (role === 'merchant') navigate('/merchant');
     else if (role === 'admin') navigate('/admin');
-    else if (role === 'organizer') navigate('/organizer/events');
+    else if (role === 'organizer') navigate('/organizer');
     else navigate('/businesses');
   };
 

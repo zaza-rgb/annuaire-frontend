@@ -219,7 +219,154 @@
     "edit": "Editar",
     "notProvided": "Não informado",
     "cancel": "Cancelar",
-    "back": "Voltar"
+    "back": "Voltar",
+    "organizer": {
+      "title": "Perfil da organização",
+      "intro": "Preencha os dados da sua organização para poder enviar eventos.",
+      "loading": "Carregando o perfil…",
+      "retry": "Tentar novamente",
+      "status": {
+        "complete": "Perfil completo.",
+        "incomplete": "Perfil incompleto.",
+        "missingIntro": "Ainda falta preencher:",
+        "progress": "{{done}} de {{total}} campos obrigatórios preenchidos"
+      },
+      "missing": {
+        "organization_name": "nome da organização",
+        "organizer_type": "tipo de organizador",
+        "phone": "telefone",
+        "city": "cidade",
+        "description": "descrição"
+      },
+      "fields": {
+        "organization_name": {
+          "label": "Nome da organização",
+          "hint": "Diferente do nome da sua conta.",
+          "placeholder": "Ex.: Associação Raízes da África"
+        },
+        "organizer_type": {
+          "label": "Você organiza como",
+          "options": {
+            "individual": "Pessoa física",
+            "association": "Associação",
+            "business": "Empresa",
+            "church_or_community": "Igreja ou comunidade"
+          }
+        },
+        "phone": {
+          "label": "Telefone",
+          "hint": "Número brasileiro: +55 seguido de 10 ou 11 dígitos. Não é verificado por SMS."
+        },
+        "whatsapp": {
+          "label": "WhatsApp (opcional)",
+          "hint": "Mesmo formato do telefone."
+        },
+        "city": {
+          "label": "Cidade",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Descrição",
+          "hint": "Apresente a sua organização e os eventos que você realiza.",
+          "counter": "{{current}} / {{max}}"
+        },
+        "logo": {
+          "label": "Logo (opcional)",
+          "hint": "JPG, PNG ou WebP, no máximo 2 MB.",
+          "choose": "Escolher um logo",
+          "change": "Trocar o logo",
+          "remove": "Remover o logo"
+        }
+      },
+      "sections": {
+        "identity": "Sua organização",
+        "contact": "Contato",
+        "presentation": "Apresentação"
+      },
+      "save": "Salvar perfil",
+      "saving": "Salvando…",
+      "saved": "Perfil salvo.",
+      "errors": {
+        "required": "Este campo é obrigatório.",
+        "phone": "Digite +55 seguido de 10 ou 11 dígitos.",
+        "tooLong": "No máximo 1.000 caracteres.",
+        "logoType": "Escolha uma imagem JPG, PNG ou WebP.",
+        "logoSize": "O logo ultrapassa 2 MB.",
+        "fixFields": "Corrija os campos indicados.",
+        "generic": "Não foi possível salvar o perfil. Tente novamente.",
+        "load": "Não foi possível carregar o perfil."
+      }
+    },
+    "merchant": {
+      "title": "Perfil do comerciante",
+      "intro": "Pedimos essas informações uma única vez. Elas são necessárias para criar a sua ficha.",
+      "loading": "Carregando o perfil…",
+      "retry": "Tentar de novo",
+      "save": "Salvar",
+      "saving": "Salvando…",
+      "saved": "Perfil salvo.",
+      "backToDashboard": "Voltar ao painel",
+      "status": {
+        "complete": "Perfil completo",
+        "incomplete": "Perfil incompleto",
+        "progress": "{{done}} de {{total}} campos obrigatórios preenchidos",
+        "missingIntro": "Falta preencher:"
+      },
+      "sections": {
+        "identity": "Sua atividade",
+        "contact": "Contato",
+        "presentation": "Apresentação"
+      },
+      "fields": {
+        "seller_type": {
+          "label": "Você vende como",
+          "options": {
+            "individual": "Pessoa física",
+            "company": "Empresa"
+          }
+        },
+        "tax_id": {
+          "label": "CPF ou CNPJ",
+          "hint": "Facultativo.",
+          "placeholder": "CPF ou CNPJ"
+        },
+        "phone": {
+          "label": "Telefone",
+          "hint": "Número brasileiro começando com +55, com o DDD."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "hint": "Facultativo. Mesmo formato do telefone."
+        },
+        "city": {
+          "label": "Cidade",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Apresente-se",
+          "hint": "Facultativo. Algumas frases sobre você e a sua atividade.",
+          "counter": "{{current}} / {{max}} caracteres"
+        }
+      },
+      "missing": {
+        "seller_type": "tipo de vendedor",
+        "phone": "telefone",
+        "city": "cidade"
+      },
+      "errors": {
+        "required": "Este campo é obrigatório.",
+        "phone": "Informe um número brasileiro: +55 e depois 10 ou 11 dígitos.",
+        "tooLong": "Este texto é longo demais.",
+        "fixFields": "Corrija os campos indicados.",
+        "generic": "Não foi possível salvar o perfil. Tente de novo.",
+        "load": "Não foi possível carregar o perfil."
+      },
+      "banner": {
+        "title": "Seu perfil está incompleto",
+        "text": "Adicione o tipo de vendedor, o telefone e a cidade: eles são necessários para criar a sua ficha.",
+        "cta": "Completar meu perfil"
+      }
+    }
   },
   "roles": {
     "user": "Pessoa física",
@@ -681,7 +828,8 @@
       "notifications": "Notificações",
       "settings": "Configurações",
       "register": "Cadastrar meu estabelecimento",
-      "security": "Segurança"
+      "security": "Segurança",
+      "profile": "Perfil"
     },
     "status": {
       "all": "Todas",
@@ -980,7 +1128,8 @@
       "backToSite": "Voltar ao site",
       "create": "Criar evento",
       "participants": "Participantes",
-      "security": "Segurança"
+      "security": "Segurança",
+      "profile": "Perfil"
     },
     "dashboard": {
       "title": "Painel",
@@ -1048,7 +1197,16 @@
       "photoHint": "JPG, PNG ou WebP, máximo de 4 MB.",
       "photoRemove": "Remover a foto escolhida",
       "photoType": "Formatos aceitos: JPG, PNG ou WebP.",
-      "photoSize": "Imagem muito pesada (máximo de 4 MB)."
+      "photoSize": "Imagem muito pesada (máximo de 4 MB).",
+      "missingTitle": "Antes de enviar um evento, conclua estas etapas.",
+      "missingEmail": "Confirme o seu e-mail pelo link que enviamos.",
+      "resendLink": "Reenviar o link",
+      "resentOk": "Link enviado.",
+      "resentLimit": "Muitas solicitações. Tente novamente em uma hora.",
+      "resentError": "Não foi possível enviar agora.",
+      "missingSecurity": "Configure a sua verificação em duas etapas",
+      "missingProfile": "Complete o perfil da sua organização",
+      "pending": "Sua conta está aguardando a aprovação de um administrador."
     },
     "edit": {
       "title": "Editar evento",
@@ -1126,6 +1284,34 @@
       "colCode": "Código de entrada",
       "colStatus": "Status",
       "colTime": "Hora de presença"
+    },
+    "pending": {
+      "banner": "Sua conta está aguardando a aprovação de um administrador.",
+      "title": "Conta aguardando aprovação",
+      "text": "Um administrador precisa aprovar sua conta antes que você possa criar eventos. Você poderá usar tudo assim que isso for feito.",
+      "todo": "Enquanto isso, você pode:",
+      "stepEmail": "verificar seu e-mail (o link foi enviado para você);",
+      "stepSecurity": "ativar o Google Authenticator na aba Segurança (opcional).",
+      "goSecurity": "Abrir Segurança",
+      "chip": "Pendente",
+      "stepCreated": "Conta criada",
+      "stepReview": "Aprovação por um administrador",
+      "stepAccess": "Acesso completo",
+      "meanwhile": "Enquanto isso",
+      "done": "Feito",
+      "todoBadge": "A fazer",
+      "optional": "Opcional",
+      "emailTitle": "Verificar seu e-mail",
+      "emailDone": "E-mail verificado",
+      "emailText": "Um link foi enviado para você: clique nele para confirmar seu e-mail. Você pode reenviá-lo pelo aviso no topo da página.",
+      "securityTitle": "Ativar o Google Authenticator",
+      "securityDone": "Google Authenticator ativado",
+      "securityText": "Um código de uso único protege seu login, além do código recebido por e-mail.",
+      "locked": "Disponível após a aprovação",
+      "profileTitle": "Complete o perfil da sua organização",
+      "profileDone": "Perfil da organização completo",
+      "profileText": "Nome, tipo, telefone, cidade e descrição são necessários para enviar um evento.",
+      "goProfile": "Abrir o perfil"
     }
   },
   "editPage": {
@@ -1156,7 +1342,9 @@
     "expiredTitle": "Link expirado",
     "expiredText": "Este link expirou. Entre na sua conta para receber um novo.",
     "goLogin": "Ir para o login",
-    "goHome": "Ir para o início"
+    "goHome": "Ir para o início",
+    "expiredTextLoggedIn": "Este link expirou. Peça um novo link na sua área.",
+    "goSpace": "Ir para a minha área"
   },
   "twoFactor": {
     "title": "Segurança da conta",

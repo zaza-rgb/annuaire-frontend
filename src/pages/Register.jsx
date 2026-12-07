@@ -25,7 +25,7 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const [pending, setPending] = useState(false); // compte organisateur créé, en attente de validation
+  const [pending, setPending] = useState(false); // ancien cas : compte organisateur créé sans jeton
 
   useEffect(() => {
     api
@@ -55,7 +55,7 @@ export default function Register() {
     try {
       const res = await api.post('/register', form);
 
-      // Compte organisateur : créé en attente, l'API ne renvoie aucun jeton
+      // Ancien comportement de l'API (sans jeton) : écran d'attente
       if (!res.data.token) {
         setPending(true);
         return;
@@ -63,6 +63,14 @@ export default function Register() {
 
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
+
+      // Organisateur : l'API renvoie un jeton mais le compte reste « en attente de validation » (accès limité).
+      // Le profil de l'organisation est la première étape (et il reste obligatoire après la validation) :
+      // on l'envoie directement sur la page du profil.
+      if (res.data.user?.role === 'organizer') {
+        navigate('/organizer/profile', { replace: true });
+        return;
+      }
 
       // Si le visiteur venait d'un événement, on le ramène là où il voulait aller
       if (from) {
@@ -85,7 +93,7 @@ export default function Register() {
   const err = (field) =>
     errors[field] ? <p className="field-error">{errors[field][0]}</p> : null;
 
-  // Écran affiché après l'inscription d'un organisateur
+  // Écran affiché si l'API ne renvoie pas de jeton à un organisateur (ancien comportement)
   if (pending) {
     return (
       <div className="page narrow-620">

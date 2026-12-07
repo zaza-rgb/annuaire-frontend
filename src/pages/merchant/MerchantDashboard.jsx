@@ -5,6 +5,7 @@ import { ArrowRight, CircleCheck, CircleX, Clock, Mail, Star, Store } from 'luci
 import api from '../../api';
 import { formatRating, storageUrl } from '../../utils';
 import '../../merchant-home.css';
+import './merchant-profile.css'; // style du bandeau « profil incomplet »
 
 // Pages réellement disponibles : passe à true quand la page existe (lien « Voir tout », etc.)
 const READY = { reviews: false };
@@ -160,6 +161,9 @@ export default function MerchantDashboard() {
   const cover = (details?.photos || []).find((p) => !p.review_id) || (details?.photos || [])[0];
   const hasRating = business && business.average_rating !== null && business.average_rating !== undefined;
 
+  // Bandeau : seulement quand /me répond que le profil n'est pas complet (profile_complete === false)
+  const profileIncomplete = me?.profile_complete === false;
+
   if (error) {
     return (
       <div className="mh-page">
@@ -216,6 +220,23 @@ export default function MerchantDashboard() {
 
   return (
     <div className="mh-page">
+      {/* Profil commerçant à compléter : obligatoire pour créer une fiche */}
+      {profileIncomplete && (
+        <aside className="mp-gate" role="status">
+          <p className="mp-gate__text">
+            <strong>{t('profile.merchant.banner.title', { defaultValue: 'Votre profil est incomplet' })}</strong>
+            <span>
+              {t('profile.merchant.banner.text', {
+                defaultValue: 'Ajoutez votre type de vendeur, votre téléphone et votre ville : ils sont nécessaires pour créer votre fiche.',
+              })}
+            </span>
+          </p>
+          <Link to="/merchant/profile" className="mp-gate__cta">
+            {t('profile.merchant.banner.cta', { defaultValue: 'Compléter mon profil' })}
+          </Link>
+        </aside>
+      )}
+
       {/* Bannière (la barre du haut est dans MerchantLayout) */}
       <section className="mh-hero">
         {cover && (

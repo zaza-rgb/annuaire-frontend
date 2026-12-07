@@ -219,7 +219,154 @@
     "edit": "Modifier",
     "notProvided": "Non renseigné",
     "cancel": "Annuler",
-    "back": "Retour"
+    "back": "Retour",
+    "organizer": {
+      "title": "Profil de l'organisation",
+      "intro": "Renseignez votre organisation pour pouvoir soumettre des événements.",
+      "loading": "Chargement du profil…",
+      "retry": "Réessayer",
+      "status": {
+        "complete": "Profil complet.",
+        "incomplete": "Profil à compléter.",
+        "missingIntro": "Encore à remplir :",
+        "progress": "{{done}} sur {{total}} champs obligatoires remplis"
+      },
+      "missing": {
+        "organization_name": "nom de l'organisation",
+        "organizer_type": "type d'organisateur",
+        "phone": "téléphone",
+        "city": "ville",
+        "description": "description"
+      },
+      "fields": {
+        "organization_name": {
+          "label": "Nom de l'organisation",
+          "hint": "Différent du nom de votre compte.",
+          "placeholder": "Ex. : Association Racines d'Afrique"
+        },
+        "organizer_type": {
+          "label": "Vous organisez en tant que",
+          "options": {
+            "individual": "Particulier",
+            "association": "Association",
+            "business": "Entreprise",
+            "church_or_community": "Église ou communauté"
+          }
+        },
+        "phone": {
+          "label": "Téléphone",
+          "hint": "Numéro brésilien : +55 puis 10 ou 11 chiffres. Il n'est pas vérifié par SMS."
+        },
+        "whatsapp": {
+          "label": "WhatsApp (facultatif)",
+          "hint": "Même format que le téléphone."
+        },
+        "city": {
+          "label": "Ville",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Description",
+          "hint": "Présentez votre organisation et les événements que vous organisez.",
+          "counter": "{{current}} / {{max}}"
+        },
+        "logo": {
+          "label": "Logo (facultatif)",
+          "hint": "JPG, PNG ou WebP, 2 Mo au maximum.",
+          "choose": "Choisir un logo",
+          "change": "Changer le logo",
+          "remove": "Retirer le logo"
+        }
+      },
+      "sections": {
+        "identity": "Votre organisation",
+        "contact": "Contact",
+        "presentation": "Présentation"
+      },
+      "save": "Enregistrer le profil",
+      "saving": "Enregistrement…",
+      "saved": "Profil enregistré.",
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "phone": "Entrez +55 suivi de 10 ou 11 chiffres.",
+        "tooLong": "1 000 caractères au maximum.",
+        "logoType": "Choisissez une image JPG, PNG ou WebP.",
+        "logoSize": "Le logo dépasse 2 Mo.",
+        "fixFields": "Corrigez les champs signalés.",
+        "generic": "Impossible d'enregistrer le profil. Réessayez.",
+        "load": "Impossible de charger le profil."
+      }
+    },
+    "merchant": {
+      "title": "Profil commerçant",
+      "intro": "Ces informations sont demandées une seule fois. Elles sont nécessaires pour créer votre fiche.",
+      "loading": "Chargement du profil…",
+      "retry": "Réessayer",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Profil enregistré.",
+      "backToDashboard": "Retour au tableau de bord",
+      "status": {
+        "complete": "Profil complet",
+        "incomplete": "Profil incomplet",
+        "progress": "{{done}} sur {{total}} champs obligatoires remplis",
+        "missingIntro": "Il reste à remplir :"
+      },
+      "sections": {
+        "identity": "Votre activité",
+        "contact": "Contact",
+        "presentation": "Présentation"
+      },
+      "fields": {
+        "seller_type": {
+          "label": "Vous vendez en tant que",
+          "options": {
+            "individual": "Particulier",
+            "company": "Entreprise"
+          }
+        },
+        "tax_id": {
+          "label": "CPF ou CNPJ",
+          "hint": "Facultatif.",
+          "placeholder": "CPF ou CNPJ"
+        },
+        "phone": {
+          "label": "Téléphone",
+          "hint": "Numéro brésilien commençant par +55, avec l’indicatif régional."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "hint": "Facultatif. Même format que le téléphone."
+        },
+        "city": {
+          "label": "Ville",
+          "placeholder": "São Paulo"
+        },
+        "description": {
+          "label": "Présentez-vous",
+          "hint": "Facultatif. Quelques phrases sur vous et votre activité.",
+          "counter": "{{current}} / {{max}} caractères"
+        }
+      },
+      "missing": {
+        "seller_type": "type de vendeur",
+        "phone": "téléphone",
+        "city": "ville"
+      },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "phone": "Entrez un numéro brésilien : +55, puis 10 ou 11 chiffres.",
+        "tooLong": "Ce texte est trop long.",
+        "fixFields": "Corrigez les champs signalés.",
+        "generic": "Le profil n’a pas pu être enregistré. Réessayez.",
+        "load": "Impossible de charger le profil."
+      },
+      "banner": {
+        "title": "Votre profil est incomplet",
+        "text": "Ajoutez votre type de vendeur, votre téléphone et votre ville : ils sont nécessaires pour créer votre fiche.",
+        "cta": "Compléter mon profil"
+      }
+    }
   },
   "roles": {
     "user": "Particulier",
@@ -681,7 +828,8 @@
       "notifications": "Notifications",
       "settings": "Paramètres",
       "register": "Inscrire mon établissement",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "profile": "Profil"
     },
     "status": {
       "all": "Toutes",
@@ -980,7 +1128,8 @@
       "backToSite": "Retour au site",
       "create": "Créer un événement",
       "participants": "Participants",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "profile": "Profil"
     },
     "dashboard": {
       "title": "Tableau de bord",
@@ -1043,7 +1192,16 @@
       "photoHint": "JPG, PNG ou WebP, 4 Mo maximum.",
       "photoRemove": "Retirer la photo choisie",
       "photoType": "Formats acceptés : JPG, PNG ou WebP.",
-      "photoSize": "Image trop lourde (4 Mo maximum)."
+      "photoSize": "Image trop lourde (4 Mo maximum).",
+      "missingTitle": "Avant de soumettre un événement, terminez ces étapes.",
+      "missingEmail": "Vérifiez votre adresse e-mail grâce au lien que nous vous avons envoyé.",
+      "resendLink": "Renvoyer le lien",
+      "resentOk": "Lien envoyé.",
+      "resentLimit": "Trop de demandes. Réessayez dans une heure.",
+      "resentError": "Envoi impossible pour le moment.",
+      "missingSecurity": "Mettez en place votre double authentification",
+      "missingProfile": "Complétez le profil de votre organisation",
+      "pending": "Votre compte est en attente de validation par un administrateur."
     },
     "edit": {
       "title": "Modifier l’événement",
@@ -1126,6 +1284,34 @@
       "subtitle": "Suivez vos événements, inscriptions et statuts.",
       "updated": "Événement mis à jour.",
       "emptyFilter": "Aucun événement avec ce statut."
+    },
+    "pending": {
+      "banner": "Ton compte est en attente de validation par un administrateur.",
+      "title": "Compte en attente de validation",
+      "text": "Un administrateur doit valider ton compte avant que tu puisses créer des événements. Tu pourras tout utiliser dès que ce sera fait.",
+      "todo": "En attendant, tu peux :",
+      "stepEmail": "vérifier ton adresse e-mail (le lien t’a été envoyé) ;",
+      "stepSecurity": "activer Google Authenticator dans l’onglet Sécurité (facultatif).",
+      "goSecurity": "Ouvrir Sécurité",
+      "chip": "En attente",
+      "stepCreated": "Compte créé",
+      "stepReview": "Validation par un administrateur",
+      "stepAccess": "Accès complet",
+      "meanwhile": "En attendant",
+      "done": "Fait",
+      "todoBadge": "À faire",
+      "optional": "Facultatif",
+      "emailTitle": "Vérifier ton adresse e-mail",
+      "emailDone": "Adresse e-mail vérifiée",
+      "emailText": "Un lien t’a été envoyé : clique dessus pour confirmer ton adresse. Tu peux le renvoyer depuis le bandeau en haut de la page.",
+      "securityTitle": "Activer Google Authenticator",
+      "securityDone": "Google Authenticator activé",
+      "securityText": "Un code à usage unique protège ta connexion, en plus du code reçu par e-mail.",
+      "locked": "Disponible après validation",
+      "profileTitle": "Compléter le profil de ton organisation",
+      "profileDone": "Profil de l'organisation complet",
+      "profileText": "Nom, type, téléphone, ville et description : ils sont nécessaires pour soumettre un événement.",
+      "goProfile": "Ouvrir le profil"
     }
   },
   "editPage": {
@@ -1156,7 +1342,9 @@
     "expiredTitle": "Lien expiré",
     "expiredText": "Ce lien a expiré. Connecte-toi pour en recevoir un nouveau.",
     "goLogin": "Aller à la connexion",
-    "goHome": "Aller à l'accueil"
+    "goHome": "Aller à l'accueil",
+    "expiredTextLoggedIn": "Ce lien a expiré. Demande un nouveau lien depuis ton espace.",
+    "goSpace": "Aller à mon espace"
   },
   "twoFactor": {
     "title": "Sécurité du compte",
