@@ -13,6 +13,7 @@ const ITEMS = [
   { to: '/admin/photos', icon: ImageIcon, key: 'photos' },
   { to: '/admin/reports', icon: Flag, key: 'reports' },
   { to: '/admin/claims', icon: BadgeCheck, key: 'claims' },
+  { to: '/admin/organizers', icon: BadgeCheck, key: 'organizers' },
   { to: '/admin/users', icon: Users, key: 'users' },
   { to: '/admin/categories', icon: Tags, key: 'categories' },
   { to: '/admin/countries', icon: Globe, key: 'countries' },

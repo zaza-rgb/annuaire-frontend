@@ -22,6 +22,7 @@ import AdminLayout from './pages/admin/AdminLayout.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import AdminQueue from './pages/admin/AdminQueue.jsx';
 import AdminUsers from './pages/admin/AdminUsers.jsx';
+import AdminOrganizers from './pages/admin/AdminOrganizers.jsx';
 import AdminCatalog from './pages/admin/AdminCatalog.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import Events from './pages/Events.jsx';
@@ -43,6 +44,7 @@ import OrganizerEventEdit from './pages/organizer/OrganizerEventEdit.jsx';
 import OrganizerRegistrations from './pages/organizer/OrganizerRegistrations.jsx';
 import OrganizerParticipants from './pages/organizer/OrganizerParticipants.jsx';
 import OrganizerProfile from './pages/organizer/OrganizerProfile.jsx';
+import OrganizerNotifications from './pages/organizer/OrganizerNotifications.jsx';
 import MerchantReviews from './pages/merchant/MerchantReviews.jsx';
 import MerchantStats from './pages/merchant/MerchantStats.jsx';
 import MerchantNotifications from './pages/merchant/MerchantNotifications.jsx';
@@ -116,6 +118,7 @@ export default function App() {
             <Route path="events/:id/edit" element={<OrganizerEventEdit />} />
             <Route path="events/:id/registrations" element={<OrganizerRegistrations />} />
             <Route path="participants" element={<OrganizerParticipants />} />
+            <Route path="notifications" element={<OrganizerNotifications />} />
             <Route path="profile" element={<OrganizerProfile />} />
             <Route path="security" element={<TwoFactorSetup />} />
           </Route>
@@ -129,6 +132,7 @@ export default function App() {
             <Route path="review-reports" element={<AdminQueue key="reviewReports" kind="reviewReports" />} />
             <Route path="photos" element={<AdminQueue key="photos" kind="photos" />} />
             <Route path="reports" element={<AdminQueue key="reports" kind="reports" />} />
+            <Route path="organizers" element={<AdminOrganizers />} />
             <Route path="claims" element={<AdminQueue key="claims" kind="claims" />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="categories" element={<AdminCatalog kind="categories" key="categories" />} />

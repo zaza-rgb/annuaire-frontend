@@ -67,7 +67,30 @@
       "alreadyRegistered": "Você já está inscrito neste evento.",
       "backToEvent": "Voltar ao evento",
       "summary": "Resumo"
-    }
+    },
+    "loading": "Carregando…",
+    "backToList": "Voltar aos eventos",
+    "notFound": "Evento não encontrado.",
+    "description": "Descrição",
+    "share": "Compartilhar este evento",
+    "copied": "Link copiado",
+    "copyLink": "Copiar link",
+    "seeOnMap": "ver no mapa",
+    "placesOf": "{{left}} vaga(s) restante(s) de {{capacity}}",
+    "registerEvent": "Inscrever-se no evento",
+    "unregister": "Cancelar minha inscrição",
+    "confirmUnregister": "Cancelar sua inscrição neste evento?",
+    "unregisteredOk": "Inscrição cancelada.",
+    "unregisterError": "Não foi possível cancelar sua inscrição.",
+    "contactOrganizer": "Falar com o organizador",
+    "contactError": "Não foi possível escrever ao organizador.",
+    "report": "Denunciar",
+    "reportReason": "Motivo",
+    "reportMessage": "Detalhes (opcional)",
+    "reportSend": "Enviar denúncia",
+    "reportOk": "Obrigado, sua denúncia foi enviada.",
+    "reportError": "Não foi possível enviar a denúncia.",
+    "organizedBy": "Organizado por"
   },
   "home": {
     "eyebrow": "O guia afro do Brasil",
@@ -546,7 +569,8 @@
       "events": "Eventos",
       "backToSite": "Voltar ao site",
       "logout": "Sair",
-      "reviewReports": "Avaliações denunciadas"
+      "reviewReports": "Avaliações denunciadas",
+      "organizers": "Organizadores"
     },
     "actionError": "A ação falhou. Tente novamente.",
     "dashboard": {
@@ -589,7 +613,12 @@
       "dismissReport": "Rejeitar denúncia",
       "reviewBy": "Avaliação de",
       "reportedBy": "Denunciado por",
-      "hidden": "Avaliação oculta"
+      "hidden": "Avaliação oculta",
+      "askComplement": "Solicitar complemento",
+      "unpublish": "Despublicar",
+      "republish": "Republicar",
+      "reasonPrompt": "Motivo (o organizador poderá vê-lo):",
+      "reasonRequired": "O motivo é obrigatório."
     },
     "catalog": {
       "title": {
@@ -646,7 +675,9 @@
       "suspended": "Suspenso",
       "all": "Todos os status",
       "new_photos": "Novas fotos para validar",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "complement_requested": "Complemento solicitado",
+      "unpublished": "Despublicado"
     },
     "users": {
       "title": "Contas",
@@ -664,6 +695,23 @@
       "locked": "Conta de administrador protegida",
       "pendingOrganizers": "Organizadores pendentes",
       "confirmReject": "Recusar esta conta? A pessoa não poderá entrar."
+    },
+    "review": {
+      "show": "Ver o dossiê",
+      "hide": "Ocultar o dossiê",
+      "organizer": "Organizador",
+      "documents": "Comprovantes",
+      "history": "Histórico",
+      "none": "Nenhum",
+      "viewed": "Comprovante consultado",
+      "error": "Falha ao carregar."
+    },
+    "organizers": {
+      "verified": "Verificado",
+      "unverified": "Não verificado",
+      "incomplete": "Perfil incompleto",
+      "verify": "Verificar",
+      "remove": "Remover o selo"
     }
   },
   "pages": {
@@ -1129,7 +1177,8 @@
       "create": "Criar evento",
       "participants": "Participantes",
       "security": "Segurança",
-      "profile": "Perfil"
+      "profile": "Perfil",
+      "notifications": "Notificações"
     },
     "dashboard": {
       "title": "Painel",
@@ -1149,7 +1198,10 @@
       "pending": "Aguardando validação",
       "approved": "Validado",
       "rejected": "Recusado",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "draft": "Rascunho",
+      "complement_requested": "Complemento solicitado",
+      "unpublished": "Despublicado"
     },
     "seeAll": "Ver tudo",
     "view": "Ver evento",
@@ -1163,7 +1215,8 @@
     "list": {
       "subtitle": "Acompanhe seus eventos, inscritos e status.",
       "updated": "Evento atualizado.",
-      "emptyFilter": "Nenhum evento com este status."
+      "emptyFilter": "Nenhum evento com este status.",
+      "reason": "Motivo"
     },
     "form": {
       "title": "Título do evento",
@@ -1312,6 +1365,70 @@
       "profileDone": "Perfil da organização completo",
       "profileText": "Nome, tipo, telefone, cidade e descrição são necessários para enviar um evento.",
       "goProfile": "Abrir o perfil"
+    },
+    "eventForm": {
+      "stepAbout": "Apresentação",
+      "stepWhen": "Data e local",
+      "stepRegistration": "Inscrição",
+      "stepPhoto": "Cartaz",
+      "stepPreview": "Pré-visualização",
+      "needTitle": "O título é obrigatório.",
+      "hasRegistrations": "Já há inscritos: não é possível mudar para entrada livre.",
+      "draftSaved": "Rascunho salvo.",
+      "place": "Local",
+      "online": "On-line",
+      "isOnline": "Evento on-line",
+      "onlineUrl": "Link do evento",
+      "registrationRequired": "Inscrição obrigatória",
+      "freeEntry": "Entrada livre",
+      "freeEntryHint": "Entrada livre: sem inscrição nem check-in.",
+      "unlimited": "Vagas ilimitadas",
+      "places": "vagas",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "saveDraft": "Salvar rascunho",
+      "submit": "Enviar para aprovação",
+      "reviewHint": "Se você alterar o título, a descrição, o local, o link, a inscrição ou o cartaz, o evento voltará a aguardar aprovação.",
+      "stepFiles": "Fotos e documentos",
+      "backToReview": "O evento voltou a aguardar aprovação.",
+      "needDraft": "Adicione um título e salve o rascunho para enviar fotos e documentos.",
+      "poster": "Cartaz",
+      "contact": "Contato (opcional)",
+      "contactTitle": "Contato",
+      "contactEmail": "E-mail de contato",
+      "contactPhone": "Telefone",
+      "gallery": "Galeria",
+      "galleryHint": "Até 5 fotos (JPG, PNG ou WebP, 4 MB).",
+      "addPhoto": "Adicionar foto",
+      "documents": "Comprovantes",
+      "documentsHint": "Nunca publicados. Até 5 (PDF, JPG ou PNG, 5 MB).",
+      "addDocument": "Adicionar comprovante",
+      "download": "Baixar",
+      "remove": "Excluir",
+      "confirmRemove": "Excluir este arquivo?",
+      "fileTooBig": "Arquivo muito grande.",
+      "documentsError": "Não foi possível carregar os comprovantes.",
+      "continueDraft": "Continuar",
+      "deleteDraft": "Excluir",
+      "deleteConfirm": "Excluir o rascunho “{{title}}”? Esta ação é definitiva.",
+      "deleteError": "Falha ao excluir. Tente novamente.",
+      "documentLocked": "Este comprovante não pode mais ser excluído: o evento está em análise ou já foi aprovado.",
+      "documentsLockedHint": "Os comprovantes já enviados não podem ser excluídos enquanto o evento estiver em análise, aprovado ou despublicado. Você ainda pode adicionar novos.",
+      "draftExpired": "A data de término deste rascunho já passou. Escolha novas datas e salve novamente.",
+      "draftExpiredHint": "A data de término deste rascunho já passou. Escolha novas datas na etapa “Data e local” antes de salvar ou enviar para aprovação."
+    },
+    "notifications": {
+      "markAll": "Marcar todas como lidas",
+      "markRead": "Marcar como lida",
+      "empty": "Nenhuma notificação.",
+      "error": "Ocorreu um erro.",
+      "kinds": {
+        "event_approved": "Seu evento “{{title}}” foi aprovado.",
+        "event_rejected": "Seu evento “{{title}}” foi recusado.",
+        "event_complement_requested": "Foi solicitado um complemento para “{{title}}”.",
+        "event_unpublished": "Seu evento “{{title}}” foi despublicado.",
+        "organizer_verified": "Sua organização recebeu o selo de verificada."
+      }
     }
   },
   "editPage": {

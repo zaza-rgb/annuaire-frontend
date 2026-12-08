@@ -67,7 +67,30 @@
       "alreadyRegistered": "Tu es déjà inscrit à cet événement.",
       "backToEvent": "Retour à l'événement",
       "summary": "Récapitulatif"
-    }
+    },
+    "loading": "Chargement…",
+    "backToList": "Retour aux événements",
+    "notFound": "Événement introuvable.",
+    "description": "Description",
+    "share": "Partager cet événement",
+    "copied": "Lien copié",
+    "copyLink": "Copier le lien",
+    "seeOnMap": "voir sur la carte",
+    "placesOf": "{{left}} restante(s) sur {{capacity}}",
+    "registerEvent": "S'inscrire à l'événement",
+    "unregister": "Me désinscrire",
+    "confirmUnregister": "Te désinscrire de cet événement ?",
+    "unregisteredOk": "Inscription annulée.",
+    "unregisterError": "Impossible de te désinscrire.",
+    "contactOrganizer": "Contacter l'organisateur",
+    "contactError": "Impossible d'écrire à l'organisateur.",
+    "report": "Signaler",
+    "reportReason": "Motif",
+    "reportMessage": "Détails (facultatif)",
+    "reportSend": "Envoyer le signalement",
+    "reportOk": "Merci, ton signalement a été envoyé.",
+    "reportError": "Impossible d'envoyer le signalement.",
+    "organizedBy": "Organisé par"
   },
   "home": {
     "eyebrow": "L'annuaire afro du Brésil",
@@ -546,7 +569,8 @@
       "events": "Événements",
       "backToSite": "Retour au site",
       "logout": "Déconnexion",
-      "reviewReports": "Avis signalés"
+      "reviewReports": "Avis signalés",
+      "organizers": "Organisateurs"
     },
     "actionError": "L'action a échoué. Veuillez réessayer.",
     "dashboard": {
@@ -589,7 +613,12 @@
       "dismissReport": "Rejeter le signalement",
       "reviewBy": "Avis de",
       "reportedBy": "Signalé par",
-      "hidden": "Avis masqué"
+      "hidden": "Avis masqué",
+      "askComplement": "Demander un complément",
+      "unpublish": "Dépublier",
+      "republish": "Republier",
+      "reasonPrompt": "Motif (l’organisateur le verra) :",
+      "reasonRequired": "Le motif est obligatoire."
     },
     "catalog": {
       "title": {
@@ -646,7 +675,9 @@
       "suspended": "Suspendu",
       "all": "Tous les statuts",
       "new_photos": "Nouvelles photos à valider",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "complement_requested": "Complément demandé",
+      "unpublished": "Dépublié"
     },
     "users": {
       "title": "Comptes",
@@ -664,6 +695,23 @@
       "locked": "Compte administrateur protégé",
       "pendingOrganizers": "Organisateurs en attente",
       "confirmReject": "Refuser ce compte ? La personne ne pourra pas se connecter."
+    },
+    "review": {
+      "show": "Voir le dossier",
+      "hide": "Masquer le dossier",
+      "organizer": "Organisateur",
+      "documents": "Justificatifs",
+      "history": "Historique",
+      "none": "Aucun",
+      "viewed": "Justificatif consulté",
+      "error": "Le chargement a échoué."
+    },
+    "organizers": {
+      "verified": "Vérifié",
+      "unverified": "Non vérifié",
+      "incomplete": "Profil incomplet",
+      "verify": "Vérifier",
+      "remove": "Retirer le badge"
     }
   },
   "pages": {
@@ -1129,7 +1177,8 @@
       "create": "Créer un événement",
       "participants": "Participants",
       "security": "Sécurité",
-      "profile": "Profil"
+      "profile": "Profil",
+      "notifications": "Notifications"
     },
     "dashboard": {
       "title": "Tableau de bord",
@@ -1149,7 +1198,10 @@
       "pending": "En attente de validation",
       "approved": "Validé",
       "rejected": "Refusé",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "draft": "Brouillon",
+      "complement_requested": "Complément demandé",
+      "unpublished": "Dépublié"
     },
     "seeAll": "Voir tout",
     "view": "Voir la fiche",
@@ -1283,7 +1335,8 @@
     "list": {
       "subtitle": "Suivez vos événements, inscriptions et statuts.",
       "updated": "Événement mis à jour.",
-      "emptyFilter": "Aucun événement avec ce statut."
+      "emptyFilter": "Aucun événement avec ce statut.",
+      "reason": "Motif"
     },
     "pending": {
       "banner": "Ton compte est en attente de validation par un administrateur.",
@@ -1312,6 +1365,70 @@
       "profileDone": "Profil de l'organisation complet",
       "profileText": "Nom, type, téléphone, ville et description : ils sont nécessaires pour soumettre un événement.",
       "goProfile": "Ouvrir le profil"
+    },
+    "eventForm": {
+      "stepAbout": "Présentation",
+      "stepWhen": "Date et lieu",
+      "stepRegistration": "Inscription",
+      "stepPhoto": "Affiche",
+      "stepPreview": "Aperçu",
+      "needTitle": "Le titre est obligatoire.",
+      "hasRegistrations": "Il y a déjà des inscrits : impossible de passer en entrée libre.",
+      "draftSaved": "Brouillon enregistré.",
+      "place": "Lieu",
+      "online": "En ligne",
+      "isOnline": "Événement en ligne",
+      "onlineUrl": "Lien de l’événement",
+      "registrationRequired": "Inscription obligatoire",
+      "freeEntry": "Entrée libre",
+      "freeEntryHint": "Entrée libre : pas d’inscription ni de pointage.",
+      "unlimited": "Places illimitées",
+      "places": "places",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "saveDraft": "Enregistrer le brouillon",
+      "submit": "Envoyer à la validation",
+      "reviewHint": "Si vous changez le titre, la description, le lieu, le lien, l’inscription ou l’affiche, l’événement repassera en attente de validation.",
+      "stepFiles": "Photos et documents",
+      "backToReview": "L’événement est reparti en attente de validation.",
+      "needDraft": "Donnez un titre puis enregistrez le brouillon pour ajouter des photos et des justificatifs.",
+      "poster": "Affiche",
+      "contact": "Contact (facultatif)",
+      "contactTitle": "Contact",
+      "contactEmail": "E-mail de contact",
+      "contactPhone": "Téléphone",
+      "gallery": "Galerie",
+      "galleryHint": "5 photos au maximum (JPG, PNG ou WebP, 4 Mo).",
+      "addPhoto": "Ajouter une photo",
+      "documents": "Justificatifs",
+      "documentsHint": "Jamais publiés. 5 au maximum (PDF, JPG ou PNG, 5 Mo).",
+      "addDocument": "Ajouter un justificatif",
+      "download": "Télécharger",
+      "remove": "Supprimer",
+      "confirmRemove": "Supprimer ce fichier ?",
+      "fileTooBig": "Fichier trop lourd.",
+      "documentsError": "Impossible de charger les justificatifs.",
+      "continueDraft": "Continuer",
+      "deleteDraft": "Supprimer",
+      "deleteConfirm": "Supprimer le brouillon « {{title}} » ? Cette action est définitive.",
+      "deleteError": "La suppression a échoué. Réessayez.",
+      "documentLocked": "Ce justificatif ne peut plus être supprimé : l’événement est en cours de validation ou déjà validé.",
+      "documentsLockedHint": "Les justificatifs déjà envoyés ne peuvent plus être supprimés tant que l’événement est en attente, validé ou dépublié. Vous pouvez en ajouter.",
+      "draftExpired": "La date de fin de ce brouillon est passée. Choisissez de nouvelles dates, puis enregistrez à nouveau.",
+      "draftExpiredHint": "La date de fin de ce brouillon est passée. Choisissez de nouvelles dates à l’étape « Date et lieu » avant d’enregistrer ou d’envoyer à la validation."
+    },
+    "notifications": {
+      "markAll": "Tout marquer comme lu",
+      "markRead": "Marquer comme lu",
+      "empty": "Aucune notification.",
+      "error": "Une erreur est survenue.",
+      "kinds": {
+        "event_approved": "Ton événement « {{title}} » est validé.",
+        "event_rejected": "Ton événement « {{title}} » a été refusé.",
+        "event_complement_requested": "Un complément est demandé pour « {{title}} ».",
+        "event_unpublished": "Ton événement « {{title}} » a été dépublié.",
+        "organizer_verified": "Ton organisation a reçu le badge « vérifié »."
+      }
     }
   },
   "editPage": {

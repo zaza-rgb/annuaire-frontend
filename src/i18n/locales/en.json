@@ -67,7 +67,30 @@
       "alreadyRegistered": "You are already registered for this event.",
       "backToEvent": "Back to the event",
       "summary": "Summary"
-    }
+    },
+    "loading": "Loading…",
+    "backToList": "Back to events",
+    "notFound": "Event not found.",
+    "description": "Description",
+    "share": "Share this event",
+    "copied": "Link copied",
+    "copyLink": "Copy link",
+    "seeOnMap": "view on map",
+    "placesOf": "{{left}} left out of {{capacity}}",
+    "registerEvent": "Register for the event",
+    "unregister": "Cancel my registration",
+    "confirmUnregister": "Cancel your registration for this event?",
+    "unregisteredOk": "Registration cancelled.",
+    "unregisterError": "Unable to cancel your registration.",
+    "contactOrganizer": "Contact the organizer",
+    "contactError": "Unable to message the organizer.",
+    "report": "Report",
+    "reportReason": "Reason",
+    "reportMessage": "Details (optional)",
+    "reportSend": "Send report",
+    "reportOk": "Thank you, your report has been sent.",
+    "reportError": "Unable to send the report.",
+    "organizedBy": "Organized by"
   },
   "home": {
     "eyebrow": "The Afro directory of Brazil",
@@ -546,7 +569,8 @@
       "events": "Events",
       "backToSite": "Back to site",
       "logout": "Log out",
-      "reviewReports": "Reported reviews"
+      "reviewReports": "Reported reviews",
+      "organizers": "Organizers"
     },
     "actionError": "The action failed. Please try again.",
     "dashboard": {
@@ -589,7 +613,12 @@
       "dismissReport": "Dismiss report",
       "reviewBy": "Review by",
       "reportedBy": "Reported by",
-      "hidden": "Review hidden"
+      "hidden": "Review hidden",
+      "askComplement": "Request more information",
+      "unpublish": "Unpublish",
+      "republish": "Republish",
+      "reasonPrompt": "Reason (the organizer will see it):",
+      "reasonRequired": "A reason is required."
     },
     "catalog": {
       "title": {
@@ -646,7 +675,9 @@
       "suspended": "Suspended",
       "all": "All statuses",
       "new_photos": "New photos to review",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "complement_requested": "More information requested",
+      "unpublished": "Unpublished"
     },
     "users": {
       "title": "Accounts",
@@ -664,6 +695,23 @@
       "locked": "Protected administrator account",
       "pendingOrganizers": "Pending organizers",
       "confirmReject": "Reject this account? The person will not be able to log in."
+    },
+    "review": {
+      "show": "View file",
+      "hide": "Hide file",
+      "organizer": "Organizer",
+      "documents": "Supporting documents",
+      "history": "History",
+      "none": "None",
+      "viewed": "Document viewed",
+      "error": "Loading failed."
+    },
+    "organizers": {
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "incomplete": "Incomplete profile",
+      "verify": "Verify",
+      "remove": "Remove badge"
     }
   },
   "pages": {
@@ -1129,7 +1177,8 @@
       "create": "Create event",
       "participants": "Attendees",
       "security": "Security",
-      "profile": "Profile"
+      "profile": "Profile",
+      "notifications": "Notifications"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -1149,7 +1198,10 @@
       "pending": "Awaiting approval",
       "approved": "Approved",
       "rejected": "Rejected",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "draft": "Draft",
+      "complement_requested": "More information requested",
+      "unpublished": "Unpublished"
     },
     "seeAll": "See all",
     "view": "View event",
@@ -1163,7 +1215,8 @@
     "list": {
       "subtitle": "Track your events, registrations and status.",
       "updated": "Event updated.",
-      "emptyFilter": "No events with this status."
+      "emptyFilter": "No events with this status.",
+      "reason": "Reason"
     },
     "form": {
       "title": "Event title",
@@ -1312,6 +1365,70 @@
       "profileDone": "Organization profile complete",
       "profileText": "Name, type, phone, city and description are required to submit an event.",
       "goProfile": "Open profile"
+    },
+    "eventForm": {
+      "stepAbout": "About",
+      "stepWhen": "Date and place",
+      "stepRegistration": "Registration",
+      "stepPhoto": "Poster",
+      "stepPreview": "Preview",
+      "needTitle": "The title is required.",
+      "hasRegistrations": "People have already registered: you cannot switch to free entry.",
+      "draftSaved": "Draft saved.",
+      "place": "Place",
+      "online": "Online",
+      "isOnline": "Online event",
+      "onlineUrl": "Event link",
+      "registrationRequired": "Registration required",
+      "freeEntry": "Free entry",
+      "freeEntryHint": "Free entry: no registration and no check-in.",
+      "unlimited": "Unlimited places",
+      "places": "places",
+      "previous": "Previous",
+      "next": "Next",
+      "saveDraft": "Save draft",
+      "submit": "Submit for review",
+      "reviewHint": "If you change the title, description, place, link, registration or poster, the event will go back to pending review.",
+      "stepFiles": "Photos and documents",
+      "backToReview": "The event is pending review again.",
+      "needDraft": "Add a title and save the draft to add photos and documents.",
+      "poster": "Poster",
+      "contact": "Contact (optional)",
+      "contactTitle": "Contact",
+      "contactEmail": "Contact email",
+      "contactPhone": "Phone",
+      "gallery": "Gallery",
+      "galleryHint": "Up to 5 photos (JPG, PNG or WebP, 4 MB).",
+      "addPhoto": "Add a photo",
+      "documents": "Supporting documents",
+      "documentsHint": "Never published. Up to 5 (PDF, JPG or PNG, 5 MB).",
+      "addDocument": "Add a document",
+      "download": "Download",
+      "remove": "Delete",
+      "confirmRemove": "Delete this file?",
+      "fileTooBig": "File too large.",
+      "documentsError": "Could not load the documents.",
+      "continueDraft": "Continue",
+      "deleteDraft": "Delete",
+      "deleteConfirm": "Delete the draft “{{title}}”? This cannot be undone.",
+      "deleteError": "Deletion failed. Try again.",
+      "documentLocked": "This document can no longer be deleted: the event is under review or already approved.",
+      "documentsLockedHint": "Documents already sent cannot be deleted while the event is pending, approved or unpublished. You can still add new ones.",
+      "draftExpired": "This draft’s end date has passed. Choose new dates, then save again.",
+      "draftExpiredHint": "This draft’s end date has passed. Choose new dates in the “Date and place” step before saving or submitting for review."
+    },
+    "notifications": {
+      "markAll": "Mark all as read",
+      "markRead": "Mark as read",
+      "empty": "No notifications.",
+      "error": "Something went wrong.",
+      "kinds": {
+        "event_approved": "Your event “{{title}}” is approved.",
+        "event_rejected": "Your event “{{title}}” was rejected.",
+        "event_complement_requested": "More information is requested for “{{title}}”.",
+        "event_unpublished": "Your event “{{title}}” was unpublished.",
+        "organizer_verified": "Your organization received the verified badge."
+      }
     }
   },
   "editPage": {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
+import EventReview from './EventReview';
 import { stars, storageUrl } from '../../utils';
 
 const PER_PAGE = 10;
@@ -40,8 +41,21 @@ const QUEUES = {
     actions: [{ status: 'approved', label: 'accept', cls: 'btn-green' }, { status: 'rejected', label: 'reject', cls: 'btn-outline' }],
   },
   // Événements (lignes 71 et 72) : GET /admin/events et PATCH /admin/events/{id}/status
-  events: { list: '/admin/events', patch: (id) => `/admin/events/${id}/status`, filters: ['all', 'pending', 'approved', 'rejected', 'cancelled'], open: 'all', actions: VALIDATE, reversible: true },
+  events: { list: '/admin/events', patch: (id) => `/admin/events/${id}/status`, filters: ['all', 'pending', 'complement_requested', 'approved', 'unpublished', 'rejected', 'cancelled'], open: 'all', actions: [], reversible: true },
 };
+
+// Décisions permises sur un événement, selon son statut
+const EVENT_ACTIONS = {
+  pending: [
+    { status: 'approved', label: 'approve', cls: 'btn-green' },
+    { status: 'complement_requested', label: 'askComplement', cls: 'btn-outline' },
+    { status: 'rejected', label: 'reject', cls: 'btn-outline' },
+  ],
+  approved: [{ status: 'unpublished', label: 'unpublish', cls: 'btn-outline' }],
+  unpublished: [{ status: 'approved', label: 'republish', cls: 'btn-green' }],
+};
+const NEEDS_REASON = ['rejected', 'complement_requested', 'unpublished'];
+const isOver = (e) => Boolean(e.ends_at) && new Date(String(e.ends_at).replace(' ', 'T')) < new Date();
 
 // Libellés par défaut du filtre « type de photo » (utilisés si la clé de traduction n'existe pas)
 const KIND_LABELS = {
@@ -81,7 +95,7 @@ const hoursText = (list, t) => {
     .join(' · ');
 };
 
-const chip = (s) => (['pending', 'open'].includes(s) ? 'status wait' : ['rejected', 'dismissed', 'suspended', 'cancelled'].includes(s) ? 'status off' : 'status');
+const chip = (s) => (['pending', 'open', 'complement_requested'].includes(s) ? 'status wait' : ['rejected', 'dismissed', 'suspended', 'cancelled', 'unpublished'].includes(s) ? 'status off' : 'status');
 const who = (u) => (u ? `${u.name}${u.email ? ` (${u.email})` : ''}` : '—');
 
 function Body({ kind, item, t }) {
@@ -214,11 +228,18 @@ export default function AdminQueue({ kind }) {
   useEffect(() => { load(); }, [load]);
 
   async function act(item, next) {
+    let reason;
+    if (kind === 'events' && NEEDS_REASON.includes(next)) {
+      const answer = window.prompt(t('admin.queue.reasonPrompt'));
+      if (answer === null) return;
+      reason = answer.trim();
+      if (!reason) { setError(t('admin.queue.reasonRequired')); return; }
+    }
     setBusyId(item.id);
     setError('');
     try {
       // Corps de la requête : { status } par défaut, { action } pour les avis signalés
-      await api.patch(cfg.patch(item.id), cfg.body ? cfg.body(next) : { status: next });
+      await api.patch(cfg.patch(item.id), cfg.body ? cfg.body(next) : { status: next, ...(reason && { reason }) });
       await load(true);
     } catch (e) {
       setError(e.response?.data?.message || t('admin.actionError'));
@@ -266,7 +287,9 @@ export default function AdminQueue({ kind }) {
           // Pour les fiches, le statut vient toujours de la fiche (jamais du filtre « Toutes » ou « Nouvelles photos »)
           const current = item.status ?? status;
           // Un événement annulé ne peut plus changer de statut (409 côté API) : pas de boutons
-          const actions = current === 'cancelled'
+          const actions = kind === 'events'
+            ? (EVENT_ACTIONS[current] || []).filter((x) => !(x.status === 'approved' && isOver(item)))
+            : current === 'cancelled'
             ? []
             : cfg.actions.filter((a) => (cfg.reversible ? a.status !== current : current === cfg.open));
 
@@ -305,6 +328,7 @@ export default function AdminQueue({ kind }) {
                       )}
                       {item.created_at && ` ${new Date(item.created_at).toLocaleDateString(i18n.language)}`}
                     </p>
+                    {!isBiz && <EventReview key={current} id={item.id} />}
                   </div>
                   {actions.length > 0 && (
                     <div className="queue-actions">
