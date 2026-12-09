@@ -1,0 +1,325 @@
+/* ==========================================================
+   merchant-home.css : tableau de bord commerçant (maquette « Vue d'ensemble »)
+   À placer dans src/ (même dossier que merchant.css). Préfixe mh- : aucun conflit.
+   Les couleurs sont en variables : change-les ici.
+   ========================================================== */
+
+.mh-page {
+  /* Couleurs reprises du cadre (merchant-dashboard.css) ; la valeur après la virgule sert de secours.
+     Pour une orange plus vive comme la maquette : --mh-orange: #f26b1d; */
+  --mh-green: var(--g-800, #1b4332);
+  --mh-green-2: var(--g-600, #2f7a4f);
+  --mh-orange: var(--orange, #c8693f);
+  --mh-card: #ffffff;
+  --mh-ink: #1c2b24;
+  --mh-muted: #6d7a73;
+  --mh-line: #f0e4d2;
+  --mh-radius: 18px;
+  --mh-shadow: 0 6px 20px rgba(15, 74, 51, 0.07);
+
+  color: var(--mh-ink);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.mh-muted {
+  color: var(--mh-muted);
+  font-size: 0.85rem;
+}
+.mh-alert {
+  background: #fdecea;
+  color: #b3261e;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.mh-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mh-orange);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.mh-avatar.big {
+  width: 46px;
+  height: 46px;
+  background: var(--mh-green-2);
+  font-size: 1.1rem;
+}
+
+/* ---------- Bannière ---------- */
+.mh-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mh-radius);
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(200, 105, 63, 0.5), transparent 45%),
+    linear-gradient(110deg, var(--g-900, #14301f) 0%, var(--g-800, #1b4332) 55%, var(--g-600, #2f7a4f) 100%);
+  box-shadow: var(--mh-shadow);
+}
+.mh-hero-photo {
+  position: absolute;
+  inset: 0 0 0 42%;
+  background-size: cover;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+.mh-hero-body {
+  position: relative;
+  padding: 30px 36px;
+  color: #fff;
+  max-width: 640px;
+}
+.mh-hero-body h2 {
+  margin: 0 0 6px;
+  font-size: 2.3rem;
+  line-height: 1.1;
+}
+.mh-hero-body h2 em {
+  font-style: normal;
+  color: #f6b48e;
+}
+.mh-hero-body p {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+.mh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mh-cta,
+.mh-cta-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+}
+.mh-cta {
+  background: var(--mh-orange);
+  color: #fff;
+}
+.mh-cta:hover {
+  filter: brightness(0.92);
+}
+.mh-cta-light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.mh-cta-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- Messages d'information ---------- */
+.mh-note {
+  background: #fff4de;
+  color: #7a3b00;
+  border-left: 4px solid var(--mh-orange);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+}
+.mh-note-bad {
+  background: #fdecea;
+  color: #b3261e;
+  border-left-color: #b3261e;
+}
+
+/* ---------- Cartes de chiffres ---------- */
+.mh-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.mh-kpi {
+  background: var(--mh-card);
+  border-radius: var(--mh-radius);
+  box-shadow: var(--mh-shadow);
+  padding: 18px 12px 16px;
+  text-align: center;
+}
+.mh-kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.mh-green {
+  background: #e3f4ea;
+  color: #1d8a4f;
+}
+.mh-orange {
+  background: #fff0dc;
+  color: #f08a10;
+}
+.mh-blue {
+  background: #fff0e6;
+  color: var(--mh-orange);
+}
+.mh-red {
+  background: #fdecea;
+  color: #b3261e;
+}
+.mh-kpi-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 6px;
+}
+.mh-kpi-value.small {
+  font-size: 1.35rem;
+  padding: 8px 0 6px;
+}
+.mh-kpi-label {
+  color: var(--mh-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Courbe et derniers avis ---------- */
+.mh-grid2 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+.mh-card {
+  background: var(--mh-card);
+  border-radius: var(--mh-radius);
+  box-shadow: var(--mh-shadow);
+  padding: 18px 20px;
+}
+.mh-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.mh-card-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--mh-green);
+}
+.mh-pill {
+  background: #e3f4ea;
+  color: var(--mh-green);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.mh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mh-orange);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mh-empty {
+  color: var(--mh-muted);
+  padding: 28px 8px;
+  text-align: center;
+}
+
+.mh-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.mh-grid {
+  stroke: #e6ebe7;
+  stroke-width: 1;
+}
+.mh-axis {
+  fill: var(--mh-muted);
+  font-size: 12px;
+}
+.mh-line {
+  stroke: var(--g-600, #1d8a4f);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mh-dot {
+  fill: var(--g-600, #1d8a4f);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.mh-review {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--mh-line);
+}
+.mh-review:first-of-type {
+  border-top: 0;
+}
+.mh-review-body {
+  flex: 1;
+  min-width: 0;
+}
+.mh-review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mh-review-body p {
+  margin: 4px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.mh-stars {
+  color: #d8d8d8;
+  letter-spacing: 2px;
+}
+.mh-stars .on {
+  color: #f5a30a;
+}
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 980px) {
+  .mh-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mh-grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .mh-hero-body {
+    padding: 22px 20px;
+  }
+  .mh-hero-body h2 {
+    font-size: 1.7rem;
+  }
+  .mh-hero-photo {
+    inset: 0;
+    opacity: 0.35;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .mh-kpi-value {
+    font-size: 1.8rem;
+  }
+}

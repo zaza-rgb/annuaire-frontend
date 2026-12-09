@@ -1,0 +1,119 @@
+/* ==========================================================
+   À COLLER À LA FIN de src/merchant-dashboard.css
+   (barre du haut, pastille de messages, bouton Déconnexion, décor du menu)
+   ========================================================== */
+
+/* ---------- Barre du haut ---------- */
+.mlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.mlay-top h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--g-800);
+}
+.mlay-top__right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.mlay-bell {
+  position: relative;
+  display: inline-flex;
+  color: var(--g-800);
+}
+.mlay-bell__dot {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e5392a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mlay-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.mlay-user__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Pastille « messages non lus » dans le menu ---------- */
+.mlay-item .mlay-count {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+.mlay-item.is-active .mlay-count {
+  background: #fff;
+  color: var(--orange);
+}
+
+/* ---------- Bouton Déconnexion arrondi ---------- */
+.mlay-foot button.mlay-logout {
+  margin-top: 6px;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.mlay-foot button.mlay-logout:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Décor géométrique en bas du menu (motif simple en CSS) ---------- */
+.mlay-art {
+  flex: none;
+  height: 84px;
+  margin: 16px -14px -22px;
+  background:
+    linear-gradient(135deg, transparent 72%, var(--orange) 72%) 0 100% / 30px 30px repeat-x,
+    linear-gradient(225deg, transparent 72%, var(--gold) 72%) 15px 100% / 30px 30px repeat-x,
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.22));
+  opacity: 0.9;
+}
+
+@media (max-width: 860px) {
+  .mlay-art {
+    display: none;
+  }
+  .mlay-top h1 {
+    font-size: 1.2rem;
+  }
+  .mlay-user__name {
+    display: none;
+  }
+  .mlay-user {
+    padding-left: 12px;
+  }
+}

@@ -1,0 +1,416 @@
+/* Page « Notifications » de l'espace commerçant.
+   Les couleurs sont regroupées ici (reprises de la palette vert / orange du site) :
+   changez ces variables pour les ajuster. */
+.mnot {
+  --mnot-text: #2a2622;
+  --mnot-muted: #7b7168;
+  --mnot-line: #eadfce;
+  --mnot-surface: #ffffff;
+  --mnot-soft: #f6eddf;
+  --mnot-green: #1d6b53;
+  --mnot-orange: #e9772f;
+  --mnot-good: #1f7a4d;
+  --mnot-bad: #c0392b;
+  --mnot-info: #d9701f;
+
+  width: 100%;
+  padding: 0 0 40px;
+  color: var(--mnot-text);
+}
+
+.mnot-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mnot-intro {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  color: var(--mnot-muted);
+  line-height: 1.55;
+}
+
+/* Barre : filtres à gauche, « Tout marquer comme lu » à droite */
+.mnot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.mnot-filters {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--mnot-soft);
+}
+
+.mnot-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mnot-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.mnot-filter:hover:not(.is-active) {
+  color: var(--mnot-text);
+}
+
+.mnot-filter.is-active {
+  background: var(--mnot-surface);
+  color: var(--mnot-green);
+  box-shadow: 0 1px 3px rgba(60, 40, 10, 0.14);
+}
+
+.mnot-filter__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--mnot-orange);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.mnot-readall {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mnot-green);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mnot-readall:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mnot-readall:disabled {
+  color: var(--mnot-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Groupes par jour */
+.mnot-group {
+  margin-top: 22px;
+}
+
+.mnot-day {
+  margin: 0 0 10px 4px;
+  color: var(--mnot-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mnot-day::first-letter {
+  text-transform: uppercase;
+}
+
+.mnot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Carte d'une notification.
+   Non lue : fond blanc, barre orange à gauche, texte en gras.
+   Lue : discrète, sans fond, texte atténué. */
+.mnot-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--mnot-line);
+  border-radius: 14px;
+  background: transparent;
+  overflow: hidden;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.mnot-item:hover {
+  background: var(--mnot-surface);
+  border-color: #dccbb0;
+}
+
+.mnot-item.is-unread {
+  background: var(--mnot-surface);
+  border-color: #e4d2b8;
+  box-shadow: 0 2px 10px rgba(80, 50, 10, 0.07);
+}
+
+.mnot-item.is-unread::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--mnot-orange);
+}
+
+.mnot-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px 8px 14px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mnot-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.mnot-item--good .mnot-icon {
+  color: var(--mnot-good);
+}
+
+.mnot-item--bad .mnot-icon {
+  color: var(--mnot-bad);
+}
+
+.mnot-item--info .mnot-icon {
+  color: var(--mnot-info);
+}
+
+.mnot-item:not(.is-unread) .mnot-icon {
+  opacity: 0.7;
+}
+
+.mnot-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--mnot-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.mnot-item.is-unread .mnot-text {
+  color: var(--mnot-text);
+  font-weight: 600;
+}
+
+.mnot-time {
+  flex: none;
+  color: var(--mnot-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lien « Voir… » vers la page concernée */
+.mnot-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 14px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 999px;
+  color: var(--mnot-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mnot-go:hover {
+  background: color-mix(in srgb, var(--mnot-green) 10%, transparent);
+}
+
+/* Messages d'état et liste vide */
+.mnot-message {
+  margin: 14px 0 0;
+  color: var(--mnot-muted);
+}
+
+.mnot-message--error {
+  color: var(--mnot-bad);
+}
+
+.mnot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 48px 20px;
+  border: 1px dashed #dccbb0;
+  border-radius: 16px;
+  color: var(--mnot-muted);
+  text-align: center;
+}
+
+.mnot-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--mnot-soft);
+  color: var(--mnot-orange);
+}
+
+.mnot-empty p {
+  max-width: 42ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Chargement : cartes grises en attente */
+.mnot-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.mnot-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--mnot-line);
+  border-radius: 14px;
+}
+
+.mnot-skeleton__icon,
+.mnot-skeleton__lines span {
+  background: var(--mnot-soft);
+  border-radius: 10px;
+  animation: mnot-pulse 1.3s ease-in-out infinite;
+}
+
+.mnot-skeleton__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+.mnot-skeleton__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnot-skeleton__lines span {
+  height: 12px;
+}
+
+.mnot-skeleton__lines span:first-child {
+  width: 70%;
+}
+
+.mnot-skeleton__lines span:last-child {
+  width: 30%;
+}
+
+@keyframes mnot-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Pagination */
+.mnot-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  color: var(--mnot-muted);
+}
+
+.mnot-pager button {
+  padding: 8px 16px;
+  border: 1px solid var(--mnot-line);
+  border-radius: 999px;
+  background: var(--mnot-surface);
+  color: var(--mnot-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mnot-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Focus visible au clavier */
+.mnot button:focus-visible,
+.mnot-go:focus-visible {
+  outline: 2px solid var(--mnot-green);
+  outline-offset: 2px;
+}
+
+/* Mobile : le lien passe sous le texte */
+@media (max-width: 600px) {
+  .mnot-item {
+    flex-wrap: wrap;
+  }
+
+  .mnot-main {
+    flex-basis: 100%;
+    padding: 12px 12px 6px 16px;
+    gap: 12px;
+  }
+
+  .mnot-time {
+    align-self: flex-start;
+  }
+
+  .mnot-go {
+    margin: 0 0 10px 70px;
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnot-skeleton__icon,
+  .mnot-skeleton__lines span {
+    animation: none;
+  }
+
+  .mnot-item,
+  .mnot-filter {
+    transition: none;
+  }
+}

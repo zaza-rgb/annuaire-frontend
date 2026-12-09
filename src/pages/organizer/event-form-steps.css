@@ -1,0 +1,16 @@
+.evf-steps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.evf-steps button { background: none; border: 1px solid #d8d2c8; border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; }
+.evf-steps button.is-current { border-color: currentColor; font-weight: 700; }
+.evf-preview-img { max-width: 100%; max-height: 260px; border-radius: 12px; }
+.evf-summary div { padding: .6rem 0; border-bottom: 1px solid #eee7dc; }
+.evf-summary dt { font-size: .85rem; opacity: .7; }
+.evf-summary dd { margin: .2rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.evf-gallery { display: flex; flex-wrap: wrap; gap: .75rem; margin: .5rem 0; }
+.evf-gallery figure { margin: 0; display: grid; gap: .35rem; }
+.evf-gallery img { width: 130px; height: 100px; object-fit: cover; border-radius: 10px; }
+.evf-documents { list-style: none; padding: 0; }
+.evf-documents li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .4rem 0; }
+.evf-documents span { flex: 1; overflow-wrap: anywhere; }
+.org-badge.st-draft { background: #eceae4; color: #4a4a45; }
+.evf .org-checks { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; }
+.evf .org-check { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; }

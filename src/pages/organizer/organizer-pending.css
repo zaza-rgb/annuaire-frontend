@@ -1,0 +1,139 @@
+/* Écran « compte en attente de validation » de l'espace organisateur */
+.pend-card {
+  width: 100%;
+  max-width: 820px;
+  margin: 24px auto 0; /* centrée dans la zone de contenu */
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  border-radius: 22px;
+  box-shadow: 0 12px 34px rgba(40, 30, 20, 0.07);
+}
+
+.pend-top { display: flex; align-items: center; gap: 18px; }
+.pend-icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #fdecd2;
+  color: #c4660f;
+}
+.pend-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fdecd2;
+  color: #9a4d08;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pend-card .pend-title {
+  margin: 8px 0 0;
+  color: #1c2b24;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.pend-text {
+  margin: 20px 0 28px;
+  max-width: 62ch;
+  color: #4b5a52;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* Les trois étapes */
+.pend-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+.pend-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #7b867f;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.pend-step + .pend-step::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #e3d9c8;
+  z-index: 0;
+}
+.pend-step.is-done + .pend-step::before,
+.pend-step.is-done + .pend-step.is-current::before { background: #1f7a4d; }
+.pend-dot {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #e3d9c8;
+  background: #fff;
+  color: #9aa39d;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.pend-step.is-done { color: #1f7a4d; }
+.pend-step.is-done .pend-dot { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.pend-step.is-current { color: #1c2b24; }
+.pend-step.is-current .pend-dot {
+  background: #f59a23;
+  border-color: #f59a23;
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(245, 154, 35, 0.2);
+}
+
+/* « En attendant » : deux actions possibles */
+.pend-sub {
+  margin: 0 0 12px;
+  color: #1c2b24;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.pend-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pend-task {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #eadfce;
+  border-radius: 16px;
+  background: #fffbf4;
+}
+.pend-task.is-done { background: #f1f8f3; border-color: #cfe6d6; }
+.pend-task-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pend-task-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #fff; color: #54263f; border: 1px solid #eadfce; }
+.pend-task.is-done .pend-task-icon { color: #1f7a4d; border-color: #cfe6d6; }
+.pend-badge { padding: 3px 10px; border-radius: 999px; background: #efe6d6; color: #6b5a40; font-size: 0.72rem; font-weight: 700; }
+.pend-task.is-done .pend-badge { background: #d9eedf; color: #1f7a4d; }
+.pend-task h3 { margin: 4px 0 0; font-size: 1rem; color: #1c2b24; }
+.pend-task p { margin: 0; color: #5a665f; font-size: 0.9rem; line-height: 1.5; }
+.pend-task .org-btn { align-self: flex-start; margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .pend-card { padding: 22px; }
+  .pend-card .pend-title { font-size: 1.55rem; }
+  .pend-tasks { grid-template-columns: 1fr; }
+  .pend-top { align-items: flex-start; }
+}

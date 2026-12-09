@@ -1,0 +1,226 @@
+/* ==========================================================
+   merchant-layout.css : habillage final de l'espace commerçant (maquette « Vue d'ensemble »)
+   Importé directement par MerchantLayout.jsx : rien à coller ailleurs.
+   Remplace aussi merchant-layout-additions.css (inutile désormais).
+   ========================================================== */
+
+/* Orange vif de la maquette + polices sans empattement partout dans l'espace commerçant */
+.mlay.mlay,
+.mlay.mlay .mh-page {
+  --orange: #f26b1d;
+  --mh-orange: #f26b1d;
+  --mh-line: #f3e6d6;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.mlay.mlay .mlay-main h1,
+.mlay.mlay .mlay-main h2,
+.mlay.mlay .mlay-main h3,
+.mlay.mlay .mlay-main h4 {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Menu de gauche ---------- */
+.mlay.mlay .mlay-side {
+  background:
+    radial-gradient(120% 40% at 100% 0%, rgba(242, 107, 29, 0.22), transparent 70%),
+    linear-gradient(180deg, #14472f 0%, #0f3a26 100%);
+}
+.mlay.mlay a.mlay-item.is-active,
+.mlay.mlay .mlay-item.is-active {
+  background: var(--orange);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(242, 107, 29, 0.35);
+}
+.mlay.mlay .mlay-item {
+  padding: 11px 14px;
+  border-radius: 10px;
+}
+.mlay.mlay .mlay-item.is-soon {
+  opacity: 0.6;
+}
+.mlay .mlay-item .mlay-count {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+.mlay .mlay-item.is-active .mlay-count {
+  background: #fff;
+  color: var(--orange);
+}
+.mlay .mlay-foot button.mlay-logout {
+  margin-top: 8px;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.mlay .mlay-foot button.mlay-logout:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Décor géométrique en bas du menu */
+.mlay .mlay-art {
+  flex: none;
+  height: 84px;
+  margin: 16px -14px -22px;
+  background:
+    linear-gradient(135deg, transparent 72%, var(--orange) 72%) 0 100% / 30px 30px repeat-x,
+    linear-gradient(225deg, transparent 72%, #d9a21b 72%) 15px 100% / 30px 30px repeat-x,
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.22));
+  opacity: 0.9;
+}
+
+/* ---------- Zone de contenu ---------- */
+.mlay.mlay .mlay-main {
+  background: linear-gradient(180deg, #fdf3e7 0%, #fffaf3 45%, #fffdf9 100%);
+  padding: 20px clamp(18px, 2.6vw, 36px) 48px;
+}
+
+/* ---------- Barre du haut ---------- */
+.mlay.mlay .mlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #f0e2cf;
+}
+.mlay.mlay .mlay-top h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #17382a;
+}
+.mlay.mlay .mlay-top__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.mlay.mlay .mlay-bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #17382a;
+}
+.mlay.mlay .mlay-bell__dot {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e5392a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mlay.mlay .mlay-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1d2a22;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mlay.mlay .mlay-user__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 700;
+}
+.mlay.mlay .mlay-user svg {
+  color: #6d746f;
+}
+
+/* ---------- Tableau de bord ---------- */
+/* Pleine largeur, alignée sur la barre du haut */
+.mlay.mlay .mh-page {
+  max-width: none;
+  margin: 0;
+}
+
+/* Bannière : sans photo, motif décoratif chaud (la photo de la fiche prend le relais quand elle existe) */
+.mlay.mlay .mh-hero {
+  min-height: 210px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(242, 107, 29, 0.55), transparent 42%),
+    radial-gradient(circle at 78% 110%, rgba(217, 162, 27, 0.45), transparent 40%),
+    linear-gradient(110deg, #0f3a26 0%, #17503a 55%, #2a5f3f 100%);
+}
+.mlay.mlay .mh-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 48%;
+  opacity: 0.16;
+  background:
+    linear-gradient(135deg, transparent 75%, #fff 75%) 0 0 / 34px 34px,
+    linear-gradient(225deg, transparent 75%, #fff 75%) 17px 17px / 34px 34px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 60%);
+  mask-image: linear-gradient(to right, transparent, #000 60%);
+  pointer-events: none;
+}
+.mlay.mlay .mh-hero-body h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+.mlay.mlay .mh-hero-body h2 em {
+  color: #ffb27a;
+}
+.mlay.mlay .mh-cta {
+  background: var(--orange);
+  box-shadow: 0 8px 18px rgba(242, 107, 29, 0.35);
+}
+
+/* Cartes */
+.mlay.mlay .mh-kpis {
+  margin: 18px 0;
+}
+.mlay.mlay .mh-kpi,
+.mlay.mlay .mh-card {
+  border: 1px solid #f3e6d6;
+  box-shadow: 0 4px 14px rgba(120, 80, 30, 0.07);
+}
+.mlay.mlay .mh-card-head h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1d2a22;
+}
+.mlay.mlay .mh-pill {
+  background: #fff0e3;
+  color: var(--orange);
+}
+.mlay.mlay .mh-kpi-value {
+  font-weight: 800;
+  color: #1d2a22;
+}
+
+@media (max-width: 860px) {
+  .mlay .mlay-art {
+    display: none;
+  }
+  .mlay.mlay .mlay-top h1 {
+    font-size: 1.1rem;
+  }
+  .mlay.mlay .mlay-user__name,
+  .mlay.mlay .mlay-user svg {
+    display: none;
+  }
+}

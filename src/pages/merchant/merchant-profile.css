@@ -1,0 +1,430 @@
+/* Profil commerçant : à placer dans src/pages/merchant/ à côté de MerchantProfile.jsx.
+   Même aspect que le profil organisateur : Playfair Display (titres) et DM Sans (texte).
+   Les variables --mp-* reprennent celles du site si elles existent ; sinon les valeurs de repli s'appliquent.
+   Pour aligner sur ta charte, change seulement le bloc .mp { ... } ci-dessous. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@600;700&display=swap');
+
+.mp {
+  --mp-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --mp-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --mp-accent: var(--color-primary, #1f6f50);
+  --mp-accent-ink: var(--color-on-primary, #ffffff);
+  --mp-warn: #c08a2b;
+  --mp-ink: var(--color-text, #1b231e);
+  --mp-muted: var(--color-text-muted, #5d6761);
+  --mp-line: var(--color-border, #d9d6cc);
+  --mp-bg: var(--color-bg, #fbf9f4);
+  --mp-surface: var(--color-surface, #ffffff);
+  --mp-soft: var(--color-surface-soft, #f1eee4);
+  --mp-danger: var(--color-danger, #b3261e);
+  --mp-ok: var(--color-success, #1f6f50);
+  --mp-radius: 10px;
+
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.mp *,
+.mp *::before,
+.mp *::after {
+  box-sizing: border-box;
+}
+
+.mp--state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--mp-muted);
+}
+
+/* En-tête */
+.mp__head {
+  margin-bottom: 1.75rem;
+}
+
+.mp__head h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--mp-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.mp__head p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--mp-muted);
+  font-size: 1.0625rem;
+}
+
+/* Progression des champs obligatoires */
+.mp__status {
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--mp-soft);
+}
+
+.mp__status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.mp__status-line strong {
+  font-weight: 600;
+}
+
+.mp__status-count {
+  color: var(--mp-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp__bar {
+  height: 6px;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mp-ink) 10%, transparent);
+  overflow: hidden;
+}
+
+.mp__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mp-warn);
+}
+
+.mp__status.is-complete .mp__bar span {
+  background: var(--mp-ok);
+}
+
+.mp__status-missing {
+  margin: 0.75rem 0 0;
+  color: var(--mp-muted);
+  font-size: 0.9rem;
+}
+
+/* Formulaire en trois sections */
+.mp__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.mp__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp__section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mp__section-title {
+  margin: 0;
+  font-family: var(--mp-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+
+.mp__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+
+@media (min-width: 40rem) {
+  .mp__row {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.mp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.mp__field label,
+.mp__types legend {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.mp__hint {
+  margin: 0;
+  color: var(--mp-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.mp input[type='text'],
+.mp input[type='tel'],
+.mp textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius);
+  background: var(--mp-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.mp input::placeholder,
+.mp textarea::placeholder {
+  color: color-mix(in srgb, var(--mp-muted) 70%, transparent);
+}
+
+.mp textarea {
+  resize: vertical;
+  min-height: 9rem;
+  line-height: 1.55;
+}
+
+.mp input[type='text']:focus-visible,
+.mp input[type='tel']:focus-visible,
+.mp textarea:focus-visible {
+  outline: none;
+  border-color: var(--mp-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mp-accent) 18%, transparent);
+}
+
+.mp__field.has-error input,
+.mp__field.has-error textarea {
+  border-color: var(--mp-danger);
+}
+
+.mp__error {
+  margin: 0;
+  color: var(--mp-danger);
+  font-size: 0.875rem;
+}
+
+.mp__count {
+  margin: 0;
+  align-self: flex-end;
+  color: var(--mp-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp__count.is-over {
+  color: var(--mp-danger);
+}
+
+/* Type de vendeur (particulier ou entreprise) */
+.mp__types {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.mp__types legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.mp__type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.mp__type {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius);
+  background: var(--mp-surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.mp__type:hover {
+  border-color: var(--mp-accent);
+}
+
+.mp__type input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mp__type.is-selected {
+  border-color: var(--mp-accent);
+  background: var(--mp-accent);
+  color: var(--mp-accent-ink);
+}
+
+.mp__type:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mp-accent) 25%, transparent);
+}
+
+.mp__types.has-error .mp__type {
+  border-color: var(--mp-danger);
+}
+
+.mp__type-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Boutons */
+.mp__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mp__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mp-accent) 28%, transparent);
+}
+
+.mp__btn--primary {
+  padding-inline: 1.75rem;
+  background: var(--mp-accent);
+  color: var(--mp-accent-ink);
+}
+
+.mp__btn--primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.mp__btn--ghost {
+  border-color: var(--mp-line);
+  background: var(--mp-surface);
+  color: var(--mp-ink);
+}
+
+/* Barre d'enregistrement : reste visible en bas pendant le défilement */
+.mp__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 -1rem;
+  padding: 1rem;
+  border-top: 1px solid var(--mp-line);
+  background: color-mix(in srgb, var(--mp-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.mp__notice {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.mp__notice--success {
+  color: var(--mp-ok);
+}
+
+.mp__notice--error {
+  color: var(--mp-danger);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mp__type,
+  .mp__btn,
+  .mp input,
+  .mp textarea {
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .mp__bar span {
+    transition: width 0.4s ease;
+  }
+}
+
+/* Bandeau « profil incomplet » affiché en haut du tableau de bord commerçant */
+.mp-gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  background: #f6ecd3;
+  color: #4a3510;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.mp-gate__text {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.mp-gate__text strong {
+  display: block;
+  font-weight: 600;
+}
+
+.mp-gate__text span {
+  font-size: 0.95rem;
+}
+
+.mp-gate__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #4a3510;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mp-gate__cta:hover {
+  background: #36260b;
+}
+
+.mp-gate__cta:focus-visible {
+  outline: 3px solid #c08a2b;
+  outline-offset: 2px;
+}

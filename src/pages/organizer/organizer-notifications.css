@@ -1,0 +1,12 @@
+.onot-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.onot-item { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid #ececE6; border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .04); }
+.onot-item.is-unread { border-left: 5px solid #ec8216; background: #fffaf2; }
+.onot-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #eef0ec; color: #55554f; }
+.onot-item.is-good .onot-icon { background: #e0f3e6; color: #12592f; }
+.onot-item.is-bad .onot-icon { background: #fde7e7; color: #a12a2a; }
+.onot-item.is-warn .onot-icon { background: #fff1d6; color: #8a5a00; }
+.onot-body { flex: 1; min-width: 220px; }
+.onot-body p { margin: 0 0 4px; }
+.onot-item.is-unread .onot-title { font-weight: 700; }
+.onot-meta { color: #6b706a; font-size: .85rem; }
+.onot-actions { display: flex; flex-wrap: wrap; gap: 8px; }
