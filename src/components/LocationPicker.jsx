@@ -1,3 +1,4 @@
+import { alertDialog } from './dialog';
 import { MapContainer, TileLayer, CircleMarker, useMapEvents } from 'react-leaflet';
 import { useTranslation } from 'react-i18next';
 import 'leaflet/dist/leaflet.css';
@@ -31,12 +32,12 @@ export default function LocationPicker({ latitude, longitude, onChange }) {
 
   const useMyPosition = () => {
     if (!navigator.geolocation) {
-      window.alert(t('merchant.form.geoError'));
+      alertDialog(t('merchant.form.geoError'));
       return;
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => pick(pos.coords.latitude, pos.coords.longitude),
-      () => window.alert(t('merchant.form.geoError'))
+      () => alertDialog(t('merchant.form.geoError'))
     );
   };
 

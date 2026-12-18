@@ -1,0 +1,22 @@
+/* Assez haut pour que seule la fenêtre « Réserver mon billet » défile */
+.mm-frame { display: block; width: 100%; height: 1100px; border: 0; }
+.mm-bar { position: sticky; bottom: 0; display: grid; gap: 8px; justify-items: center; padding: 12px 0; background: #fff; }
+.mm-done { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px;
+  border: 0; border-radius: 14px; background: #4b263c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.mm-done:hover { filter: brightness(1.15); }
+.mm-done:focus-visible { outline: 3px solid #e08a3c; outline-offset: 2px; }
+.mm-link { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: #6b5a64; }
+
+.pm { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.pm legend { margin-bottom: 8px; font-weight: 700; }
+.pm-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e7ddd6; border-radius: 14px; cursor: pointer; }
+.pm-on { border-color: #4b263c; background: #f6ece4; }
+.pm-item span { display: grid; }
+.pm-item small { color: #6b5a64; }
+.pm-off { opacity: .5; cursor: not-allowed; }
+
+.pm h3 { margin: 0 0 6px; }
+button.pm-item { width: 100%; background: #fff; font: inherit; text-align: left; color: #4b263c; }
+button.pm-item span { flex: 1; }
+button.pm-item:hover:enabled { border-color: #4b263c; background: #f6ece4; }
+button.pm-item:disabled { opacity: .5; cursor: not-allowed; }

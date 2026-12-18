@@ -6,6 +6,8 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import BroadcastPanel from './BroadcastPanel';
+import InvitationList from './InvitationList';
+import { useHostSpace } from './hostSpace';
 
 // Le code est mis en majuscules et sans espaces (l'API fait pareil de son côté)
 const cleanCode = (v) => v.replace(/\s+/g, '').toUpperCase();
@@ -22,6 +24,7 @@ export default function OrganizerRegistrations() {
   const { id } = useParams();
   const { state } = useLocation();
   const title = state?.title;
+  const { eventsPath } = useHostSpace();
 
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('loading'); // loading | ready | notfound | error
@@ -34,13 +37,13 @@ export default function OrganizerRegistrations() {
   // GET /api/v1/organizer/events/{id}/registrations
   const load = useCallback(async () => {
     try {
-      const { data: r } = await api.get(`/organizer/events/${id}/registrations`);
+      const { data: r } = await api.get(`${eventsPath}/${id}/registrations`);
       setData(r);
       setStatus('ready');
     } catch (e) {
       setStatus([403, 404].includes(e.response?.status) ? 'notfound' : 'error');
     }
-  }, [id]);
+  }, [id, eventsPath]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -55,7 +58,7 @@ export default function OrganizerRegistrations() {
     setBusy(true);
     setFeedback(null);
     try {
-      await api.post(`/organizer/events/${id}/check-in`, { entry_code: entry });
+      await api.post(`${eventsPath}/${id}/check-in`, { entry_code: entry });
       setFeedback({
         type: 'ok',
         text: known?.user?.name
@@ -83,7 +86,7 @@ export default function OrganizerRegistrations() {
   };
 
   const back = (
-    <Link className="org-btn" to="/organizer/events">
+    <Link className="org-btn" to={eventsPath}>
       {t('organizer.edit.back', 'Retour à mes événements')}
     </Link>
   );
@@ -211,6 +214,8 @@ export default function OrganizerRegistrations() {
           {t('organizer.registrations.privacy', 'Seuls le nom et le code d’entrée sont affichés (protection des données).')}
         </p>
       </section>
+
+      <InvitationList base={`${eventsPath}/${id}`} />
     </>
   );
 }

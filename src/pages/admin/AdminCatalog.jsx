@@ -1,3 +1,4 @@
+import { confirmDanger } from '../../components/dialog';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
@@ -131,7 +132,7 @@ export default function AdminCatalog({ kind }) {
 
   const remove = async (row) => {
     const name = cfg.translated ? row.names?.fr || row.code : row.name || row.code;
-    if (!window.confirm(t('admin.catalog.confirm', { name }))) return;
+    if (!(await confirmDanger(t('admin.catalog.confirm', { name })))) return;
     setError('');
     try {
       await api.delete(`/admin/${kind}/${row.id}`);

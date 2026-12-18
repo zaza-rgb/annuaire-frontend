@@ -1,25 +1,54 @@
 // src/pages/organizer/EventFiles.jsx
 // Galerie (publique) et justificatifs (privés) d'un événement déjà enregistré.
 // Chaque fichier est envoyé dès qu'il est choisi, sans attendre « Enregistrer ».
+// Socle v4 : chaque justificatif a un type (choisi avant l'envoi) et un statut donné par l'administrateur
+// (En attente, Vérifié, Rejeté avec motif). Sert aux espaces Organisateur et Entreprise (lot H).
+import { confirmDialog, confirmDanger } from '../../components/dialog';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import { storageUrl } from '../../utils';
+import { useHostSpace } from './hostSpace';
 
-const MAX = 5;
+const PHOTO_LIMIT = 5;
+const DOCUMENT_LIMIT = 10; // comme l'API (409 document_limit au-delà)
 const PHOTO_MAX = 4 * 1024 * 1024;
 const DOCUMENT_MAX = 5 * 1024 * 1024;
 // Statuts où l'API accepte la suppression d'un justificatif (sinon 409 document_locked)
 const DOCUMENT_DELETABLE = ['draft', 'rejected', 'complement_requested'];
 
-export default function EventFiles({ eventId, status, photos, onPhotos, onError }) {
+// Types de justificatifs, dans l'ordre du cahier des charges v4 (section 6)
+export const DOCUMENT_TYPES = ['poster', 'venue', 'identity', 'partners', 'pricing', 'services', 'other'];
+
+export const DOCUMENT_TYPE_LABELS = {
+  poster: 'Affiche ou programme officiel',
+  venue: 'Preuve de réservation ou d’autorisation du lieu',
+  identity: 'Document d’identification de l’organisateur',
+  partners: 'Accords des partenaires ou intervenants',
+  pricing: 'Grille tarifaire',
+  services: 'Justificatifs des prestations ou prises en charge annoncées',
+  other: 'Autre',
+};
+
+export const DOCUMENT_STATUS = {
+  pending: { fallback: 'En attente', style: { background: '#fff4d6', color: '#8a5a00' } },
+  verified: { fallback: 'Vérifié', style: { background: '#dff5e6', color: '#1d6b3a' } },
+  rejected: { fallback: 'Rejeté', style: { background: '#fde2e1', color: '#a32222' } },
+};
+
+export default function EventFiles({ eventId, status, photos, onPhotos, onError, isFree = true }) {
   const { t } = useTranslation();
   const tr = (key, fallback) => t(`organizer.eventForm.${key}`, fallback);
+  const { eventsPath } = useHostSpace();
   const [documents, setDocuments] = useState([]);
+  const [docType, setDocType] = useState('');
   const [loadError, setLoadError] = useState(false);
+  const [venueRequired, setVenueRequired] = useState(false); // premier événement payant : preuve du lieu exigée
   const [busy, setBusy] = useState(false);
-  const base = `/organizer/events/${eventId}`;
+  const base = `${eventsPath}/${eventId}`;
   const canRemoveDocument = DOCUMENT_DELETABLE.includes(status);
+
+  const typeLabel = (type) => t(`organizer.documentTypes.${type}`, DOCUMENT_TYPE_LABELS[type] ?? type);
 
   useEffect(() => {
     let cancelled = false;
@@ -28,6 +57,18 @@ export default function EventFiles({ eventId, status, photos, onPhotos, onError 
       .catch(() => { if (!cancelled) setLoadError(true); });
     return () => { cancelled = true; };
   }, [base]);
+
+  // L'API dit si la preuve du lieu est exigée (premier événement payant avec un lieu physique)
+  useEffect(() => {
+    if (isFree) { setVenueRequired(false); return undefined; }
+    let cancelled = false;
+    api.get(base)
+      .then(({ data }) => { if (!cancelled) setVenueRequired(Boolean(data?.venue_proof_required)); })
+      .catch(() => { if (!cancelled) setVenueRequired(false); });
+    return () => { cancelled = true; };
+  }, [base, isFree]);
+
+  const hasVenueProof = documents.some((d) => d.type === 'venue' && d.status !== 'rejected');
 
   const run = async (action) => {
     onError(null);
@@ -53,27 +94,27 @@ export default function EventFiles({ eventId, status, photos, onPhotos, onError 
     return file;
   };
 
-  const send = (url, name, file) => {
+  const send = (url, fields) => {
     const body = new FormData();
-    body.append(name, file);
+    Object.entries(fields).forEach(([name, value]) => body.append(name, value));
     return api.post(url, body);
   };
 
-  const addPhoto = (e) => {
+  const addPhoto = async (e) => {
     const file = picked(e, PHOTO_MAX);
     if (!file) return;
-    if (status === 'approved' && !window.confirm(t(
+    if (status === 'approved' && !(await confirmDialog(t(
       'organizer.edit.reviewConfirm',
       'Ce changement remet l’événement en attente de validation : il ne sera plus visible du public avant d’être revalidé. Continuer ?'
-    ))) return;
+    )))) return;
     run(async () => {
-      const { data } = await send(`${base}/photos`, 'photo', file);
+      const { data } = await send(`${base}/photos`, { photo: file });
       onPhotos([...photos, { id: data.id, file_path: data.file_path }], data.event_status);
     });
   };
 
-  const removePhoto = (id) => {
-    if (!window.confirm(tr('confirmRemove', 'Supprimer ce fichier ?'))) return;
+  const removePhoto = async (id) => {
+    if (!(await confirmDanger(tr('confirmRemove', 'Supprimer ce fichier ?')))) return;
     run(async () => {
       await api.delete(`${base}/photos/${id}`);
       onPhotos(photos.filter((p) => p.id !== id));
@@ -84,14 +125,15 @@ export default function EventFiles({ eventId, status, photos, onPhotos, onError 
     const file = picked(e, DOCUMENT_MAX);
     if (!file) return;
     run(async () => {
-      const { data } = await send(`${base}/documents`, 'document', file);
+      const { data } = await send(`${base}/documents`, { document: file, type: docType || 'other' });
       setDocuments((list) => [...list, data]);
+      setDocType('');
     });
   };
 
-  const removeDocument = (id) => {
+  const removeDocument = async (id) => {
     if (!canRemoveDocument) return;
-    if (!window.confirm(tr('confirmRemove', 'Supprimer ce fichier ?'))) return;
+    if (!(await confirmDanger(tr('confirmRemove', 'Supprimer ce fichier ?')))) return;
     run(async () => {
       try {
         await api.delete(`${base}/documents/${id}`);
@@ -128,7 +170,7 @@ export default function EventFiles({ eventId, status, photos, onPhotos, onError 
 
   return (
     <>
-      <h3>{tr('gallery', 'Galerie')} ({photos.length}/{MAX})</h3>
+      <h3>{tr('gallery', 'Galerie')} ({photos.length}/{PHOTO_LIMIT})</h3>
       <p className="org-hint">{tr('galleryHint', '5 photos au maximum (JPG, PNG ou WebP, 4 Mo).')}</p>
       <div className="evf-gallery">
         {photos.map((p) => (
@@ -139,42 +181,82 @@ export default function EventFiles({ eventId, status, photos, onPhotos, onError 
             </button>
           </figure>
         ))}
+        {photos.length < PHOTO_LIMIT && (
+          <label className="evf-add">
+            <span aria-hidden="true">+</span>
+            {tr('addPhoto', 'Ajouter une photo')}
+            <input id="gallery-file" type="file" hidden disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={addPhoto} />
+          </label>
+        )}
       </div>
-      {photos.length < MAX && (
-        <label className="org-btn">
-          {tr('addPhoto', 'Ajouter une photo')}
-          <input id="gallery-file" type="file" hidden disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={addPhoto} />
-        </label>
-      )}
 
-      <h3>{tr('documents', 'Justificatifs')} ({documents.length}/{MAX})</h3>
-      <p className="org-hint">{tr('documentsHint', 'Jamais publiés. 5 au maximum (PDF, JPG ou PNG, 5 Mo).')}</p>
+      <h3>{tr('documents', 'Justificatifs')} ({documents.length}/{DOCUMENT_LIMIT})</h3>
+      <p className="org-hint">{tr('documentsHint', 'Jamais publiés. 10 au maximum (PDF, JPG ou PNG, 5 Mo).')}</p>
+      {venueRequired && (
+        <p className={hasVenueProof ? 'org-hint' : 'org-field-error'} role={hasVenueProof ? undefined : 'alert'}>
+          {hasVenueProof
+            ? tr('venueProofDone', 'Preuve du lieu ajoutée : l’administrateur la vérifiera.')
+            : tr('venueProofRequired', 'Premier événement payant : ajoutez une preuve de réservation ou d’autorisation du lieu (type « Preuve de réservation ou d’autorisation du lieu »). Elle est obligatoire pour l’envoyer en validation.')}
+        </p>
+      )}
       {loadError && <p className="org-error" role="alert">{tr('documentsError', 'Impossible de charger les justificatifs.')}</p>}
       <ul className="evf-documents">
-        {documents.map((d) => (
-          <li key={d.id}>
-            <span>{d.original_name}</span>
-            <button type="button" className="org-btn" disabled={busy} onClick={() => download(d)}>
-              {tr('download', 'Télécharger')}
-            </button>
-            {canRemoveDocument && (
-              <button type="button" className="org-btn org-btn-danger" disabled={busy} onClick={() => removeDocument(d.id)}>
-                {tr('remove', 'Supprimer')}
+        {documents.map((d) => {
+          const st = DOCUMENT_STATUS[d.status] ?? DOCUMENT_STATUS.pending;
+          return (
+            <li key={d.id}>
+              <span>
+                <strong>{typeLabel(d.type ?? 'other')}</strong> · {d.original_name}{' '}
+                <span className="org-badge" style={st.style}>
+                  {t(`organizer.documentStatus.${d.status ?? 'pending'}`, st.fallback)}
+                </span>
+                {d.status === 'rejected' && d.status_reason && (
+                  <span className="org-field-error"> {tr('documentReason', 'Motif')} : {d.status_reason}</span>
+                )}
+              </span>
+              <button type="button" className="org-btn" disabled={busy} onClick={() => download(d)}>
+                {tr('download', 'Télécharger')}
               </button>
-            )}
-          </li>
-        ))}
+              {canRemoveDocument && (
+                <button type="button" className="org-btn org-btn-danger" disabled={busy} onClick={() => removeDocument(d.id)}>
+                  {tr('remove', 'Supprimer')}
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {!canRemoveDocument && documents.length > 0 && (
         <p className="org-hint">
           {tr('documentsLockedHint', 'Les justificatifs déjà envoyés ne peuvent plus être supprimés tant que l’événement est en attente, validé ou dépublié. Vous pouvez en ajouter.')}
         </p>
       )}
-      {documents.length < MAX && (
-        <label className="org-btn">
-          {tr('addDocument', 'Ajouter un justificatif')}
-          <input id="document-file" type="file" hidden disabled={busy} accept="application/pdf,image/jpeg,image/png" onChange={addDocument} />
-        </label>
+      {documents.some((d) => d.status === 'rejected') && (
+        <p className="org-hint">
+          {tr('documentRejectedHint', 'Un justificatif a été rejeté : ajoutez un nouveau fichier du même type.')}
+        </p>
+      )}
+      {documents.length < DOCUMENT_LIMIT && (
+        <div className="org-grid evf-upload">
+          <div className="org-field">
+            <label htmlFor="document-type">{tr('documentType', 'Type de justificatif')}</label>
+            <select id="document-type" value={docType} onChange={(e) => setDocType(e.target.value)} disabled={busy}>
+              <option value="">{t('organizer.form.choose', 'Choisir…')}</option>
+              {DOCUMENT_TYPES.map((type) => <option key={type} value={type}>{typeLabel(type)}</option>)}
+            </select>
+          </div>
+          <div className="org-field">
+            {/* Le type est demandé avant le fichier : le bouton reste grisé tant qu'il n'est pas choisi */}
+            <label
+              className="org-btn"
+              aria-disabled={!docType}
+              style={docType ? undefined : { opacity: 0.5, cursor: 'not-allowed' }}
+            >
+              {tr('addDocument', 'Ajouter un justificatif')}
+              <input id="document-file" type="file" hidden disabled={busy || !docType} accept="application/pdf,image/jpeg,image/png" onChange={addDocument} />
+            </label>
+          </div>
+        </div>
       )}
     </>
   );

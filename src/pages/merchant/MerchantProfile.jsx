@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import api from '../../api';
+import PhoneInput from '../../components/PhoneInput';
 import './merchant-profile.css';
 
 // Ordre d'affichage : sert aussi à placer le curseur sur le premier champ en erreur.
@@ -9,7 +10,7 @@ const FIELDS = ['seller_type', 'tax_id', 'phone', 'whatsapp', 'city', 'descripti
 const REQUIRED = ['seller_type', 'phone', 'city'];
 const TYPES = ['individual', 'company'];
 
-const PHONE_RE = /^\+55\d{10,11}$/;
+const PHONE_RE = /^\+55[1-9]{2}\d{8,9}$/; // Brésil : +55, DDD, puis 8 ou 9 chiffres
 const MAX_DESC = 1000;
 const MAX_TAX_ID = 20;
 
@@ -52,6 +53,7 @@ function Field({ id, label, hint, error, children }) {
 export default function MerchantProfile() {
   const { t } = useTranslation();
   const k = (key, opts) => t(`profile.merchant.${key}`, opts);
+  const { refreshProfile } = useOutletContext() || {};
 
   const [state, setState] = useState('loading'); // loading | ready | error
   const [form, setForm] = useState(EMPTY);
@@ -62,7 +64,12 @@ export default function MerchantProfile() {
 
   const applyProfile = useCallback((raw) => {
     const p = raw?.data ?? raw ?? {};
-    setForm(Object.fromEntries(FIELDS.map((f) => [f, p[f] ?? ''])));
+    const next = Object.fromEntries(FIELDS.map((f) => [f, p[f] ?? '']));
+    // Un ancien numéro étranger est vidé : il faut saisir un numéro brésilien
+    ['phone', 'whatsapp'].forEach((f) => {
+      if (!next[f].startsWith('+55')) next[f] = '';
+    });
+    setForm(next);
     setMeta({
       isComplete: Boolean(p.is_complete),
       missing: Array.isArray(p.missing) ? p.missing : [],
@@ -132,6 +139,7 @@ export default function MerchantProfile() {
       // On relit le profil : l'état affiché vient toujours du serveur (is_complete, missing).
       const { data } = await api.get('/merchant/profile');
       applyProfile(data);
+      refreshProfile?.(); // débloque le menu tout de suite
       setErrors({});
       setNotice({ type: 'success', text: k('saved') });
     } catch (err) {
@@ -259,17 +267,14 @@ export default function MerchantProfile() {
               hint={k('fields.phone.hint')}
               error={errors.phone}
             >
-              <input
-                id="mp-phone"
-                type="tel"
-                inputMode="tel"
-                value={form.phone}
-                autoComplete="tel"
-                placeholder="+55 11 91234-5678"
-                aria-invalid={Boolean(errors.phone)}
-                aria-describedby={describedBy('mp-phone', true, Boolean(errors.phone))}
-                onChange={(e) => setField('phone', e.target.value)}
-              />
+              <PhoneInput
+              fixedCountry="BR"
+              id="mp-phone"
+              value={form.phone}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={describedBy('mp-phone', true, Boolean(errors.phone))}
+              onChange={(v) => setField('phone', v)}
+            />
             </Field>
 
             <Field
@@ -278,16 +283,14 @@ export default function MerchantProfile() {
               hint={k('fields.whatsapp.hint')}
               error={errors.whatsapp}
             >
-              <input
-                id="mp-whatsapp"
-                type="tel"
-                inputMode="tel"
-                value={form.whatsapp}
-                placeholder="+55 11 91234-5678"
-                aria-invalid={Boolean(errors.whatsapp)}
-                aria-describedby={describedBy('mp-whatsapp', true, Boolean(errors.whatsapp))}
-                onChange={(e) => setField('whatsapp', e.target.value)}
-              />
+              <PhoneInput
+              fixedCountry="BR"
+              id="mp-whatsapp"
+              value={form.whatsapp}
+              aria-invalid={Boolean(errors.whatsapp)}
+              aria-describedby={describedBy('mp-whatsapp', true, Boolean(errors.whatsapp))}
+              onChange={(v) => setField('whatsapp', v)}
+            />
             </Field>
           </div>
 

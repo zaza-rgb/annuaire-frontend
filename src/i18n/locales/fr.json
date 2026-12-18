@@ -54,19 +54,31 @@
     "register": "S'inscrire",
     "yourTicket": "Ton billet",
     "registerForm": {
-      "title": "Inscription à l'événement",
-      "subtitle": "Vérifie tes informations pour recevoir ton billet.",
+      "title": "Formulaire de renseignements",
+      "subtitle": "Remplis tes renseignements pour recevoir ton billet.",
       "fullName": "Nom complet",
       "email": "E-mail",
-      "phone": "Téléphone (facultatif)",
+      "phone": "Téléphone",
       "consent": "J'accepte les conditions d'utilisation et la politique de confidentialité.",
-      "consentRequired": "Tu dois accepter les conditions pour t'inscrire.",
-      "submit": "Confirmer mon inscription",
-      "submitting": "Inscription…",
-      "success": "Inscription confirmée. Garde ton code d'entrée.",
+      "consentRequired": "Tu dois accepter les conditions pour continuer.",
+      "submit": "Envoyer mes renseignements",
+      "submitting": "Envoi…",
+      "success": "Renseignements enregistrés. Garde ton code d’entrée.",
       "alreadyRegistered": "Tu es déjà inscrit à cet événement.",
       "backToEvent": "Retour à l'événement",
-      "summary": "Récapitulatif"
+      "summary": "Récapitulatif",
+      "lastName": "Nom (comme sur le passeport)",
+      "firstNames": "Prénoms (comme sur le passeport)",
+      "nationality": "Nationalité",
+      "residenceCountry": "Pays de résidence",
+      "residenceCity": "Ville de résidence",
+      "choose": "Choisir…",
+      "emailSent": "Inscription confirmée. Ton code QR a aussi été envoyé par e-mail.",
+      "ticket": "Billet",
+      "pay": "Payer",
+      "redirecting": "Redirection vers le paiement…",
+      "modalTitle": "Réserver mon billet",
+      "openingPayment": "Ouverture du paiement…"
     },
     "loading": "Chargement…",
     "backToList": "Retour aux événements",
@@ -90,7 +102,53 @@
     "reportSend": "Envoyer le signalement",
     "reportOk": "Merci, ton signalement a été envoyé.",
     "reportError": "Impossible d'envoyer le signalement.",
-    "organizedBy": "Organisé par"
+    "organizedBy": "Organisé par",
+    "format": "Format",
+    "allFormats": "Tous les formats",
+    "formatInPerson": "Présentiel",
+    "formatOnline": "En ligne",
+    "formatHybrid": "Hybride",
+    "hybridHint": "Aussi en ligne",
+    "onlineLink": "lien de l’événement",
+    "infoWebsite": "Site officiel",
+    "infoProgram": "Programme",
+    "infoAudience": "Public visé",
+    "infoConditions": "Conditions et règles d’accès",
+    "infoMinAge": "Âge minimum",
+    "infoMinAgeValue": "{{age}} ans et plus",
+    "infoDeadline": "Inscription jusqu’au",
+    "infoPractical": "Informations pratiques",
+    "infoTransport": "Transport",
+    "infoAccommodation": "Hébergement",
+    "infoCatering": "Restauration",
+    "infoAccessibility": "Accessibilité",
+    "infoRefund": "Remboursement",
+    "free": "Gratuit",
+    "paid": "Payant",
+    "fromPrice": "À partir de {{price}}",
+    "tickets": "Billets",
+    "notOnSale": "Vente fermée pour le moment",
+    "buyTicket": "Acheter un billet",
+    "paymentSoon": "Le paiement en ligne sera bientôt disponible.",
+    "registerError": "Impossible d’envoyer tes renseignements.",
+    "clear": "Effacer",
+    "viewTicket": "Voir mon billet",
+    "close": "Fermer",
+    "ownEvent": "Tu organises cet événement : tu ne peux pas t'y inscrire.",
+    "invitationSoon": "Invitation (bientôt)",
+    "venueMap": "Lieu",
+    "choose": "Choisir",
+    "noTicket": "Aucun billet en vente",
+    "payment": {
+      "error": "Le paiement n'a pas pu être vérifié.",
+      "checking": "Vérification du paiement…",
+      "retry": "Vérifier à nouveau",
+      "success": "Paiement confirmé. Garde ton code d’entrée.",
+      "emailSent": "Ton billet et ton reçu ont été envoyés par e-mail.",
+      "edit": "Modifier mes informations",
+      "formError": "Le formulaire de paiement ne peut pas s’afficher. Réessaie plus tard."
+    },
+    "reserve": "Réserver"
   },
   "home": {
     "eyebrow": "L'annuaire afro du Brésil",
@@ -127,7 +185,7 @@
     "listBusiness": "Inscrire un commerce",
     "login": "Connexion",
     "colExplore": "Explorer",
-    "colMerchants": "Commerçants",
+    "colMerchants": "Entreprises",
     "colSite": "AfroPonte",
     "about": "À propos",
     "contact": "Contact",
@@ -167,6 +225,8 @@
     "error": "Une erreur est survenue. Veuillez réessayer."
   },
   "auth": {
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "login": {
       "eyebrow": "Heureux de vous revoir",
       "title": "Retrouvez le cercle.",
@@ -207,9 +267,8 @@
       "language": "Langue préférée",
       "accountType": "Je suis",
       "typeUser": "Un particulier",
-      "typeMerchant": "Un commerçant",
+      "typeMerchant": "Une entreprise",
       "typeOrganizer": "Organisateur d’événements",
-      "organizerNote": "Les comptes organisateurs sont validés par un administrateur avant de pouvoir créer des événements.",
       "pendingEyebrow": "Compte organisateur",
       "pendingTitle": "Compte créé, en attente de validation",
       "pendingText": "Un administrateur doit valider ton compte avant que tu puisses créer des événements. Tu pourras te connecter dès que ce sera fait.",
@@ -273,12 +332,12 @@
             "individual": "Particulier",
             "association": "Association",
             "business": "Entreprise",
-            "church_or_community": "Église ou communauté"
+            "institution": "Institution"
           }
         },
         "phone": {
           "label": "Téléphone",
-          "hint": "Numéro brésilien : +55 puis 10 ou 11 chiffres. Il n'est pas vérifié par SMS."
+          "hint": "Choisissez le pays, puis saisissez le numéro."
         },
         "whatsapp": {
           "label": "WhatsApp (facultatif)",
@@ -311,7 +370,7 @@
       "saved": "Profil enregistré.",
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "phone": "Entrez +55 suivi de 10 ou 11 chiffres.",
+        "phone": "Entrez un numéro de téléphone valide.",
         "tooLong": "1 000 caractères au maximum.",
         "logoType": "Choisissez une image JPG, PNG ou WebP.",
         "logoSize": "Le logo dépasse 2 Mo.",
@@ -321,7 +380,7 @@
       }
     },
     "merchant": {
-      "title": "Profil commerçant",
+      "title": "Profil entreprise",
       "intro": "Ces informations sont demandées une seule fois. Elles sont nécessaires pour créer votre fiche.",
       "loading": "Chargement du profil…",
       "retry": "Réessayer",
@@ -355,7 +414,7 @@
         },
         "phone": {
           "label": "Téléphone",
-          "hint": "Numéro brésilien commençant par +55, avec l’indicatif régional."
+          "hint": "Numéro brésilien : DDD puis numéro."
         },
         "whatsapp": {
           "label": "WhatsApp",
@@ -378,7 +437,7 @@
       },
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "phone": "Entrez un numéro brésilien : +55, puis 10 ou 11 chiffres.",
+        "phone": "Entrez un numéro brésilien valide (DDD puis numéro).",
         "tooLong": "Ce texte est trop long.",
         "fixFields": "Corrigez les champs signalés.",
         "generic": "Le profil n’a pas pu être enregistré. Réessayez.",
@@ -393,7 +452,7 @@
   },
   "roles": {
     "user": "Particulier",
-    "merchant": "Commerçant",
+    "merchant": "Entreprise",
     "organizer": "Organisateur",
     "admin": "Administrateur"
   },
@@ -421,7 +480,7 @@
     "community": "Ce que dit la communauté",
     "noReviews": "Aucun avis pour le moment.",
     "member": "Un membre",
-    "ownerReply": "Réponse du commerçant"
+    "ownerReply": "Réponse de l’entreprise"
   },
   "days": {
     "mon": "Lundi",
@@ -570,7 +629,8 @@
       "backToSite": "Retour au site",
       "logout": "Déconnexion",
       "reviewReports": "Avis signalés",
-      "organizers": "Organisateurs"
+      "organizers": "Organisateurs",
+      "orders": "Ventes"
     },
     "actionError": "L'action a échoué. Veuillez réessayer.",
     "dashboard": {
@@ -640,7 +700,7 @@
     },
     "roles": {
       "user": "Particulier",
-      "merchant": "Commerçant",
+      "merchant": "Entreprise",
       "organizer": "Organisateur",
       "admin": "Administrateur"
     },
@@ -660,7 +720,7 @@
       "conversations": "Conversations",
       "messages": "Messages",
       "user": "Particuliers",
-      "merchant": "Commerçants",
+      "merchant": "Entreprises",
       "organizer": "Organisateurs",
       "admin": "Administrateurs"
     },
@@ -704,7 +764,19 @@
       "history": "Historique",
       "none": "Aucun",
       "viewed": "Justificatif consulté",
-      "error": "Le chargement a échoué."
+      "error": "Le chargement a échoué.",
+      "business": "Entreprise",
+      "format": "Format",
+      "verify": "Vérifier",
+      "reject": "Rejeter",
+      "resetPending": "Remettre en attente",
+      "rejectReason": "Motif du rejet (visible par l’organisateur) :",
+      "reasonRequired": "Le motif est obligatoire pour rejeter un justificatif.",
+      "actions": {
+        "document_verified": "Justificatif vérifié",
+        "document_rejected": "Justificatif rejeté",
+        "document_pending": "Justificatif remis en attente"
+      }
     },
     "organizers": {
       "verified": "Vérifié",
@@ -712,6 +784,32 @@
       "incomplete": "Profil incomplet",
       "verify": "Vérifier",
       "remove": "Retirer le badge"
+    },
+    "orders": {
+      "title": "Ventes et remboursements",
+      "count": "{{count}} commande(s)",
+      "orders": "{{count}} commande(s)",
+      "sold": "Ventes payées",
+      "refunded": "Remboursées",
+      "toRefund": "À rembourser",
+      "number": "N°",
+      "event": "Événement",
+      "ticket": "Billet",
+      "amount": "Montant",
+      "buyer": "Acheteur",
+      "date": "Date",
+      "refund": "Rembourser",
+      "confirm": "Rembourser {{amount}} à {{email}} ? Le billet sera annulé.",
+      "reasonHint": "Motif (facultatif) :",
+      "done": "Commande {{id}} remboursée.",
+      "empty": "Aucune commande.",
+      "status": {
+        "paid": "Payée",
+        "to_refund": "À rembourser",
+        "refunded": "Remboursée",
+        "pending": "En cours",
+        "expired": "Expirée"
+      }
     }
   },
   "pages": {
@@ -864,8 +962,8 @@
       "dashboard": "Tableau de bord",
       "add": "Inscrire un commerce",
       "messages": "Messagerie",
-      "menu": "Menu de l'espace commerçant",
-      "role": "Commerçant",
+      "menu": "Menu de l’espace entreprise",
+      "role": "Entreprise",
       "soon": "Bientôt",
       "backSite": "Retour au site",
       "logout": "Déconnexion",
@@ -877,7 +975,8 @@
       "settings": "Paramètres",
       "register": "Inscrire mon établissement",
       "security": "Sécurité",
-      "profile": "Profil"
+      "profile": "Profil",
+      "events": "Mes événements"
     },
     "status": {
       "all": "Toutes",
@@ -924,7 +1023,7 @@
       "geoError": "Impossible de récupérer votre position.",
       "useMyPosition": "Utiliser ma position",
       "clearPosition": "Effacer la position",
-      "alreadyHasOne": "Vous avez déjà une activité enregistrée. Un compte commerçant ne peut en avoir qu'une seule."
+      "alreadyHasOne": "Vous avez déjà une activité enregistrée. Un compte Entreprise ne peut en avoir qu’une seule."
     },
     "edit": {
       "eyebrow": "Modifier ma fiche",
@@ -1162,7 +1261,7 @@
         "short": "Créez un compte pour profiter de toutes les fonctionnalités.",
         "alt": "Formulaire de création de compte",
         "bubble": "4. Créez votre compte ou connectez-vous",
-        "tip": "Avec un compte : favoris, avis, messages aux commerçants et inscription aux événements."
+        "tip": "Avec un compte : favoris, avis, messages aux entreprises et inscription aux événements."
       }
     }
   },
@@ -1253,7 +1352,8 @@
       "resentError": "Envoi impossible pour le moment.",
       "missingSecurity": "Mettez en place votre double authentification",
       "missingProfile": "Complétez le profil de votre organisation",
-      "pending": "Votre compte est en attente de validation par un administrateur."
+      "pending": "Votre compte est en attente de validation par un administrateur.",
+      "photoDrop": "Ajouter une photo ou glisser-déposer"
     },
     "edit": {
       "title": "Modifier l’événement",
@@ -1377,7 +1477,6 @@
       "draftSaved": "Brouillon enregistré.",
       "place": "Lieu",
       "online": "En ligne",
-      "isOnline": "Événement en ligne",
       "onlineUrl": "Lien de l’événement",
       "registrationRequired": "Inscription obligatoire",
       "freeEntry": "Entrée libre",
@@ -1388,7 +1487,7 @@
       "next": "Suivant",
       "saveDraft": "Enregistrer le brouillon",
       "submit": "Envoyer à la validation",
-      "reviewHint": "Si vous changez le titre, la description, le lieu, le lien, l’inscription ou l’affiche, l’événement repassera en attente de validation.",
+      "reviewHint": "Si vous changez le titre, la description, le format, le lieu, le lien, l’inscription ou l’affiche, l’événement repassera en attente de validation.",
       "stepFiles": "Photos et documents",
       "backToReview": "L’événement est reparti en attente de validation.",
       "needDraft": "Donnez un titre puis enregistrez le brouillon pour ajouter des photos et des justificatifs.",
@@ -1401,7 +1500,7 @@
       "galleryHint": "5 photos au maximum (JPG, PNG ou WebP, 4 Mo).",
       "addPhoto": "Ajouter une photo",
       "documents": "Justificatifs",
-      "documentsHint": "Jamais publiés. 5 au maximum (PDF, JPG ou PNG, 5 Mo).",
+      "documentsHint": "Jamais publiés. 10 au maximum (PDF, JPG ou PNG, 5 Mo).",
       "addDocument": "Ajouter un justificatif",
       "download": "Télécharger",
       "remove": "Supprimer",
@@ -1415,7 +1514,50 @@
       "documentLocked": "Ce justificatif ne peut plus être supprimé : l’événement est en cours de validation ou déjà validé.",
       "documentsLockedHint": "Les justificatifs déjà envoyés ne peuvent plus être supprimés tant que l’événement est en attente, validé ou dépublié. Vous pouvez en ajouter.",
       "draftExpired": "La date de fin de ce brouillon est passée. Choisissez de nouvelles dates, puis enregistrez à nouveau.",
-      "draftExpiredHint": "La date de fin de ce brouillon est passée. Choisissez de nouvelles dates à l’étape « Date et lieu » avant d’enregistrer ou d’envoyer à la validation."
+      "draftExpiredHint": "La date de fin de ce brouillon est passée. Choisissez de nouvelles dates à l’étape « Date et lieu » avant d’enregistrer ou d’envoyer à la validation.",
+      "format": "Format",
+      "formatInPerson": "Présentiel",
+      "formatOnline": "En ligne",
+      "formatHybrid": "Hybride",
+      "documentType": "Type de justificatif",
+      "documentReason": "Motif",
+      "documentRejectedHint": "Un justificatif a été rejeté : ajoutez un nouveau fichier du même type.",
+      "venueProofRequired": "Premier événement payant : ajoutez une preuve de réservation ou d’autorisation du lieu (type « Preuve de réservation ou d’autorisation du lieu »). Elle est obligatoire pour l’envoyer en validation.",
+      "venueProofDone": "Preuve du lieu ajoutée : l’administrateur la vérifiera.",
+      "isOnline": "Événement en ligne",
+      "officialWebsite": "Site officiel",
+      "program": "Programme (activités, horaires, artistes, intervenants)",
+      "practical": "Informations pratiques (facultatif)",
+      "transportInfo": "Transport",
+      "accommodationInfo": "Hébergement",
+      "cateringInfo": "Restauration",
+      "accessibilityInfo": "Accessibilité",
+      "participation": "Participation (facultatif)",
+      "targetAudience": "Public visé",
+      "accessConditions": "Conditions et règles d’accès",
+      "minAge": "Âge minimum",
+      "registrationDeadline": "Date limite d’inscription",
+      "refundPolicy": "Conditions de remboursement",
+      "entry": "Entrée",
+      "free": "Gratuit",
+      "paid": "Payant (vente de billets)",
+      "currency": "Devise",
+      "paidHint": "Vous créerez les billets (nom, prix, quantité) à l’étape « Photos, billets et documents », une fois le brouillon enregistré.",
+      "stepFilesPaid": "Photos, billets et documents",
+      "tickets": "Billets",
+      "ticketsHint": "Au moins un billet est nécessaire pour envoyer un événement payant en validation.",
+      "ticketName": "Nom du billet",
+      "ticketPrice": "Prix",
+      "ticketDescription": "Description du billet",
+      "ticketQuantity": "Quantité (vide = illimitée)",
+      "salesStart": "Début de la vente",
+      "salesEnd": "Fin de la vente",
+      "addTicket": "Ajouter le billet",
+      "saveTicket": "Enregistrer le billet",
+      "confirmRemoveTicket": "Supprimer ce billet ?",
+      "edit": "Modifier",
+      "cancelEdit": "Annuler",
+      "country": "Pays"
     },
     "notifications": {
       "markAll": "Tout marquer comme lu",
@@ -1429,6 +1571,23 @@
         "event_unpublished": "Ton événement « {{title}} » a été dépublié.",
         "organizer_verified": "Ton organisation a reçu le badge « vérifié »."
       }
+    },
+    "documentTypes": {
+      "poster": "Affiche ou programme officiel",
+      "venue": "Preuve de réservation ou d’autorisation du lieu",
+      "identity": "Document d’identification de l’organisateur",
+      "partners": "Accords des partenaires ou intervenants",
+      "pricing": "Grille tarifaire",
+      "services": "Justificatifs des prestations ou prises en charge annoncées",
+      "other": "Autre"
+    },
+    "documentStatus": {
+      "pending": "En attente",
+      "verified": "Vérifié",
+      "rejected": "Rejeté"
+    },
+    "gate": {
+      "text": "Complète le profil de ton organisation pour accéder à ton espace."
     }
   },
   "editPage": {
@@ -1466,7 +1625,7 @@
   "twoFactor": {
     "title": "Sécurité du compte",
     "lead": "Google Authenticator demande un code qui change toutes les 30 secondes quand tu te connectes.",
-    "notAvailable": "Cette protection est réservée aux commerçants et aux organisateurs.",
+    "notAvailable": "Cette protection est réservée aux entreprises et aux organisateurs.",
     "enabledTitle": "Google Authenticator est activé",
     "disabledTitle": "Google Authenticator n'est pas activé",
     "start": "Activer Google Authenticator",

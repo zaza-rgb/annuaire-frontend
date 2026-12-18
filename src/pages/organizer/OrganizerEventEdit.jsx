@@ -7,27 +7,29 @@ import api from '../../api';
 import EventForm from './EventForm';
 import { unwrap } from './eventData';
 import { parseLocal } from './useOrganizerEvents';
+import { useHostSpace } from './hostSpace';
 
 export default function OrganizerEventEdit() {
   const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
+  const { eventsPath } = useHostSpace();
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    api.get(`/organizer/events/${id}`)
+    api.get(`${eventsPath}/${id}`)
       .then(({ data }) => { if (!cancelled) setEvent(unwrap(data)); })
       .catch(() => {})
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [id]);
+  }, [id, eventsPath]);
 
   if (loading) return <p className="org-sub">{t('organizer.edit.loading', 'Chargement…')}</p>;
 
   const back = (
-    <Link className="org-btn" to="/organizer/events">{t('organizer.edit.back', 'Retour à mes événements')}</Link>
+    <Link className="org-btn" to={eventsPath}>{t('organizer.edit.back', 'Retour à mes événements')}</Link>
   );
 
   if (!event) {
@@ -62,7 +64,7 @@ export default function OrganizerEventEdit() {
       <p className="org-sub">{event.title}</p>
       {event.status === 'approved' && (
         <p className="org-hint">
-          {t('organizer.eventForm.reviewHint', 'Si vous changez le titre, la description, le lieu, le lien, l’inscription ou l’affiche, l’événement repassera en attente de validation.')}
+          {t('organizer.eventForm.reviewHint', 'Si vous changez le titre, la description, le format, le lieu, le lien, l’inscription ou l’affiche, l’événement repassera en attente de validation.')}
         </p>
       )}
       {event.status === 'rejected' && (
@@ -73,10 +75,10 @@ export default function OrganizerEventEdit() {
       <EventForm
         key={event.id}
         event={event}
-        onDone={(result) => navigate('/organizer/events', {
+        onDone={(result) => navigate(eventsPath, {
           state: result === 'submitted' ? { created: true } : { updated: true },
         })}
-        onCancel={() => navigate('/organizer/events')}
+        onCancel={() => navigate(eventsPath)}
       />
     </>
   );

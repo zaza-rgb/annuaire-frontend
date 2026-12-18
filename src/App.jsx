@@ -9,7 +9,6 @@ import Home from './pages/Home.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
-import TwoFactorSetup from './pages/TwoFactorSetup.jsx';
 import ProfileEdit from './pages/ProfileEdit.jsx';
 import Profile from './pages/Profile.jsx';
 import Explore from './pages/Explore.jsx';
@@ -24,10 +23,12 @@ import AdminQueue from './pages/admin/AdminQueue.jsx';
 import AdminUsers from './pages/admin/AdminUsers.jsx';
 import AdminOrganizers from './pages/admin/AdminOrganizers.jsx';
 import AdminCatalog from './pages/admin/AdminCatalog.jsx';
+import AdminOrders from './pages/admin/AdminOrders.jsx';
 import InfoPage from './pages/InfoPage.jsx';
 import Events from './pages/Events.jsx';
 import EventDetail from './pages/EventDetail.jsx';
 import EventRegisterForm from './pages/EventRegisterForm.jsx';
+import PaymentReturn from './pages/PaymentReturn.jsx';
 import MerchantLayout from './pages/merchant/MerchantLayout.jsx';
 import MerchantDashboard from './pages/merchant/MerchantDashboard.jsx';
 import MerchantForm from './pages/merchant/MerchantForm.jsx';
@@ -90,7 +91,8 @@ export default function App() {
           <Route path="/messages/:id" element={<PrivateRoute><Messages /></PrivateRoute>} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/:id" element={<EventDetail />} />
-          <Route path="/events/:id/register" element={<PrivateRoute><EventRegisterForm /></PrivateRoute>} />
+          <Route path="/events/:id/register" element={<EventRegisterForm />} />
+          <Route path="/payment/success" element={<PaymentReturn />} />
 
           {/* Guide d'utilisation (public) */}
           <Route path="/guide" element={<Guide />} />
@@ -106,7 +108,11 @@ export default function App() {
             <Route path="stats" element={<MerchantStats />} />
             <Route path="notifications" element={<MerchantNotifications />} />
             <Route path="business" element={<MerchantBusiness />} />
-            <Route path="security" element={<TwoFactorSetup />} />
+            {/* Événements du compte Entreprise (lot H) : mêmes pages que l'espace organisateur, API /merchant/events */}
+            <Route path="events" element={<OrganizerEvents />} />
+            <Route path="events/new" element={<OrganizerEventNew />} />
+            <Route path="events/:id/edit" element={<OrganizerEventEdit />} />
+            <Route path="events/:id/registrations" element={<OrganizerRegistrations />} />
           </Route>
 
           {/* Espace organisateur */}
@@ -120,7 +126,6 @@ export default function App() {
             <Route path="participants" element={<OrganizerParticipants />} />
             <Route path="notifications" element={<OrganizerNotifications />} />
             <Route path="profile" element={<OrganizerProfile />} />
-            <Route path="security" element={<TwoFactorSetup />} />
           </Route>
 
           {/* Espace administrateur */}
@@ -135,6 +140,7 @@ export default function App() {
             <Route path="organizers" element={<AdminOrganizers />} />
             <Route path="claims" element={<AdminQueue key="claims" kind="claims" />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="orders" element={<AdminOrders />} />
             <Route path="categories" element={<AdminCatalog kind="categories" key="categories" />} />
             <Route path="countries" element={<AdminCatalog kind="countries" key="countries" />} />
             <Route path="languages" element={<AdminCatalog kind="languages" key="languages" />} />

@@ -14,3 +14,30 @@
 .org-badge.st-draft { background: #eceae4; color: #4a4a45; }
 .evf .org-checks { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; }
 .evf .org-check { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; }
+
+/* Affiche */
+.evf-card .evf-drop.has-img { display: block; height: auto; min-height: 0; padding: 0; overflow: hidden; border-radius: 14px; }
+.evf-card .evf-drop.has-img img { display: block; position: static; width: 100%; height: 260px; object-fit: cover; margin: 0; box-shadow: none; }
+.evf-card .evf-drop ~ .org-btn-danger { display: inline-block; width: auto; align-self: flex-start; justify-self: start; margin-top: 10px; }
+
+/* Galerie en vignettes */
+.evf-card .evf-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 24px; }
+.evf-card .evf-gallery figure { position: relative; height: 120px; border-radius: 12px; overflow: hidden; }
+.evf-card .evf-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.evf-card .evf-gallery figure button { position: absolute; right: 8px; bottom: 8px; width: auto; padding: 5px 10px; font-size: .8rem; background: #fff; }
+.evf-card .evf-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 120px; border: 2px dashed #c9d3c6; border-radius: 12px; text-align: center; font-weight: 600; cursor: pointer; }
+.evf-card .evf-add span { font-size: 1.8rem; line-height: 1; }
+.evf-card .evf-add:hover { background: #f4f6f2; }
+
+/* Justificatifs */
+.evf-card .evf-documents { display: grid; gap: 10px; margin: 12px 0; }
+.evf-card .evf-documents li { padding: 12px 14px; border: 1px solid #e8e4dc; border-radius: 12px; }
+.evf-card .evf-upload { align-items: end; padding: 16px; border-radius: 12px; background: #f7f8f5; }
+.evf-card .evf-upload label.org-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; border: 2px dashed #9fb39a; border-radius: 12px; font-size: .95rem; font-weight: 600; color: inherit; cursor: pointer; }
+
+/* Pays avec saisie */
+.evf-country { position: relative; }
+.evf-country input { width: 100%; box-sizing: border-box; }
+.evf-country ul { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; max-height: 240px; overflow: auto; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #d8d2c8; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.14); }
+.evf-country li { padding: 9px 12px; border-radius: 8px; cursor: pointer; }
+.evf-country li:hover, .evf-country li[aria-selected="true"] { background: #e8f1e6; }

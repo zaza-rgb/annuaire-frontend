@@ -2,13 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import api from '../../api';
+import PhoneInput from '../../components/PhoneInput';
 import './organizer-profile.css';
 
 const FIELDS = ['organization_name', 'organizer_type', 'phone', 'whatsapp', 'city', 'description'];
 const REQUIRED = ['organization_name', 'organizer_type', 'phone', 'city', 'description'];
-const TYPES = ['individual', 'association', 'business', 'church_or_community'];
+// Socle v4 : « institution » remplace « church_or_community » (les anciens profils ont été convertis par migration)
+const TYPES = ['individual', 'association', 'business', 'institution'];
 
-const PHONE_RE = /^\+55\d{10,11}$/;
+const PHONE_RE = /^\+[1-9]\d{6,14}$/; // tous les pays (format international)
 const MAX_DESC = 1000;
 const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 const LOGO_MIME = ['image/jpeg', 'image/png', 'image/webp'];
@@ -66,7 +68,10 @@ export default function OrganizerProfile() {
 
   const applyProfile = useCallback((raw) => {
     const p = raw?.data ?? raw ?? {};
-    setForm(Object.fromEntries(FIELDS.map((f) => [f, p[f] ?? ''])));
+    const values = Object.fromEntries(FIELDS.map((f) => [f, p[f] ?? '']));
+    // Profil pas encore migré : l'ancien type est montré comme « institution »
+    if (values.organizer_type === 'church_or_community') values.organizer_type = 'institution';
+    setForm(values);
     setMeta({
       isComplete: Boolean(p.is_complete),
       missing: Array.isArray(p.missing) ? p.missing : [],
@@ -320,16 +325,12 @@ export default function OrganizerProfile() {
             hint={k('fields.phone.hint')}
             error={errors.phone}
           >
-            <input
+            <PhoneInput
               id="op-phone"
-              type="tel"
-              inputMode="tel"
               value={form.phone}
-              autoComplete="tel"
-              placeholder="+55 11 91234-5678"
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={describedBy('op-phone', true, Boolean(errors.phone))}
-              onChange={(e) => setField('phone', e.target.value)}
+              onChange={(v) => setField('phone', v)}
             />
           </Field>
 
@@ -339,15 +340,12 @@ export default function OrganizerProfile() {
             hint={k('fields.whatsapp.hint')}
             error={errors.whatsapp}
           >
-            <input
+            <PhoneInput
               id="op-whatsapp"
-              type="tel"
-              inputMode="tel"
               value={form.whatsapp}
-              placeholder="+55 11 91234-5678"
               aria-invalid={Boolean(errors.whatsapp)}
               aria-describedby={describedBy('op-whatsapp', true, Boolean(errors.whatsapp))}
-              onChange={(e) => setField('whatsapp', e.target.value)}
+              onChange={(v) => setField('whatsapp', v)}
             />
           </Field>
         </div>

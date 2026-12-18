@@ -2,6 +2,7 @@
 // Écrire à tous les inscrits d'un événement (ligne 69).
 // POST /api/v1/events/{id}/broadcast : 5 envois par minute et 20 par heure (429 + Retry-After).
 // Réponse attendue : sent_count et skipped_blocked_count.
+import { confirmDialog } from '../../components/dialog';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
@@ -39,7 +40,7 @@ export default function BroadcastPanel({ eventId, registeredCount = 0 }) {
       return;
     }
 
-    const ok = window.confirm(
+    const ok = await confirmDialog(
       t('organizer.broadcast.confirm', 'Envoyer ce message à {{n}} inscrits ?', { n: registeredCount })
     );
     if (!ok) return;

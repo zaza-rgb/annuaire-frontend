@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, BadgeCheck, CalendarDays, Flag, Globe, Image as ImageIcon, Languages, LayoutDashboard, LogOut, ShieldAlert, Star, Store, Tags, Users } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, CalendarDays, Flag, Globe, Image as ImageIcon, Languages, LayoutDashboard, LogOut, Receipt, ShieldAlert, Star, Store, Tags, Users } from 'lucide-react';
 
 
 const ITEMS = [
@@ -15,6 +15,7 @@ const ITEMS = [
   { to: '/admin/claims', icon: BadgeCheck, key: 'claims' },
   { to: '/admin/organizers', icon: BadgeCheck, key: 'organizers' },
   { to: '/admin/users', icon: Users, key: 'users' },
+  { to: '/admin/orders', icon: Receipt, key: 'orders' },
   { to: '/admin/categories', icon: Tags, key: 'categories' },
   { to: '/admin/countries', icon: Globe, key: 'countries' },
   { to: '/admin/languages', icon: Languages, key: 'languages' },

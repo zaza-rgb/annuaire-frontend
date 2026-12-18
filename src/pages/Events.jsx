@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { priceLabel } from './eventPrice';
+import { countryName } from '../components/countryName';
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, LocateFixed, MapPin, Search, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
@@ -7,10 +9,15 @@ import { apiMessage, dateBadge, eventPhotoUrl, timeOnly, toneClass } from '../ev
 import useDebounce from '../hooks/useDebounce.js';
 import CityCombobox from '../components/CityCombobox.jsx';
 import '../events.css';
+import './event-cards.css';
 
-const EMPTY = { search: '', city: '', event_category_id: '', language_id: '', date: '' };
+const EMPTY = { search: '', city: '', event_category_id: '', language_id: '', date: '', format: '' };
+
+// Socle v4 : présentiel, en ligne ou hybride (ancien événement sans format : déduit de is_online)
+const formatOf = (ev) => ev.format ?? (ev.is_online ? 'online' : 'in_person');
 
 export default function Events() {
+  const isAdmin = JSON.parse(localStorage.getItem('user') || 'null')?.role === 'admin';
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage || 'fr';
 
@@ -55,6 +62,7 @@ export default function Events() {
     if (filters.city) params.city = filters.city;
     if (filters.event_category_id) params.event_category_id = filters.event_category_id;
     if (filters.language_id) params.language_id = filters.language_id;
+    if (filters.format) params.format = filters.format;
     if (filters.date) {
       params.date_from = filters.date;
       params.date_to = filters.date;
@@ -202,6 +210,17 @@ export default function Events() {
             ))}
           </select>
 
+          <select
+            aria-label={t('events.format', 'Format')}
+            value={draft.format}
+            onChange={(e) => setField('format', e.target.value)}
+          >
+            <option value="">{t('events.allFormats', 'Tous les formats')}</option>
+            <option value="in_person">{t('events.formatInPerson', 'Présentiel')}</option>
+            <option value="online">{t('events.formatOnline', 'En ligne')}</option>
+            <option value="hybrid">{t('events.formatHybrid', 'Hybride')}</option>
+          </select>
+
           <input
             className="ev-date"
             type="date"
@@ -280,6 +299,9 @@ export default function Events() {
                   style={photo ? { backgroundImage: `url(${photo})` } : undefined}
                   aria-label={ev.title}
                 >
+                  <span className={`ev-chip ${ev.is_free === false ? 'is-paid' : ''}`}>
+                    {ev.is_free === false ? t('events.paid', 'Payant') : t('events.free', 'Gratuit')}
+                  </span>
                   {badge && (
                     <div className="ev-badge">
                       <small>{badge.weekday}</small>
@@ -294,7 +316,10 @@ export default function Events() {
                   </h3>
                   <p className="ev-meta">
                     <MapPin size={15} />
-                    <span>{ev.city}</span>
+                    <span>
+                      {formatOf(ev) === 'online' ? t('events.formatOnline', 'En ligne') : [ev.city, countryName(ev.country_code, i18n.language)].filter(Boolean).join(', ')}
+                      {formatOf(ev) === 'hybrid' ? ` · ${t('events.formatHybrid', 'Hybride')}` : ''}
+                    </span>
                   </p>
                   <p className="ev-meta">
                     <Clock size={15} />
@@ -302,6 +327,9 @@ export default function Events() {
                       {timeOnly(ev.starts_at)}
                       {ev.distance_km != null ? ` · ${Number(ev.distance_km).toFixed(1)} km` : ''}
                     </span>
+                  </p>
+                  <p className="ev-meta" style={{ fontWeight: 600 }}>
+                    {priceLabel(ev, t, i18n.language)}
                   </p>
                   <div className="ev-card-foot">
                     {registered != null ? (
@@ -315,9 +343,37 @@ export default function Events() {
                           : t('events.placesLeft', { n: ev.places_left, defaultValue: '{{n}} place(s) restante(s)' })}
                       </span>
                     )}
-                    <Link className="ev-btn ev-btn-orange ev-btn-sm" to={`/events/${ev.id}`}>
-                      {full ? t('events.see', 'Voir') : t('events.register', "S'inscrire")}
-                    </Link>
+                  </div>
+                  <div className="ev-card-actions">
+                    {isAdmin || ev.is_own || ev.registration_required === false ? (
+                      <Link className="ev-btn ev-btn-orange ev-btn-sm" to={`/events/${ev.id}`}>
+                        {t('events.see', 'Voir')}
+                      </Link>
+                    ) : (
+                      <>
+                        {full ? (
+                          <span className="ev-btn ev-btn-sm is-off">{t('events.full', 'Complet')}</span>
+                        ) : (
+                          <Link
+                            className="ev-btn ev-btn-orange ev-btn-sm"
+                            to={ev.is_free === false ? `/events/${ev.id}` : `/events/${ev.id}/register`}
+                          >
+                            {ev.is_free === false
+                              ? t('events.buyTicket', 'Acheter un billet')
+                              : t('events.register', "S'inscrire")}
+                          </Link>
+                        )}
+                        {ev.registration_required !== false ? (
+                          <Link className="ev-btn ev-btn-sm" to={`/events/${ev.id}?invitation=1`}>
+                            {t('invitation.title', 'Demander une invitation')}
+                          </Link>
+                        ) : (
+                          <button type="button" className="ev-btn ev-btn-sm is-off" disabled>
+                          {t('events.invitationSoon', 'Invitation (bientôt)')}
+                        </button>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
               </article>

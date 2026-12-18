@@ -1,15 +1,18 @@
 // src/pages/organizer/EventRow.jsx
+import { confirmDanger } from '../../components/dialog';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import { STATUS_KEYS, parseLocal, timeOf } from './useOrganizerEvents';
+import { useHostSpace } from './hostSpace';
 
 export default function EventRow({ event, onChanged }) {
   const { t, i18n } = useTranslation();
   const [status, setStatus] = useState(event.status);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const { eventsPath } = useHostSpace();
 
   useEffect(() => { setStatus(event.status); }, [event.status]);
 
@@ -26,7 +29,7 @@ export default function EventRow({ event, onChanged }) {
 
   // PATCH /api/v1/organizer/events/{id}/cancel (ligne 65)
   const cancelEvent = async () => {
-    const ok = window.confirm(
+    const ok = await confirmDanger(
       t(
         'organizer.actions.cancelConfirm',
         'Annuler « {{title}} » ? Cette action est définitive. Les inscrits ne sont pas prévenus automatiquement.',
@@ -37,7 +40,7 @@ export default function EventRow({ event, onChanged }) {
     setBusy(true);
     setError('');
     try {
-      await api.patch(`/organizer/events/${event.id}/cancel`);
+      await api.patch(`${eventsPath}/${event.id}/cancel`);
       setStatus('cancelled');
       if (onChanged) onChanged();
     } catch (e) {
@@ -69,7 +72,7 @@ export default function EventRow({ event, onChanged }) {
         {(status === 'approved' || status === 'cancelled') && (
           <Link
             className="org-btn"
-            to={`/organizer/events/${event.id}/registrations`}
+            to={`${eventsPath}/${event.id}/registrations`}
             state={{ title: event.title }}
           >
             {t('organizer.registrations.open', 'Inscrits')}
@@ -83,7 +86,7 @@ export default function EventRow({ event, onChanged }) {
         )}
         {canChange && (
           <>
-            <Link className="org-btn" to={`/organizer/events/${event.id}/edit`} state={{ event }}>
+            <Link className="org-btn" to={`${eventsPath}/${event.id}/edit`} state={{ event }}>
               {t('organizer.actions.edit', 'Modifier')}
             </Link>
             <button type="button" className="org-btn org-btn-danger" onClick={cancelEvent} disabled={busy}>

@@ -54,19 +54,31 @@
     "register": "Inscrever-se",
     "yourTicket": "Seu ingresso",
     "registerForm": {
-      "title": "Inscrição no evento",
-      "subtitle": "Confira seus dados para receber seu ingresso.",
+      "title": "Formulário de informações",
+      "subtitle": "Preencha seus dados para receber seu ingresso.",
       "fullName": "Nome completo",
       "email": "E-mail",
-      "phone": "Telefone (opcional)",
+      "phone": "Telefone",
       "consent": "Aceito os termos de uso e a política de privacidade.",
-      "consentRequired": "Você precisa aceitar os termos para se inscrever.",
-      "submit": "Confirmar minha inscrição",
-      "submitting": "Inscrevendo…",
-      "success": "Inscrição confirmada. Guarde seu código de entrada.",
+      "consentRequired": "Você precisa aceitar os termos para continuar.",
+      "submit": "Enviar meus dados",
+      "submitting": "Enviando…",
+      "success": "Dados registrados. Guarde seu código de entrada.",
       "alreadyRegistered": "Você já está inscrito neste evento.",
       "backToEvent": "Voltar ao evento",
-      "summary": "Resumo"
+      "summary": "Resumo",
+      "lastName": "Sobrenome (como no passaporte)",
+      "firstNames": "Nomes (como no passaporte)",
+      "nationality": "Nacionalidade",
+      "residenceCountry": "País de residência",
+      "residenceCity": "Cidade de residência",
+      "choose": "Escolher…",
+      "emailSent": "Inscrição confirmada. Seu código QR também foi enviado por e-mail.",
+      "ticket": "Ingresso",
+      "pay": "Pagar",
+      "redirecting": "Redirecionando para o pagamento…",
+      "modalTitle": "Reservar meu ingresso",
+      "openingPayment": "Abrindo o pagamento…"
     },
     "loading": "Carregando…",
     "backToList": "Voltar aos eventos",
@@ -90,7 +102,53 @@
     "reportSend": "Enviar denúncia",
     "reportOk": "Obrigado, sua denúncia foi enviada.",
     "reportError": "Não foi possível enviar a denúncia.",
-    "organizedBy": "Organizado por"
+    "organizedBy": "Organizado por",
+    "format": "Formato",
+    "allFormats": "Todos os formatos",
+    "formatInPerson": "Presencial",
+    "formatOnline": "On-line",
+    "formatHybrid": "Híbrido",
+    "hybridHint": "Também on-line",
+    "onlineLink": "link do evento",
+    "infoWebsite": "Site oficial",
+    "infoProgram": "Programação",
+    "infoAudience": "Público-alvo",
+    "infoConditions": "Condições e regras de acesso",
+    "infoMinAge": "Idade mínima",
+    "infoMinAgeValue": "{{age}} anos ou mais",
+    "infoDeadline": "Inscrição até",
+    "infoPractical": "Informações práticas",
+    "infoTransport": "Transporte",
+    "infoAccommodation": "Hospedagem",
+    "infoCatering": "Alimentação",
+    "infoAccessibility": "Acessibilidade",
+    "infoRefund": "Reembolso",
+    "free": "Gratuito",
+    "paid": "Pago",
+    "fromPrice": "A partir de {{price}}",
+    "tickets": "Ingressos",
+    "notOnSale": "Venda encerrada por enquanto",
+    "buyTicket": "Comprar ingresso",
+    "paymentSoon": "O pagamento on-line estará disponível em breve.",
+    "registerError": "Não foi possível enviar seus dados.",
+    "clear": "Limpar",
+    "viewTicket": "Ver meu ingresso",
+    "close": "Fechar",
+    "ownEvent": "Você organiza este evento, por isso não pode se inscrever.",
+    "invitationSoon": "Convite (em breve)",
+    "venueMap": "Local",
+    "choose": "Escolher",
+    "noTicket": "Nenhum ingresso à venda",
+    "payment": {
+      "error": "Não foi possível verificar o pagamento.",
+      "checking": "Verificando o pagamento…",
+      "retry": "Verificar novamente",
+      "success": "Pagamento confirmado. Guarde seu código de entrada.",
+      "emailSent": "Seu ingresso e o recibo foram enviados por e-mail.",
+      "edit": "Alterar meus dados",
+      "formError": "Não foi possível exibir o formulário de pagamento. Tente mais tarde."
+    },
+    "reserve": "Reservar"
   },
   "home": {
     "eyebrow": "O guia afro do Brasil",
@@ -127,7 +185,7 @@
     "listBusiness": "Cadastrar um comércio",
     "login": "Entrar",
     "colExplore": "Explorar",
-    "colMerchants": "Comerciantes",
+    "colMerchants": "Empresas",
     "colSite": "AfroPonte",
     "about": "Sobre",
     "contact": "Contato",
@@ -167,6 +225,8 @@
     "error": "Ocorreu um erro. Tente novamente."
   },
   "auth": {
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
     "login": {
       "eyebrow": "Que bom ver você de novo",
       "title": "Reencontre o círculo.",
@@ -207,9 +267,8 @@
       "language": "Idioma preferido",
       "accountType": "Eu sou",
       "typeUser": "Uma pessoa física",
-      "typeMerchant": "Um comerciante",
+      "typeMerchant": "Uma empresa",
       "typeOrganizer": "Organizador de eventos",
-      "organizerNote": "As contas de organizador são validadas por um administrador antes de poderem criar eventos.",
       "pendingEyebrow": "Conta de organizador",
       "pendingTitle": "Conta criada, aguardando validação",
       "pendingText": "Um administrador precisa validar sua conta antes que você possa criar eventos. Você poderá entrar assim que isso for feito.",
@@ -273,12 +332,12 @@
             "individual": "Pessoa física",
             "association": "Associação",
             "business": "Empresa",
-            "church_or_community": "Igreja ou comunidade"
+            "institution": "Instituição"
           }
         },
         "phone": {
           "label": "Telefone",
-          "hint": "Número brasileiro: +55 seguido de 10 ou 11 dígitos. Não é verificado por SMS."
+          "hint": "Escolha o país e digite o número."
         },
         "whatsapp": {
           "label": "WhatsApp (opcional)",
@@ -311,7 +370,7 @@
       "saved": "Perfil salvo.",
       "errors": {
         "required": "Este campo é obrigatório.",
-        "phone": "Digite +55 seguido de 10 ou 11 dígitos.",
+        "phone": "Digite um número de telefone válido.",
         "tooLong": "No máximo 1.000 caracteres.",
         "logoType": "Escolha uma imagem JPG, PNG ou WebP.",
         "logoSize": "O logo ultrapassa 2 MB.",
@@ -321,7 +380,7 @@
       }
     },
     "merchant": {
-      "title": "Perfil do comerciante",
+      "title": "Perfil da empresa",
       "intro": "Pedimos essas informações uma única vez. Elas são necessárias para criar a sua ficha.",
       "loading": "Carregando o perfil…",
       "retry": "Tentar de novo",
@@ -355,7 +414,7 @@
         },
         "phone": {
           "label": "Telefone",
-          "hint": "Número brasileiro começando com +55, com o DDD."
+          "hint": "Número brasileiro: DDD e número."
         },
         "whatsapp": {
           "label": "WhatsApp",
@@ -378,7 +437,7 @@
       },
       "errors": {
         "required": "Este campo é obrigatório.",
-        "phone": "Informe um número brasileiro: +55 e depois 10 ou 11 dígitos.",
+        "phone": "Digite um número brasileiro válido (DDD e número).",
         "tooLong": "Este texto é longo demais.",
         "fixFields": "Corrija os campos indicados.",
         "generic": "Não foi possível salvar o perfil. Tente de novo.",
@@ -393,7 +452,7 @@
   },
   "roles": {
     "user": "Pessoa física",
-    "merchant": "Comerciante",
+    "merchant": "Empresa",
     "organizer": "Organizador",
     "admin": "Administrador"
   },
@@ -421,7 +480,7 @@
     "community": "O que a comunidade diz",
     "noReviews": "Nenhuma avaliação por enquanto.",
     "member": "Um membro",
-    "ownerReply": "Resposta do comerciante"
+    "ownerReply": "Resposta da empresa"
   },
   "days": {
     "mon": "Segunda-feira",
@@ -570,7 +629,8 @@
       "backToSite": "Voltar ao site",
       "logout": "Sair",
       "reviewReports": "Avaliações denunciadas",
-      "organizers": "Organizadores"
+      "organizers": "Organizadores",
+      "orders": "Vendas"
     },
     "actionError": "A ação falhou. Tente novamente.",
     "dashboard": {
@@ -640,7 +700,7 @@
     },
     "roles": {
       "user": "Pessoa física",
-      "merchant": "Comerciante",
+      "merchant": "Empresa",
       "organizer": "Organizador",
       "admin": "Administrador"
     },
@@ -660,7 +720,7 @@
       "conversations": "Conversas",
       "messages": "Mensagens",
       "user": "Pessoas físicas",
-      "merchant": "Comerciantes",
+      "merchant": "Empresas",
       "organizer": "Organizadores",
       "admin": "Administradores"
     },
@@ -704,7 +764,19 @@
       "history": "Histórico",
       "none": "Nenhum",
       "viewed": "Comprovante consultado",
-      "error": "Falha ao carregar."
+      "error": "Falha ao carregar.",
+      "business": "Empresa",
+      "format": "Formato",
+      "verify": "Verificar",
+      "reject": "Rejeitar",
+      "resetPending": "Voltar para pendente",
+      "rejectReason": "Motivo da rejeição (visível para o organizador):",
+      "reasonRequired": "O motivo é obrigatório para rejeitar um comprovante.",
+      "actions": {
+        "document_verified": "Comprovante verificado",
+        "document_rejected": "Comprovante rejeitado",
+        "document_pending": "Comprovante voltou para pendente"
+      }
     },
     "organizers": {
       "verified": "Verificado",
@@ -712,6 +784,32 @@
       "incomplete": "Perfil incompleto",
       "verify": "Verificar",
       "remove": "Remover o selo"
+    },
+    "orders": {
+      "title": "Vendas e reembolsos",
+      "count": "{{count}} pedido(s)",
+      "orders": "{{count}} pedido(s)",
+      "sold": "Vendas pagas",
+      "refunded": "Reembolsadas",
+      "toRefund": "A reembolsar",
+      "number": "N.º",
+      "event": "Evento",
+      "ticket": "Ingresso",
+      "amount": "Valor",
+      "buyer": "Comprador",
+      "date": "Data",
+      "refund": "Reembolsar",
+      "confirm": "Reembolsar {{amount}} a {{email}}? O ingresso será cancelado.",
+      "reasonHint": "Motivo (opcional):",
+      "done": "Pedido {{id}} reembolsado.",
+      "empty": "Nenhum pedido.",
+      "status": {
+        "paid": "Paga",
+        "to_refund": "A reembolsar",
+        "refunded": "Reembolsada",
+        "pending": "Em andamento",
+        "expired": "Expirada"
+      }
     }
   },
   "pages": {
@@ -864,8 +962,8 @@
       "dashboard": "Painel",
       "add": "Cadastrar um comércio",
       "messages": "Mensagens",
-      "menu": "Menu da área do comerciante",
-      "role": "Comerciante",
+      "menu": "Menu da área da empresa",
+      "role": "Empresa",
       "soon": "Em breve",
       "backSite": "Voltar ao site",
       "logout": "Sair",
@@ -877,7 +975,8 @@
       "settings": "Configurações",
       "register": "Cadastrar meu estabelecimento",
       "security": "Segurança",
-      "profile": "Perfil"
+      "profile": "Perfil",
+      "events": "Meus eventos"
     },
     "status": {
       "all": "Todas",
@@ -924,7 +1023,7 @@
       "geoError": "Não foi possível obter sua posição.",
       "useMyPosition": "Usar minha posição",
       "clearPosition": "Limpar a posição",
-      "alreadyHasOne": "Você já tem uma atividade cadastrada. Uma conta de comerciante só pode ter uma."
+      "alreadyHasOne": "Você já tem uma atividade cadastrada. Uma conta Empresa só pode ter uma."
     },
     "edit": {
       "eyebrow": "Editar minha ficha",
@@ -1162,7 +1261,7 @@
         "short": "Crie uma conta para aproveitar todos os recursos.",
         "alt": "Formulário de criação de conta",
         "bubble": "4. Crie sua conta ou entre",
-        "tip": "Com uma conta: favoritos, avaliações, mensagens aos comerciantes e inscrição em eventos."
+        "tip": "Com uma conta: favoritos, avaliações, mensagens às empresas e inscrição em eventos."
       }
     }
   },
@@ -1259,7 +1358,8 @@
       "resentError": "Não foi possível enviar agora.",
       "missingSecurity": "Configure a sua verificação em duas etapas",
       "missingProfile": "Complete o perfil da sua organização",
-      "pending": "Sua conta está aguardando a aprovação de um administrador."
+      "pending": "Sua conta está aguardando a aprovação de um administrador.",
+      "photoDrop": "Adicione uma foto ou arraste e solte"
     },
     "edit": {
       "title": "Editar evento",
@@ -1377,7 +1477,6 @@
       "draftSaved": "Rascunho salvo.",
       "place": "Local",
       "online": "On-line",
-      "isOnline": "Evento on-line",
       "onlineUrl": "Link do evento",
       "registrationRequired": "Inscrição obrigatória",
       "freeEntry": "Entrada livre",
@@ -1388,7 +1487,7 @@
       "next": "Próximo",
       "saveDraft": "Salvar rascunho",
       "submit": "Enviar para aprovação",
-      "reviewHint": "Se você alterar o título, a descrição, o local, o link, a inscrição ou o cartaz, o evento voltará a aguardar aprovação.",
+      "reviewHint": "Se você alterar o título, a descrição, o formato, o local, o link, a inscrição ou o cartaz, o evento voltará a aguardar aprovação.",
       "stepFiles": "Fotos e documentos",
       "backToReview": "O evento voltou a aguardar aprovação.",
       "needDraft": "Adicione um título e salve o rascunho para enviar fotos e documentos.",
@@ -1401,7 +1500,7 @@
       "galleryHint": "Até 5 fotos (JPG, PNG ou WebP, 4 MB).",
       "addPhoto": "Adicionar foto",
       "documents": "Comprovantes",
-      "documentsHint": "Nunca publicados. Até 5 (PDF, JPG ou PNG, 5 MB).",
+      "documentsHint": "Nunca publicados. Até 10 (PDF, JPG ou PNG, 5 MB).",
       "addDocument": "Adicionar comprovante",
       "download": "Baixar",
       "remove": "Excluir",
@@ -1415,7 +1514,50 @@
       "documentLocked": "Este comprovante não pode mais ser excluído: o evento está em análise ou já foi aprovado.",
       "documentsLockedHint": "Os comprovantes já enviados não podem ser excluídos enquanto o evento estiver em análise, aprovado ou despublicado. Você ainda pode adicionar novos.",
       "draftExpired": "A data de término deste rascunho já passou. Escolha novas datas e salve novamente.",
-      "draftExpiredHint": "A data de término deste rascunho já passou. Escolha novas datas na etapa “Data e local” antes de salvar ou enviar para aprovação."
+      "draftExpiredHint": "A data de término deste rascunho já passou. Escolha novas datas na etapa “Data e local” antes de salvar ou enviar para aprovação.",
+      "format": "Formato",
+      "formatInPerson": "Presencial",
+      "formatOnline": "On-line",
+      "formatHybrid": "Híbrido",
+      "documentType": "Tipo de comprovante",
+      "documentReason": "Motivo",
+      "documentRejectedHint": "Um comprovante foi rejeitado: adicione um novo arquivo do mesmo tipo.",
+      "venueProofRequired": "Primeiro evento pago: adicione um comprovante de reserva ou autorização do local (tipo “Comprovante de reserva ou autorização do local”). Ele é obrigatório para enviar o evento para análise.",
+      "venueProofDone": "Comprovante do local adicionado: um administrador irá verificá-lo.",
+      "isOnline": "Evento on-line",
+      "officialWebsite": "Site oficial",
+      "program": "Programação (atividades, horários, artistas, palestrantes)",
+      "practical": "Informações práticas (opcional)",
+      "transportInfo": "Transporte",
+      "accommodationInfo": "Hospedagem",
+      "cateringInfo": "Alimentação",
+      "accessibilityInfo": "Acessibilidade",
+      "participation": "Participação (opcional)",
+      "targetAudience": "Público-alvo",
+      "accessConditions": "Condições e regras de acesso",
+      "minAge": "Idade mínima",
+      "registrationDeadline": "Prazo de inscrição",
+      "refundPolicy": "Condições de reembolso",
+      "entry": "Entrada",
+      "free": "Gratuita",
+      "paid": "Paga (venda de ingressos)",
+      "currency": "Moeda",
+      "paidHint": "Você criará os ingressos (nome, preço, quantidade) na etapa “Fotos, ingressos e documentos”, depois de salvar o rascunho.",
+      "stepFilesPaid": "Fotos, ingressos e documentos",
+      "tickets": "Ingressos",
+      "ticketsHint": "É preciso pelo menos um ingresso para enviar um evento pago para aprovação.",
+      "ticketName": "Nome do ingresso",
+      "ticketPrice": "Preço",
+      "ticketDescription": "Descrição do ingresso",
+      "ticketQuantity": "Quantidade (vazio = ilimitada)",
+      "salesStart": "Início da venda",
+      "salesEnd": "Fim da venda",
+      "addTicket": "Adicionar ingresso",
+      "saveTicket": "Salvar ingresso",
+      "confirmRemoveTicket": "Excluir este ingresso?",
+      "edit": "Editar",
+      "cancelEdit": "Cancelar",
+      "country": "País"
     },
     "notifications": {
       "markAll": "Marcar todas como lidas",
@@ -1429,6 +1571,23 @@
         "event_unpublished": "Seu evento “{{title}}” foi despublicado.",
         "organizer_verified": "Sua organização recebeu o selo de verificada."
       }
+    },
+    "documentTypes": {
+      "poster": "Cartaz ou programação oficial",
+      "venue": "Comprovante de reserva ou autorização do local",
+      "identity": "Documento de identificação do organizador",
+      "partners": "Acordos com parceiros ou palestrantes",
+      "pricing": "Tabela de preços",
+      "services": "Comprovantes dos serviços ou custeios anunciados",
+      "other": "Outro"
+    },
+    "documentStatus": {
+      "pending": "Pendente",
+      "verified": "Verificado",
+      "rejected": "Rejeitado"
+    },
+    "gate": {
+      "text": "Complete o perfil da sua organização para acessar o seu espaço."
     }
   },
   "editPage": {

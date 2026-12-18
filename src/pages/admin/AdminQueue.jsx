@@ -1,3 +1,4 @@
+import { promptDialog } from '../../components/dialog';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
@@ -51,7 +52,10 @@ const EVENT_ACTIONS = {
     { status: 'complement_requested', label: 'askComplement', cls: 'btn-outline' },
     { status: 'rejected', label: 'reject', cls: 'btn-outline' },
   ],
-  approved: [{ status: 'unpublished', label: 'unpublish', cls: 'btn-outline' }],
+  approved: [
+    { status: 'unpublished', label: 'unpublish', cls: 'btn-outline' },
+    { status: 'unpublished', refund: true, label: 'unpublishRefund', cls: 'btn-outline' },
+  ],
   unpublished: [{ status: 'approved', label: 'republish', cls: 'btn-green' }],
 };
 const NEEDS_REASON = ['rejected', 'complement_requested', 'unpublished'];
@@ -71,6 +75,7 @@ const ACTION_LABELS = {
   restore: 'Rétablir',
   hideReview: "Masquer l'avis",
   dismissReport: 'Rejeter le signalement',
+  unpublishRefund: 'Dépublier et rembourser',
 };
 const REASON_LABELS = {
   insult: 'Insultes ou propos injurieux',
@@ -227,19 +232,32 @@ export default function AdminQueue({ kind }) {
 
   useEffect(() => { load(); }, [load]);
 
-  async function act(item, next) {
+  async function act(item, next, refund = false) {
     let reason;
     if (kind === 'events' && NEEDS_REASON.includes(next)) {
-      const answer = window.prompt(t('admin.queue.reasonPrompt'));
+      const answer = await promptDialog(refund
+        ? {
+            title: t('admin.queue.unpublishRefundTitle', 'Dépublier et rembourser'),
+            message: t('admin.queue.unpublishRefundMessage', 'Les billets déjà payés de cet événement passeront à « À rembourser » dans « Ventes ». Tu les rembourseras ensuite un par un.'),
+            label: t('admin.queue.reasonPrompt'),
+            confirmLabel: t('admin.queue.unpublishRefund', 'Dépublier et rembourser'),
+            required: true,
+            requiredMessage: t('admin.queue.reasonRequired'),
+            danger: true,
+          }
+        : {
+            message: t('admin.queue.reasonPrompt'),
+            required: true,
+            requiredMessage: t('admin.queue.reasonRequired'),
+          });
       if (answer === null) return;
-      reason = answer.trim();
-      if (!reason) { setError(t('admin.queue.reasonRequired')); return; }
+      reason = answer;
     }
     setBusyId(item.id);
     setError('');
     try {
       // Corps de la requête : { status } par défaut, { action } pour les avis signalés
-      await api.patch(cfg.patch(item.id), cfg.body ? cfg.body(next) : { status: next, ...(reason && { reason }) });
+      await api.patch(cfg.patch(item.id), cfg.body ? cfg.body(next) : { status: next, ...(reason && { reason }), ...(refund && { refund_orders: true }) });
       await load(true);
     } catch (e) {
       setError(e.response?.data?.message || t('admin.actionError'));
@@ -333,7 +351,7 @@ export default function AdminQueue({ kind }) {
                   {actions.length > 0 && (
                     <div className="queue-actions">
                       {actions.map((a) => (
-                        <button key={a.status} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status)}>
+                        <button key={`${a.status}${a.refund ? '-refund' : ''}`} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status, a.refund)}>
                           {actionText(a.label)}
                         </button>
                       ))}
@@ -368,7 +386,7 @@ export default function AdminQueue({ kind }) {
               {actions.length > 0 && (
                 <div className="queue-actions">
                   {actions.map((a) => (
-                    <button key={a.status} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status)}>
+                    <button key={`${a.status}${a.refund ? '-refund' : ''}`} type="button" className={`btn ${a.cls}`} disabled={busyId === item.id} onClick={() => act(item, a.status, a.refund)}>
                       {actionText(a.label)}
                     </button>
                   ))}

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowUp,
   AtSign,
+  CircleHelp,
   Compass,
   House,
   Info,
-  LogIn,
   Mail,
   MapPin,
   MessageCircle,
@@ -104,6 +104,9 @@ export default function Footer() {
           <Link to="/businesses">
             <Compass size={15} /> {t('nav.explore')}
           </Link>
+          <Link to="/guide">
+            <CircleHelp size={15} /> {t('nav.guide')}
+          </Link>
           {UNIVERS_LINKS.map(({ icon: Icon, key, q }) => (
             <Link key={key} to={`/businesses?q=${encodeURIComponent(q)}`}>
               <Icon size={15} /> {t(`univers.${key}.title`)}
@@ -116,9 +119,6 @@ export default function Footer() {
           <h4>{t('footer.colMerchants')}</h4>
           <Link to="/register">
             <Store size={15} /> {t('footer.listBusiness')}
-          </Link>
-          <Link to="/login">
-            <LogIn size={15} /> {t('footer.login')}
           </Link>
         </nav>
 

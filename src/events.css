@@ -364,3 +364,31 @@
 }
 .ev-combo-list button:hover { background: #f3e9df; }
 .ev-combo-list button.is-selected { background: #f3e9df; font-weight: 600; }
+/* Animations de la page Événements */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ev-up { from { opacity: 0; transform: translateY(28px); } }
+
+  /* Ouverture : le titre, puis le texte, le bouton et la recherche */
+  .ev-hero-inner > * { animation: ev-up .8s cubic-bezier(.22,1,.36,1) backwards; }
+  .ev-hero-inner > :nth-child(2) { animation-delay: .12s; }
+  .ev-hero-inner > :nth-child(n+3) { animation-delay: .24s; }
+  .ev-search { animation: ev-up .8s cubic-bezier(.22,1,.36,1) .35s backwards; }
+
+  /* Cartes en cascade */
+  .ev-grid > * { animation: ev-up .7s cubic-bezier(.22,1,.36,1) backwards; transition: transform .25s, box-shadow .25s; }
+  .ev-grid > :nth-child(4n+2) { animation-delay: .1s; }
+  .ev-grid > :nth-child(4n+3) { animation-delay: .2s; }
+  .ev-grid > :nth-child(4n+4) { animation-delay: .3s; }
+
+  /* Au défilement (Chrome et Edge) */
+  @supports (animation-timeline: view()) {
+    .ev-grid > * { animation: ev-up linear both; animation-timeline: view(); animation-range: entry 0% entry 260px; }
+  }
+
+  /* Survol : la carte se soulève (translate reste libre pendant l'apparition) */
+  .ev-grid > :hover { translate: 0 -6px; box-shadow: 0 16px 30px rgba(75,38,60,.16); }
+  .ev-grid > * { transition: translate .25s, box-shadow .25s; }
+  .ev-card-img { transition: filter .3s; }
+  .ev-card:hover .ev-card-img { filter: brightness(1.1) saturate(1.15); }
+  .ev-wrap .ev-btn:hover:not(:disabled) { translate: 0 -2px; }
+}

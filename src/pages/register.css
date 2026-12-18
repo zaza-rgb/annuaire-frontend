@@ -1,0 +1,34 @@
+.rf .rf-form { padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.rf .rf-form > .ev-alert, .rf .rf-wide { grid-column: 1 / -1; }
+.rf .ev-field label { text-transform: none; letter-spacing: 0; font-size: .86rem; font-weight: 600; color: #4b263c; }
+.rf .ev-field > input, .rf .ev-field > select { height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #e3ddd0; background: #fbfaf6; }
+.rf .ev-field > input:focus, .rf .ev-field > select:focus { border-color: #4b263c; background: #fff; outline: 3px solid #4b263c26; }
+.rf .rf-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; }
+.rf .rf-consent input { margin-top: 3px; accent-color: #4b263c; }
+.rf .rf-form .ev-btn { grid-column: 1 / -1; height: 52px; border-radius: 12px; }
+@media (max-width: 640px) { .rf .rf-form { grid-template-columns: 1fr; padding: 20px; } }
+
+/* Billets cliquables sur la fiche */
+.ev .ev-tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ev .ev-ticket { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
+.ev .ev-ticket:hover:not(:disabled) { border-color: var(--orange); }
+.ev .ev-ticket:focus-visible { outline: 3px solid #e8782a66; outline-offset: 2px; }
+.ev .ev-ticket:disabled { cursor: default; }
+.ev .ev-ticket-name, .ev .ev-ticket-price { display: flex; flex-direction: column; gap: 3px; }
+.ev .ev-ticket-name { min-width: 0; }
+.ev .ev-ticket-price { align-items: flex-end; flex-shrink: 0; }
+.ev .ev-ticket-price small { color: var(--orange-700); font-weight: 700; }
+
+/* Fenêtre du formulaire */
+.ev.rf-modal { width: min(640px, calc(100% - 24px)); max-height: 90vh; margin: auto; padding: 0; border: 0; border-radius: 18px; background: #fff; overflow-y: auto; min-height: 0; }
+.rf-modal::backdrop { background: rgba(30, 14, 25, .65); }
+.rf-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 28px 0; }
+.rf-modal-head h2 { margin: 0; font-size: 1.3rem; }
+.rf-modal-head p { margin: 4px 0 0; color: var(--muted); }
+.rf-modal-x { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--plum); cursor: pointer; }
+.rf.rf-modal .rf-form { border: 0; box-shadow: none; margin: 0; padding: 20px 28px 28px; }
+.rf-modal-state { padding: 20px 28px 28px; margin: 0; }
+@media (max-width: 640px) { .rf-modal-head { padding: 18px 20px 0; } .rf.rf-modal .rf-form { padding: 16px 20px 22px; } }
+.rf-pay-back { border: 0; background: none; padding: 0; margin-bottom: 12px; cursor: pointer; font: inherit; }
+.rf.rf-modal .rf-pay { padding: 20px 28px 28px; }
+@media (max-width: 640px) { .rf.rf-modal .rf-pay { padding: 16px 12px 22px; } }

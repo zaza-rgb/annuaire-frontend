@@ -1,3 +1,4 @@
+import { confirmDanger } from '../../components/dialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
@@ -55,7 +56,7 @@ export default function AdminUsers() {
   async function setUserStatus(u, next) {
     if (next === 'suspended') {
       const text = u.status === 'pending' ? t('admin.users.confirmReject') : t('admin.users.confirmSuspend');
-      if (!window.confirm(text)) return;
+      if (!(await confirmDanger(text))) return;
     }
     setBusyId(u.id);
     setError('');

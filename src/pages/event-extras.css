@@ -1,0 +1,46 @@
+.ex-slides { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.ex-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.ex-slides img.on { opacity: 1; }
+.ev-banner .ev-badge { z-index: 2; }
+.ex-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+.ex-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 4px rgba(0,0,0,.5); cursor: pointer; }
+.ex-dots button[aria-current="true"] { background: #fff; transform: scale(1.3); }
+.ex-related { max-width: 1320px; margin: 0 auto; padding: 0 16px 40px; }
+.ex-related h2 { margin: 28px 0 14px; color: #1b1b1b; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.ex-grid a { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; overflow: hidden; border: 1px solid #e8e4dc; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; }
+.ex-grid img, .ex-noimg { width: 100%; height: 140px; object-fit: cover; background: #e8f1e6; }
+.ex-grid strong, .ex-grid small { padding: 0 12px; }
+.ex-grid strong { margin-top: 6px; }
+.ex-grid small { opacity: .7; }
+
+/* Animations de la page détail */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ex-up { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Arrivée en cascade : visuel et panneaux à gauche, puis la colonne de droite */
+  .ev-detail > :first-child > *, .ev-detail > :last-child > * { animation: ex-up .7s cubic-bezier(.22,1,.36,1) backwards; }
+  .ev-detail > * > :nth-child(2) { animation-delay: .08s; }
+  .ev-detail > * > :nth-child(3) { animation-delay: .16s; }
+  .ev-detail > * > :nth-child(4) { animation-delay: .24s; }
+  .ev-detail > * > :nth-child(5) { animation-delay: .32s; }
+  .ev-detail > * > :nth-child(n+6) { animation-delay: .4s; }
+  .ex-related section { animation: ex-up .7s cubic-bezier(.22,1,.36,1) backwards; }
+
+  /* Au défilement (Chrome et Edge) */
+  @supports (animation-timeline: view()) {
+    .ev-detail > :first-child > :nth-child(n+3), .ex-related section {
+      animation: ex-up linear both; animation-timeline: view(); animation-range: entry 0% entry 220px;
+    }
+  }
+
+  /* Zoom lent sur la photo affichée */
+  .ex-slides img { transition: opacity 1s, transform 6s ease-out; }
+  .ex-slides img.on { transform: scale(1.07); }
+
+  /* Survol */
+  .ex-grid a { transition: transform .25s, box-shadow .25s; }
+  .ex-grid a:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(31,60,40,.16); }
+  .ev-detail .ev-btn { transition: transform .2s, box-shadow .2s, filter .2s; }
+  .ev-detail .ev-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.14); }
+}

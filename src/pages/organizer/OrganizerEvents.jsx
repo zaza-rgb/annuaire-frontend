@@ -1,5 +1,6 @@
 // src/pages/organizer/OrganizerEvents.jsx
 // Liste des événements de l'organisateur : GET /api/v1/organizer/events (ligne 66)
+import { confirmDanger } from '../../components/dialog';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +8,7 @@ import { Clock, MapPin, Users } from 'lucide-react';
 import api from '../../api';
 import { STATUS_KEYS } from './useOrganizerEvents';
 import './event-form-steps.css';
+import { formatOf, useHostSpace } from './hostSpace';
 
 const STATUSES = ['draft', 'pending', 'approved', 'complement_requested', 'unpublished', 'rejected', 'cancelled'];
 
@@ -31,6 +33,7 @@ export default function OrganizerEvents() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { state } = useLocation();
+  const { eventsPath } = useHostSpace();
 
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState('');
@@ -45,7 +48,7 @@ export default function OrganizerEvents() {
     try {
       const params = { page, per_page: 10 };
       if (status) params.status = status;
-      const { data } = await api.get('/organizer/events', { params });
+      const { data } = await api.get(eventsPath, { params });
       setEvents(Array.isArray(data) ? data : data.data ?? []);
       setLastPage(data.last_page ?? data.meta?.last_page ?? 1);
     } catch (e) {
@@ -58,12 +61,12 @@ export default function OrganizerEvents() {
     } finally {
       setLoading(false);
     }
-  }, [page, status, t]);
+  }, [page, status, t, eventsPath]);
 
   useEffect(() => { load(); }, [load]);
 
   const cancel = async (ev) => {
-    const ok = window.confirm(
+    const ok = await confirmDanger(
       t('organizer.actions.cancelConfirm', 'Annuler « {{title}} » ? Cette action est définitive.', {
         title: ev.title,
         interpolation: { escapeValue: false },
@@ -71,7 +74,7 @@ export default function OrganizerEvents() {
     );
     if (!ok) return;
     try {
-      await api.patch(`/organizer/events/${ev.id}/cancel`);
+      await api.patch(`${eventsPath}/${ev.id}/cancel`);
       setEvents((list) => list.map((x) => (x.id === ev.id ? { ...x, status: 'cancelled' } : x)));
     } catch (e) {
       setError(
@@ -84,7 +87,7 @@ export default function OrganizerEvents() {
 
   // Seul un brouillon se supprime ; un événement soumis s'annule
   const remove = async (ev) => {
-    const ok = window.confirm(
+    const ok = await confirmDanger(
       t('organizer.eventForm.deleteConfirm', 'Supprimer le brouillon « {{title}} » ? Cette action est définitive.', {
         title: ev.title,
         interpolation: { escapeValue: false },
@@ -92,7 +95,7 @@ export default function OrganizerEvents() {
     );
     if (!ok) return;
     try {
-      await api.delete(`/organizer/events/${ev.id}`);
+      await api.delete(`${eventsPath}/${ev.id}`);
       if (events.length === 1 && page > 1) setPage((n) => n - 1);
       else await load();
     } catch (e) {
@@ -111,7 +114,7 @@ export default function OrganizerEvents() {
           <h1 className="org-title">{t('organizer.nav.events', 'Mes événements')}</h1>
           <p className="org-sub">{t('organizer.list.subtitle', 'Suivez vos événements, leurs inscrits et leur statut.')}</p>
         </div>
-        <Link className="org-btn org-btn-primary" to="/organizer/events/new">
+        <Link className="org-btn org-btn-primary" to={`${eventsPath}/new`}>
           + {t('organizer.nav.create', 'Créer un événement')}
         </Link>
       </div>
@@ -181,7 +184,7 @@ export default function OrganizerEvents() {
 
                 <div className="evt-meta">
                   <span><Clock size={15} /> {timeOf(ev.starts_at) || '—'}</span>
-                  <span><MapPin size={15} /> {ev.is_online ? t('organizer.eventForm.online', 'En ligne') : ev.city || '—'}</span>
+                  <span><MapPin size={15} /> {formatOf(ev) === 'online' ? t('organizer.eventForm.formatOnline', 'En ligne') : ev.city || '—'}{formatOf(ev) === 'hybrid' && ` · ${t('organizer.eventForm.formatHybrid', 'Hybride')}`}</span>
                   {!isDraft && (
                     <span>
                       <Users size={15} />{' '}
@@ -212,7 +215,7 @@ export default function OrganizerEvents() {
                   <button
                     type="button"
                     className="org-btn"
-                    onClick={() => navigate(`/organizer/events/${ev.id}/registrations`, { state: { title: ev.title } })}
+                    onClick={() => navigate(`${eventsPath}/${ev.id}/registrations`, { state: { title: ev.title } })}
                   >
                     {t('organizer.actions.registrations', 'Inscrits')}
                   </button>
@@ -224,7 +227,7 @@ export default function OrganizerEvents() {
                   <button
                     type="button"
                     className="org-btn"
-                    onClick={() => navigate(`/organizer/events/${ev.id}/edit`, { state: { event: ev } })}
+                    onClick={() => navigate(`${eventsPath}/${ev.id}/edit`, { state: { event: ev } })}
                   >
                     {isDraft
                       ? t('organizer.eventForm.continueDraft', 'Continuer')

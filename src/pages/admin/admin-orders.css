@@ -1,0 +1,8 @@
+/* Ventes et remboursements (espace admin) */
+.ord-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.ord-card { padding: 16px 18px; }
+.ord-card h2 { margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #6b6b6b); }
+.ord-card p { margin: 0; font-size: 1.35rem; font-weight: 800; }
+.ord-card small { display: block; margin-top: 2px; color: var(--muted, #6b6b6b); }
+.ord-buyer small { display: block; color: var(--muted, #6b6b6b); }
+.ord-reason { display: block; color: var(--muted, #6b6b6b); font-size: .85rem; }

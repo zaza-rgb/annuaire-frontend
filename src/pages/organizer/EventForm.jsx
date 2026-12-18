@@ -4,6 +4,7 @@
 //  - refusé : enregistrer ou renvoyer à la validation ;
 //  - en attente ou validé : « Enregistrer les modifications ».
 // `event` : l'événement à modifier (null pour une création). `onDone(résultat)` : 'submitted' ou 'updated'.
+import { confirmDialog } from '../../components/dialog';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -12,7 +13,12 @@ import api from '../../api';
 import { storageUrl } from '../../utils';
 import { toRequestBody } from './eventBody';
 import EventFiles from './EventFiles';
+import EventTickets from './EventTickets';
+import PhoneInput from '../../components/PhoneInput';
+import { DIAL_CODES } from '../../components/dialCodes';
+import { countryName } from '../../components/countryName';
 import { parseLocal } from './useOrganizerEvents';
+import { FORMATS, needsUrl, needsVenue, useHostSpace } from './hostSpace';
 import {
   REVIEW_FIELDS, STEP_OF, toForm, toPayload, withoutEmpty, changedFields, unwrap,
 } from './eventData';
@@ -26,8 +32,10 @@ const LAST = 4;
 const asList = (d) => (Array.isArray(d) ? d : d?.data ?? []);
 
 export default function EventForm({ event = null, onDone, onCancel }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const tr = (key, fallback) => t(`organizer.eventForm.${key}`, fallback);
+  // Espace Organisateur ou Entreprise : même formulaire, préfixe différent (lot H)
+  const { prefix, eventsPath } = useHostSpace();
 
   const [saved, setSaved] = useState(event); // dernier état connu côté API
   const [form, setForm] = useState(() => toForm(event));
@@ -44,6 +52,7 @@ export default function EventForm({ event = null, onDone, onCancel }) {
   const [listsError, setListsError] = useState(false);
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState('');
+  const [tickets, setTickets] = useState(null); // billets montrés à l'aperçu (null : pas encore chargés)
 
   const status = saved?.status ?? 'draft';
   const isDraft = status === 'draft';
@@ -66,6 +75,17 @@ export default function EventForm({ event = null, onDone, onCancel }) {
   }, []);
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  // Aperçu d'un événement payant : relire les billets enregistrés
+  useEffect(() => {
+    if (step !== LAST || form.is_free || !saved?.id) return undefined;
+    let cancelled = false;
+    setTickets(null);
+    api.get(`${eventsPath}/${saved.id}/tickets`)
+      .then(({ data }) => { if (!cancelled) setTickets(asList(data)); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [step, form.is_free, saved?.id, eventsPath]);
 
   const set = (name, value) => { setForm((f) => ({ ...f, [name]: value })); setNotice(''); };
   const change = (e) => set(e.target.name, e.target.value);
@@ -114,6 +134,12 @@ export default function EventForm({ event = null, onDone, onCancel }) {
       setMissing(Array.isArray(data.missing) ? data.missing : []);
     } else if (code === 403 && data?.code === 'account_pending') {
       setMessage(t('organizer.form.pending', 'Votre compte est en attente de validation par un administrateur.'));
+    } else if (code === 422 && data?.code === 'venue_document_required') {
+      // Message traduit ici : le back répond en français seulement
+      const msg = tr('venueMissing', 'Pour votre premier événement payant, ajoutez une preuve du lieu (réservation ou autorisation) dans les justificatifs.');
+      setErrors({ venue_document: [msg] });
+      setStep(STEP_OF.venue_document);
+      setMessage(msg);
     } else if (code === 422 && data?.errors) {
       setErrors(data.errors);
       const steps = Object.keys(data.errors).map((k) => STEP_OF[k.split('.')[0]]).filter((n) => n !== undefined);
@@ -143,21 +169,21 @@ export default function EventForm({ event = null, onDone, onCancel }) {
       const changes = changedFields(body, saved);
       if (Object.keys(changes).length === 0 && !photo) return saved;
       const needsReview = photo || REVIEW_FIELDS.some((k) => k in changes);
-      if (status === 'approved' && needsReview && !window.confirm(t(
+      if (status === 'approved' && needsReview && !(await confirmDialog(t(
         'organizer.edit.reviewConfirm',
         'Ce changement remet l’événement en attente de validation : il ne sera plus visible du public avant d’être revalidé. Continuer ?'
-      ))) return null;
+      )))) return null;
       // Laravel ne lit pas un fichier envoyé en PUT : POST + _method=PUT
       const { data } = photo
-        ? await api.post(`/organizer/events/${id}`, toRequestBody({ ...changes, _method: 'PUT' }, photo))
-        : await api.put(`/organizer/events/${id}`, changes);
+        ? await api.post(`${eventsPath}/${id}`, toRequestBody({ ...changes, _method: 'PUT' }, photo))
+        : await api.put(`${eventsPath}/${id}`, changes);
       known = { ...saved, ...unwrap(data) };
     }
 
     setSaved(known); // gardé tout de suite : un second clic ne doit pas créer un doublon
     removePhoto();
     try {
-      const { data } = await api.get(`/organizer/events/${id}`);
+      const { data } = await api.get(`${eventsPath}/${id}`);
       known = unwrap(data);
       setSaved(known);
     } catch { /* l'enregistrement a réussi : on garde la réponse précédente */ }
@@ -198,7 +224,7 @@ export default function EventForm({ event = null, onDone, onCancel }) {
     if (!result) return;
     // Un événement refusé puis modifié repart déjà « en attente »
     if (result.status === 'draft' || result.status === 'rejected') {
-      await api.post(`/organizer/events/${result.id}/submit`);
+      await api.post(`${eventsPath}/${result.id}/submit`);
     }
     onDone('submitted');
   });
@@ -208,7 +234,8 @@ export default function EventForm({ event = null, onDone, onCancel }) {
   const goTo = (target) => {
     if (busy) return;
     setStep(target);
-    if (target === 3 && !saved?.id && form.title.trim()) {
+    // Le brouillon est aussi enregistré si « gratuit / payant » a changé : les billets en dépendent
+    if (target === 3 && form.title.trim() && (!saved?.id || (saved.is_free ?? true) !== form.is_free)) {
       run(async () => {
         await persist();
         setNotice(tr('draftSaved', 'Brouillon enregistré.'));
@@ -242,11 +269,27 @@ export default function EventForm({ event = null, onDone, onCancel }) {
     </div>
   );
 
+  const area = (name, label, max = 1000, rows = 3) => (
+    <div className="org-field">
+      <label htmlFor={name}>{label}</label>
+      <textarea id={name} name={name} rows={rows} maxLength={max} value={form[name]} onChange={change} />
+      {err(name)}
+    </div>
+  );
+
   const check = (name, label) => (
     <label className="org-check">
       <input type="checkbox" checked={form[name]} onChange={(e) => set(name, e.target.checked)} />
       {label}
     </label>
+  );
+
+  const phoneField = (name, label) => (
+    <div className="org-field">
+      <label htmlFor={name}>{label}</label>
+      <PhoneInput id={name} defaultCountry={form.country_code} value={form[name]} onChange={(v) => set(name, v)} />
+      {err(name)}
+    </div>
   );
 
   const current = saved?.photo_url ?? saved?.photo_path ?? saved?.photo;
@@ -256,9 +299,15 @@ export default function EventForm({ event = null, onDone, onCancel }) {
     tr('stepAbout', 'Présentation'),
     tr('stepWhen', 'Date et lieu'),
     tr('stepRegistration', 'Inscription'),
-    tr('stepFiles', 'Photos et documents'),
+    form.is_free ? tr('stepFiles', 'Photos et documents') : tr('stepFilesPaid', 'Photos, billets et documents'),
     tr('stepPreview', 'Aperçu'),
   ];
+
+  const formatLabel = (f) => ({
+    in_person: tr('formatInPerson', 'Présentiel'),
+    online: tr('formatOnline', 'En ligne'),
+    hybrid: tr('formatHybrid', 'Hybride'),
+  }[f] ?? f);
 
   const category = categories.find((c) => String(c.id) === String(form.event_category_id))?.name;
   const summary = [
@@ -269,10 +318,11 @@ export default function EventForm({ event = null, onDone, onCancel }) {
       languages.filter((l) => form.language_ids.includes(l.id)).map((l) => l.name).join(', ')],
     [t('organizer.form.startsAt', 'Début'), form.starts_at.replace('T', ' ')],
     [t('organizer.form.endsAt', 'Fin'), form.ends_at.replace('T', ' ')],
-    [tr('place', 'Lieu'), form.is_online
-      ? `${tr('online', 'En ligne')} ${form.online_url}`
-      : [form.address, form.city].filter(Boolean).join(', ')],
-    [tr('stepRegistration', 'Inscription'), !form.registration_required
+    [tr('format', 'Format'), formatLabel(form.format)],
+    [tr('place', 'Lieu'), needsVenue(form.format) ? [form.address, form.city, countryName(form.country_code, i18n.language)].filter(Boolean).join(', ') : ''],
+    [tr('onlineUrl', 'Lien de l’événement'), needsUrl(form.format) ? form.online_url : ''],
+    [tr('entry', 'Entrée'), form.is_free ? tr('free', 'Gratuit') : `${tr('paid', 'Payant (vente de billets)')} · ${form.currency}`],
+    [tr('stepRegistration', 'Inscription'), form.is_free && !form.registration_required
       ? tr('freeEntry', 'Entrée libre')
       : form.unlimited_capacity
         ? tr('unlimited', 'Places illimitées')
@@ -281,6 +331,26 @@ export default function EventForm({ event = null, onDone, onCancel }) {
       [form.contact_email, form.contact_phone, form.contact_whatsapp && `WhatsApp ${form.contact_whatsapp}`]
         .filter(Boolean).join(' · ')],
   ];
+
+  // Ligne « Billets » juste après « Entrée », seulement pour un événement payant
+  if (!form.is_free) {
+    const price = (n) => {
+      try { return new Intl.NumberFormat(i18n.language, { style: 'currency', currency: form.currency }).format(n); } catch { return `${n} ${form.currency}`; }
+    };
+    let value = tr('noTicketYet', 'Aucun billet : ajoutez-en un à l’étape « Photos, billets et documents ».');
+    if (saved?.id && tickets === null) value = t('organizer.edit.loading', 'Chargement…');
+    else if (tickets?.length) {
+      value = tickets.map((tk) => (
+        <div key={tk.id}>
+          <strong>{tk.name}</strong> · {price(tk.price)}
+          {tk.quantity != null ? ` · ${tk.quantity} ${tr('places', 'places')}` : ''}
+          {tk.description && <><br /><small>{tk.description}</small></>}
+        </div>
+      ));
+    }
+    const at = summary.findIndex(([label]) => label === tr('entry', 'Entrée'));
+    summary.splice(at + 1, 0, [tr('tickets', 'Billets'), value]);
+  }
 
   return (
     <form className="evf" onSubmit={(e) => e.preventDefault()} noValidate>
@@ -313,10 +383,10 @@ export default function EventForm({ event = null, onDone, onCancel }) {
               </li>
             )}
             {missing.includes('second_factor') && (
-              <li><Link to="/organizer/security">{t('organizer.form.missingSecurity', 'Mettez en place votre double authentification')}</Link></li>
+              <li><Link to={`${prefix}/security`}>{t('organizer.form.missingSecurity', 'Mettez en place votre double authentification')}</Link></li>
             )}
             {missing.includes('profile') && (
-              <li><Link to="/organizer/profile">{t('organizer.form.missingProfile', 'Complétez le profil de votre organisation')}</Link></li>
+              <li><Link to={`${prefix}/profile`}>{t('organizer.form.missingProfile', 'Complétez le profil de votre organisation')}</Link></li>
             )}
           </ul>
         </div>
@@ -343,6 +413,8 @@ export default function EventForm({ event = null, onDone, onCancel }) {
               <textarea id="description" name="description" rows={5} maxLength={5000} value={form.description} onChange={change} />
               {err('description')}
             </div>
+            {field('official_website', tr('officialWebsite', 'Site officiel'), { type: 'url', placeholder: 'https://', maxLength: 500 })}
+            {area('program', tr('program', 'Programme (activités, horaires, artistes, intervenants)'), 5000, 5)}
             <div className="org-field">
               <label htmlFor="event_category_id">{t('organizer.form.category', 'Catégorie')} *</label>
               <select id="event_category_id" name="event_category_id" value={form.event_category_id} onChange={change}>
@@ -372,11 +444,27 @@ export default function EventForm({ event = null, onDone, onCancel }) {
               {field('starts_at', `${t('organizer.form.startsAt', 'Début')} *`, { type: 'datetime-local' })}
               {field('ends_at', `${t('organizer.form.endsAt', 'Fin')} *`, { type: 'datetime-local' })}
             </div>
-            {check('is_online', tr('isOnline', 'Événement en ligne'))}
-            {form.is_online ? (
-              field('online_url', tr('onlineUrl', 'Lien de l’événement'), { type: 'url', placeholder: 'https://' })
-            ) : (
+            <fieldset className="org-field">
+              <legend>{tr('format', 'Format')} *</legend>
+              <div className="org-checks">
+                {FORMATS.map((f) => (
+                  <label key={f} className="org-check">
+                    <input type="radio" name="format" value={f} checked={form.format === f} onChange={() => set('format', f)} />
+                    {formatLabel(f)}
+                  </label>
+                ))}
+              </div>
+              {err('format')}
+            </fieldset>
+            {needsUrl(form.format) &&
+              field('online_url', `${tr('onlineUrl', 'Lien de l’événement')} *`, { type: 'url', placeholder: 'https://' })}
+            {needsVenue(form.format) && (
               <>
+                <div className="org-field">
+                  <label htmlFor="country_code">{tr('country', 'Pays')} *</label>
+                  <p id="country_code"><strong>{countryName(form.country_code, i18n.language)}</strong></p>
+                  {err('country_code')}
+                </div>
                 {field('city', `${t('organizer.form.city', 'Ville')} *`, { list: 'org-cities', maxLength: 100 })}
                 <datalist id="org-cities">{cities.map((c) => <option key={c} value={c} />)}</datalist>
                 {field('address', `${t('organizer.form.address', 'Adresse')} *`, { maxLength: 255 })}
@@ -390,14 +478,42 @@ export default function EventForm({ event = null, onDone, onCancel }) {
                 </button>
               </>
             )}
+            <h3>{tr('practical', 'Informations pratiques (facultatif)')}</h3>
+            {area('transport_info', tr('transportInfo', 'Transport'))}
+            {area('accommodation_info', tr('accommodationInfo', 'Hébergement'))}
+            {area('catering_info', tr('cateringInfo', 'Restauration'))}
+            {area('accessibility_info', tr('accessibilityInfo', 'Accessibilité'))}
           </>
         )}
 
         {step === 2 && (
           <>
-            {check('registration_required', tr('registrationRequired', 'Inscription obligatoire'))}
+            <fieldset className="org-field">
+              <legend>{tr('entry', 'Entrée')} *</legend>
+              <div className="org-checks">
+                <label className="org-check">
+                  <input type="radio" name="is_free" checked={form.is_free} onChange={() => set('is_free', true)} />
+                  {tr('free', 'Gratuit')}
+                </label>
+                <label className="org-check">
+                  <input type="radio" name="is_free" checked={!form.is_free} onChange={() => { set('is_free', false); set('registration_required', true); }} />
+                  {tr('paid', 'Payant (vente de billets)')}
+                </label>
+              </div>
+              {err('is_free')}
+            </fieldset>
+            {!form.is_free && (
+              <>
+                <div className="org-field">
+                  <label htmlFor="currency">{tr('currency', 'Devise')}</label>
+                  <p id="currency"><strong>{form.currency === 'BRL' ? 'BRL (R$)' : form.currency}</strong></p>
+                </div>
+                <p className="org-hint">{tr('paidHint', 'Vous créerez les billets (nom, prix, quantité) à l’étape « Photos, billets et documents », une fois le brouillon enregistré.')}</p>
+              </>
+            )}
+            {form.is_free && check('registration_required', tr('registrationRequired', 'Inscription obligatoire'))}
             {err('registration_required')}
-            {form.registration_required ? (
+            {(!form.is_free || form.registration_required) ? (
               <>
                 {check('unlimited_capacity', tr('unlimited', 'Places illimitées'))}
                 {!form.unlimited_capacity && field('capacity', `${t('organizer.form.capacity', 'Nombre de places')} *`, { type: 'number', min: 1, max: 100000 })}
@@ -405,11 +521,19 @@ export default function EventForm({ event = null, onDone, onCancel }) {
             ) : (
               <p className="org-hint">{tr('freeEntryHint', 'Entrée libre : pas d’inscription ni de pointage.')}</p>
             )}
+            <h3>{tr('participation', 'Participation (facultatif)')}</h3>
+            {field('target_audience', tr('targetAudience', 'Public visé'), { maxLength: 255 })}
+            {area('access_conditions', tr('accessConditions', 'Conditions et règles d’accès'))}
+            <div className="org-grid">
+              {field('min_age', tr('minAge', 'Âge minimum'), { type: 'number', min: 0, max: 99 })}
+              {field('registration_deadline', tr('registrationDeadline', 'Date limite d’inscription'), { type: 'datetime-local' })}
+            </div>
+            {!form.is_free && area('refund_policy', tr('refundPolicy', 'Conditions de remboursement'))}
             <h3>{tr('contact', 'Contact (facultatif)')}</h3>
             {field('contact_email', tr('contactEmail', 'E-mail de contact'), { type: 'email', maxLength: 150 })}
             <div className="org-grid">
-              {field('contact_phone', tr('contactPhone', 'Téléphone'), { type: 'tel', placeholder: '+55 11 91234-5678' })}
-              {field('contact_whatsapp', 'WhatsApp', { type: 'tel', placeholder: '+55 11 91234-5678' })}
+              {phoneField('contact_phone', tr('contactPhone', 'Téléphone'))}
+              {phoneField('contact_whatsapp', 'WhatsApp')}
             </div>
           </>
         )}
@@ -441,13 +565,20 @@ export default function EventForm({ event = null, onDone, onCancel }) {
             {err('photo')}
           </div>
           {saved?.id ? (
+            <>
+            {!form.is_free && (
+              <EventTickets eventId={saved.id} currency={form.currency} onError={fileError} />
+            )}
             <EventFiles
               eventId={saved.id}
               status={status}
               photos={saved.photos ?? []}
               onPhotos={photosChanged}
               onError={fileError}
+              isFree={form.is_free}
             />
+            {err('venue_document')}
+            </>
           ) : (
             <p className="org-hint">
               {tr('needDraft', 'Donnez un titre puis enregistrez le brouillon pour ajouter des photos et des justificatifs.')}

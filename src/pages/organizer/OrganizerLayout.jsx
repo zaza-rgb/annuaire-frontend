@@ -1,7 +1,7 @@
 // src/pages/organizer/OrganizerLayout.jsx
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowLeft, Building2, Check, Clock, Lock, LogOut, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Building2, Check, Clock, Lock, LogOut, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import VerificationBanner from '../../components/VerificationBanner.jsx';
@@ -19,16 +19,15 @@ function readUser() {
 
 // Pages ouvertes à un organisateur en attente de validation (le back refuse le reste avec 403 account_pending).
 // Le profil organisateur (GET et PUT /organizer/profile) est ouvert à un compte en attente : il prépare son dossier.
-const PENDING_OPEN = ['/organizer/security', '/organizer/profile'];
+const PENDING_OPEN = ['/organizer/profile'];
 
 // Compte validé mais profil de l'organisation incomplet : seules ces pages restent ouvertes (le reste renvoie vers le profil).
-const PROFILE_OPEN = ['/organizer/profile', '/organizer/security'];
+const PROFILE_OPEN = ['/organizer/profile'];
 
 // Écran affiché à la place des pages bloquées tant que le compte n'est pas validé
 function PendingScreen({ user }) {
   const { t } = useTranslation();
   const emailDone = !!user?.email_verified;
-  const securityDone = !!user?.two_factor_enabled;
   const profileDone = !!user?.profile_complete;
 
   const steps = [
@@ -98,23 +97,6 @@ function PendingScreen({ user }) {
           )}
         </div>
 
-        <div className={`pend-task${securityDone ? ' is-done' : ''}`}>
-          <div className="pend-task-head">
-            <span className="pend-task-icon" aria-hidden="true"><ShieldCheck size={19} /></span>
-            <span className="pend-badge">
-              {securityDone ? t('organizer.pending.done', 'Fait') : t('organizer.pending.optional', 'Facultatif')}
-            </span>
-          </div>
-          <h3>{securityDone ? t('organizer.pending.securityDone', 'Google Authenticator activé') : t('organizer.pending.securityTitle', 'Activer Google Authenticator')}</h3>
-          {!securityDone && (
-            <>
-              <p>{t('organizer.pending.securityText', 'Un code à usage unique protège ta connexion, en plus du code reçu par e-mail.')}</p>
-              <Link className="org-btn org-btn-primary" to="/organizer/security">
-                {t('organizer.pending.goSecurity', 'Ouvrir Sécurité')}
-              </Link>
-            </>
-          )}
-        </div>
       </div>
     </section>
   );
@@ -174,8 +156,6 @@ export default function OrganizerLayout() {
     { to: '/organizer/notifications', end: true, label: t('organizer.nav.notifications', 'Notifications') + (unread ? ` (${unread})` : '') },
     // Profil de l'organisation : page /organizer/profile (ouverte à un compte en attente)
     { to: '/organizer/profile', end: true, label: t('organizer.nav.profile', 'Profil') },
-    // Sécurité : page /organizer/security (Google Authenticator)
-    { to: '/organizer/security', end: true, label: t('organizer.nav.security', 'Sécurité') },
   ];
 
   return (
@@ -223,14 +203,14 @@ export default function OrganizerLayout() {
         {user?.name && (
           <p className="org-welcome">{t('organizer.welcome', 'Bienvenue')}, {user.name}</p>
         )}
-        {/* E-mail à vérifier, Google Authenticator à activer (affiché sur toutes les pages de l'espace organisateur) */}
+        {/* E-mail à vérifier (affiché sur toutes les pages de l'espace organisateur) */}
         <div className="vb-wrap">
           <VerificationBanner />
         </div>
 
         {profileRequired && (
           <p className="org-gate" role="status">
-            {t('organizer.gate.text', 'Ton compte est validé. Complète le profil de ton organisation pour accéder à ton espace.')}
+            {t('organizer.gate.text', 'Complète le profil de ton organisation pour accéder à ton espace.')}
           </p>
         )}
 

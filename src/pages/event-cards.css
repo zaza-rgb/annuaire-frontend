@@ -1,0 +1,6 @@
+.ev-card-img { position: relative; }
+.ev-chip { position: absolute; top: 12px; right: 12px; padding: 5px 12px; border-radius: 999px; background: #e7f4ea; color: #1e6b36; font-size: .8rem; font-weight: 700; }
+.ev-chip.is-paid { background: #4b263c; color: #fff; }
+.ev-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ev-card-actions > * { flex: 1 1 130px; justify-content: center; text-align: center; }
+.ev-card .ev-card-actions .is-off { background: transparent; color: #9a988f; border: 1px solid #e9e4d8; border-radius: 14px; cursor: default; }

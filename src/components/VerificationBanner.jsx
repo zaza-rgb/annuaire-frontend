@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
 import '../two-factor.css';
 
-// Bandeau pour les commerçants et les organisateurs : e-mail à vérifier, Google Authenticator à activer.
+// Bandeau pour les commerçants et les organisateurs : e-mail à vérifier.
 // Il ne s'affiche pas pour les visiteurs ni les particuliers.
 export default function VerificationBanner() {
   const { t } = useTranslation();
@@ -27,9 +27,8 @@ export default function VerificationBanner() {
 
   if (!me || !['merchant', 'organizer'].includes(me.role)) return null;
 
-  const needEmail = me.email_verified === false;
-  const needTwoFactor = me.two_factor_available && !me.second_factor_active;
-  if (!needEmail && !needTwoFactor) return null;
+  const needEmail = me.email_verification_required === true && me.email_verified === false;
+  if (!needEmail) return null;
 
   const resend = async () => {
     setBusy(true);
@@ -50,22 +49,12 @@ export default function VerificationBanner() {
 
   return (
     <div className="vb" role="status">
-      {needEmail && (
-        <div className="vb-item">
-          <span>{note || t('verification.bannerEmail', "Vérifie ton adresse e-mail : un lien de vérification t'a été envoyé.")}</span>
-          <button type="button" className="btn btn-light" onClick={resend} disabled={busy}>
-            {t('verification.resend', 'Renvoyer le lien')}
-          </button>
-        </div>
-      )}
-      {needTwoFactor && (
-        <div className="vb-item">
-          <span>{t('verification.bannerTwoFactor', 'Active Google Authenticator pour sécuriser ton compte.')}</span>
-          <Link className="btn btn-primary" to={`/${me.role}/security`}>
-            {t('verification.activate', 'Activer')}
-          </Link>
-        </div>
-      )}
+      <div className="vb-item">
+        <span>{note || t('verification.bannerEmail', "Vérifie ton adresse e-mail : un lien de vérification t'a été envoyé.")}</span>
+        <button type="button" className="btn btn-light" onClick={resend} disabled={busy}>
+          {t('verification.resend', 'Renvoyer le lien')}
+        </button>
+      </div>
     </div>
   );
 }

@@ -39,3 +39,6 @@ traduction-event-detail/
 Dockerfile
 .dockerignore
 nginx.conf
+*.bak*
+*.avant-*
+!.env.production

@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Clock } from 'lucide-react';
 import api from '../api';
+import PhoneInput from '../components/PhoneInput';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Register() {
   const { t, i18n } = useTranslation();
@@ -154,7 +156,7 @@ export default function Register() {
             </div>
             <div className="field">
               <label htmlFor="phone">{t('auth.register.phone')}</label>
-              <input id="phone" name="phone" placeholder="+55 …" value={form.phone} onChange={handleChange} />
+              <PhoneInput id="phone" value={form.phone} onChange={(phone) => setForm((f) => ({ ...f, phone }))} />
               {err('phone')}
             </div>
           </div>
@@ -162,10 +164,10 @@ export default function Register() {
           <div className="form-grid">
             <div className="field">
               <label htmlFor="password">{t('auth.register.password')}</label>
-              <input
+              <PasswordInput
                 id="password"
                 name="password"
-                type="password"
+                autoComplete="new-password"
                 value={form.password}
                 onChange={handleChange}
               />
@@ -173,10 +175,10 @@ export default function Register() {
             </div>
             <div className="field">
               <label htmlFor="password_confirmation">{t('auth.register.confirm')}</label>
-              <input
+              <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
-                type="password"
+                autoComplete="new-password"
                 value={form.password_confirmation}
                 onChange={handleChange}
               />
@@ -203,14 +205,6 @@ export default function Register() {
                 <option value="organizer">{t('auth.register.typeOrganizer', 'Organisateur d’événements')}</option>
               </select>
               {err('account_type')}
-              {form.account_type === 'organizer' && (
-                <p className="field-hint">
-                  {t(
-                    'auth.register.organizerNote',
-                    'Les comptes organisateurs sont validés par un administrateur avant de pouvoir créer des événements.'
-                  )}
-                </p>
-              )}
             </div>
           </div>
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Login() {
   const { t } = useTranslation();
@@ -17,13 +18,11 @@ export default function Login() {
   const [messageKind, setMessageKind] = useState('error'); // 'error' ou 'info' (compte en attente)
   const [loading, setLoading] = useState(false);
 
-  // Deuxième étape : code reçu par e-mail ou code de Google Authenticator
+  // Deuxième étape : code reçu par e-mail
   const [step, setStep] = useState('credentials'); // 'credentials' ou 'twoFactor'
-  const [method, setMethod] = useState('totp'); // 'email' ou 'totp'
   const [emailHint, setEmailHint] = useState('');
   const [challengeToken, setChallengeToken] = useState('');
   const [code, setCode] = useState('');
-  const [useRecovery, setUseRecovery] = useState(false);
   const [cooldown, setCooldown] = useState(0); // secondes avant de pouvoir renvoyer le code par e-mail
   const [info, setInfo] = useState('');
 
@@ -94,14 +93,11 @@ export default function Login() {
 
       // Double authentification : l'API ne donne pas encore de jeton
       if (res.data.two_factor_required) {
-        const m = res.data.method || 'totp';
-        setMethod(m);
         setEmailHint(res.data.email_hint || '');
         setChallengeToken(res.data.two_factor_token);
         setCode('');
-        setUseRecovery(false);
         setInfo('');
-        setCooldown(m === 'email' ? 60 : 0);
+        setCooldown(60);
         setStep('twoFactor');
         return;
       }
@@ -130,9 +126,10 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const body = { two_factor_token: challengeToken };
-      body[useRecovery ? 'recovery_code' : 'code'] = code.trim();
-      const res = await api.post('/two-factor/challenge', body);
+      const res = await api.post('/two-factor/challenge', {
+        two_factor_token: challengeToken,
+        code: code.trim(),
+      });
       finishLogin(res.data);
     } catch (error) {
       const data = error.response?.data;
@@ -181,20 +178,14 @@ export default function Login() {
   const err = (field) =>
     errors[field] ? <p className="field-error">{errors[field][0]}</p> : null;
 
-  // Étape 2 : code reçu par e-mail ou code de l'application
+  // Étape 2 : code reçu par e-mail
   if (step === 'twoFactor') {
-    const byEmail = method === 'email';
-
     return (
       <div className="page narrow-520">
         <div className="panel big">
           <h2>{t('auth.login.twoFactorTitle', 'Vérification en deux étapes')}</h2>
           <p className="lead">
-            {byEmail
-              ? t('auth.login.emailLead', { email: emailHint, defaultValue: 'Nous avons envoyé un code à 6 chiffres à {{email}}.' })
-              : useRecovery
-                ? t('auth.login.recoveryLead', "Saisis l'un de tes codes de secours.")
-                : t('auth.login.twoFactorLead', 'Saisis le code à 6 chiffres de Google Authenticator.')}
+            {t('auth.login.emailLead', { email: emailHint, defaultValue: 'Nous avons envoyé un code à 6 chiffres à {{email}}.' })}
           </p>
 
           {info && <p className="alert alert-info">{info}</p>}
@@ -207,18 +198,16 @@ export default function Login() {
           <form onSubmit={handleChallenge}>
             <div className="field">
               <label htmlFor="code">
-                {useRecovery
-                  ? t('auth.login.recoveryLabel', 'Code de secours')
-                  : t('auth.login.codeLabel', 'Code')}
+                {t('auth.login.codeLabel', 'Code')}
               </label>
               <input
                 id="code"
                 name="code"
                 autoFocus
                 autoComplete="one-time-code"
-                inputMode={useRecovery ? 'text' : 'numeric'}
-                maxLength={useRecovery ? 32 : 6}
-                placeholder={useRecovery ? 'xxxxx-xxxxx' : '123456'}
+                inputMode="numeric"
+                maxLength={6}
+                placeholder="123456"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />
@@ -231,27 +220,11 @@ export default function Login() {
           </form>
 
           <p className="auth-foot">
-            {byEmail ? (
-              <button type="button" className="btn btn-light" onClick={handleResend} disabled={cooldown > 0}>
-                {cooldown > 0
-                  ? t('auth.login.resendIn', { s: cooldown, defaultValue: 'Renvoyer dans {{s}} s' })
-                  : t('auth.login.resend', 'Renvoyer le code')}
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-light"
-                onClick={() => {
-                  setUseRecovery((v) => !v);
-                  setCode('');
-                  setErrors({});
-                }}
-              >
-                {useRecovery
-                  ? t('auth.login.useApp', "Utiliser l'application")
-                  : t('auth.login.useRecovery', 'Utiliser un code de secours')}
-              </button>
-            )}{' '}
+            <button type="button" className="btn btn-light" onClick={handleResend} disabled={cooldown > 0}>
+              {cooldown > 0
+                ? t('auth.login.resendIn', { s: cooldown, defaultValue: 'Renvoyer dans {{s}} s' })
+                : t('auth.login.resend', 'Renvoyer le code')}
+            </button>{' '}
             <button
               type="button"
               className="btn btn-light"
@@ -294,10 +267,10 @@ export default function Login() {
 
           <div className="field">
             <label htmlFor="password">{t('auth.login.password')}</label>
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
+              autoComplete="current-password"
               placeholder="••••••••"
               value={form.password}
               onChange={handleChange}

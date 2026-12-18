@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import {
   CalendarDays,
   CalendarPlus,
-  CircleHelp,
   Compass,
   Heart,
   House,
@@ -90,7 +89,6 @@ export default function Navbar() {
   };
 
   const cls = ({ isActive }) => (isActive ? 'active' : '');
-  const guideCls = ({ isActive }) => `nav-guide ${isActive ? 'active' : ''}`;
   const close = () => setOpen(false);
 
   return (
@@ -119,17 +117,9 @@ export default function Navbar() {
         <NavLink to="/events" className={cls} onClick={close}>
           <CalendarDays size={16} /> {t('nav.events')}
         </NavLink>
-        <NavLink to="/guide" className={guideCls} onClick={close}>
-          <CircleHelp size={16} /> {t('nav.guide')}
-        </NavLink>
+        {/* Guide : dans le pied de page. Profil et favoris : dans le menu de l'icône du compte */}
         {token && (
           <>
-            <NavLink to="/profile" className={cls} onClick={close}>
-              <UserRound size={16} /> {t('nav.profile')}
-            </NavLink>
-            <NavLink to="/favorites" className={cls} onClick={close}>
-              <Heart size={16} /> {t('favorites.title')}
-            </NavLink>
             <NavLink to="/messages" className={cls} onClick={close}>
               <MessageCircle size={16} /> {t('messages.title')}
             </NavLink>
@@ -189,6 +179,14 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <UserRound size={16} /> {t('nav.profile')}
+                </Link>
+                <Link
+                  to="/favorites"
+                  className="avatar-popover__link"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Heart size={16} /> {t('favorites.title')}
                 </Link>
                 <p className="avatar-popover__ask">{t('nav.logoutQuestion')}</p>
                 <button type="button" className="btn btn-outline" onClick={logout}>

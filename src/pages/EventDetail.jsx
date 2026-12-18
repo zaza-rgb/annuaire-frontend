@@ -1,13 +1,20 @@
+import { confirmDanger } from '../components/dialog';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, Check, Flag, Languages, Link2, Mail, MapPin, MessageCircle, Share2, Users } from 'lucide-react';
+import { money, priceLabel } from './eventPrice';
+import { countryName } from '../components/countryName';
+import { ArrowLeft, Calendar, Check, Flag, Languages, Link2, Mail, MapPin, MessageCircle, Share2, Ticket, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
 import { apiMessage, dateBadge, eventPhotoUrl, formatEventDate, toneClass } from '../eventUtils';
 import TicketCard from '../components/TicketCard';
+import EventRegisterForm from './EventRegisterForm';
+import { HeroSlides, RelatedEvents, useExtras } from './EventExtras';
+import InvitationRequest from './InvitationRequest';
 import '../events.css';
 
 export default function EventDetail() {
+  const isAdmin = JSON.parse(localStorage.getItem('user') || 'null')?.role === 'admin';
   const { id } = useParams();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
@@ -23,6 +30,7 @@ export default function EventDetail() {
   const [showReport, setShowReport] = useState(false);
   const [report, setReport] = useState({ reason: '', message: '' });
   const [copied, setCopied] = useState(false);
+  const [ticketId, setTicketId] = useState(null); // billet en cours de réservation
 
   const loadEvent = useCallback(() => api.get(`/events/${id}`).then((res) => setEvent(res.data)), [id]);
 
@@ -36,6 +44,8 @@ export default function EventDetail() {
       .finally(() => setLoading(false));
   }, [loadEvent]);
 
+  const [showInvite, setShowInvite] = useState(() => new URLSearchParams(window.location.search).has('invitation'));
+  const extras = useExtras(id);
   // Mon inscription éventuelle à cet événement
   useEffect(() => {
     setRegistration(null);
@@ -52,16 +62,10 @@ export default function EventDetail() {
   const fail = (e, fallback) => setFeedback({ type: 'error', text: apiMessage(e, fallback) });
 
   // L'inscription se fait maintenant sur la page du formulaire (/events/:id/register)
- const goToRegister = () => {
-  if (loggedIn) {
-    navigate(`/events/${id}/register`);
-  } else {
-    navigate('/login', { state: { from: `/events/${id}` } });
-  }
-};
+ const goToRegister = () => navigate(`/events/${id}/register`);
 
   const unregister = async () => {
-    if (!window.confirm(t('events.confirmUnregister', 'Te désinscrire de cet événement ?'))) return;
+    if (!(await confirmDanger(t('events.confirmUnregister', 'Te désinscrire de cet événement ?')))) return;
     setBusy(true);
     setFeedback(null);
     try {
@@ -152,7 +156,25 @@ export default function EventDetail() {
     : null;
   const pageUrl = encodeURIComponent(window.location.href);
   const shareText = encodeURIComponent(event.title);
-  const organizerName = event.organizer?.name || '';
+  // Lot H : nom de la structure si l'organisateur en a une, sinon le nom du compte (Entreprise comprise)
+  const organizerName = event.organizer?.organization_name || event.organizer?.name || '';
+  const format = event.format ?? (event.is_online ? 'online' : 'in_person');
+  // Lot I : informations facultatives ; on n'affiche que les lignes remplies
+  const info = event.info ?? {};
+  const dateTime = (v) => formatEventDate(v);
+  const participation = [
+    [t('events.infoAudience', 'Public visé'), info.target_audience],
+    [t('events.infoConditions', 'Conditions et règles d’accès'), info.access_conditions],
+    [t('events.infoMinAge', 'Âge minimum'), info.min_age != null ? t('events.infoMinAgeValue', { age: info.min_age, defaultValue: '{{age}} ans et plus' }) : null],
+    [t('events.infoDeadline', 'Inscription jusqu’au'), info.registration_deadline ? dateTime(info.registration_deadline) : null],
+    [t('events.infoRefund', 'Remboursement'), event.is_free === false ? info.refund_policy : null],
+  ].filter(([, v]) => v);
+  const practical = [
+    [t('events.infoTransport', 'Transport'), info.transport_info],
+    [t('events.infoAccommodation', 'Hébergement'), info.accommodation_info],
+    [t('events.infoCatering', 'Restauration'), info.catering_info],
+    [t('events.infoAccessibility', 'Accessibilité'), info.accessibility_info],
+  ].filter(([, v]) => v);
 
   return (
     <div className="ev">
@@ -168,6 +190,7 @@ export default function EventDetail() {
               className={`ev-banner ${photo ? '' : toneClass(event)}`}
               style={photo ? { backgroundImage: `url(${photo})` } : undefined}
             >
+              <HeroSlides main={photo} photos={extras.photos} />
               {badge && (
                 <div className="ev-badge">
                   <small>{badge.weekday}</small>
@@ -181,6 +204,52 @@ export default function EventDetail() {
               <div className="ev-panel">
                 <h3>{t('events.description', 'Description')}</h3>
                 <p className="ev-desc">{event.description}</p>
+              </div>
+            )}
+
+            {/* Carte du lieu : coordonnées si elles existent, sinon adresse */}
+            {event.format !== 'online' && (hasCoords || event.address) && (
+              <div className="ev-panel">
+                <h3>{t('events.venueMap', 'Lieu')}</h3>
+                <p>{[event.address, event.city].filter(Boolean).join(', ')}</p>
+                <iframe
+                  title={t('events.venueMap', 'Lieu')}
+                  loading="lazy"
+                  style={{ width: '100%', height: 280, border: 0, borderRadius: 12 }}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                    hasCoords
+                      ? `${event.latitude},${event.longitude}`
+                      : [event.address, event.city, event.country_code].filter(Boolean).join(', ')
+                  )}&z=15&output=embed`}
+                />
+              </div>
+            )}
+
+            {/* Lot I : informations facultatives données par l'organisateur */}
+            {info.program && (
+              <div className="ev-panel">
+                <h3>{t('events.infoProgram', 'Programme')}</h3>
+                <p className="ev-desc" style={{ whiteSpace: 'pre-line' }}>{info.program}</p>
+              </div>
+            )}
+            {participation.length > 0 && (
+              <div className="ev-panel">
+                <h3>{t('events.infoConditions', 'Conditions d’accès')}</h3>
+                <ul className="ev-info">
+                  {participation.map(([label, value]) => (
+                    <li key={label}><span><strong>{label}</strong> : {value}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {practical.length > 0 && (
+              <div className="ev-panel">
+                <h3>{t('events.infoPractical', 'Informations pratiques')}</h3>
+                <ul className="ev-info">
+                  {practical.map(([label, value]) => (
+                    <li key={label}><span><strong>{label}</strong> : {value}</span></li>
+                  ))}
+                </ul>
               </div>
             )}
 
@@ -232,17 +301,42 @@ export default function EventDetail() {
                   <small>→ {formatEventDate(event.ends_at)}</small>
                 </span>
               </li>
-              <li>
-                <span className="ico"><MapPin size={17} /></span>
-                <span>
-                  {event.address}, {event.city}{' '}
-                  {mapUrl && (
-                    <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                      ({t('events.seeOnMap', 'voir sur la carte')})
-                    </a>
-                  )}
-                </span>
-              </li>
+              {/* Socle v4 : lieu pour présentiel et hybride, lien pour en ligne et hybride */}
+              {format !== 'online' && (
+                <li>
+                  <span className="ico"><MapPin size={17} /></span>
+                  <span>
+                    {[event.address, event.city, countryName(event.country_code, i18n.language)].filter(Boolean).join(', ')}{' '}
+                    {mapUrl && (
+                      <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                        ({t('events.seeOnMap', 'voir sur la carte')})
+                      </a>
+                    )}
+                    {format === 'hybrid' && (
+                      <>
+                        <br />
+                        <small>{t('events.hybridHint', 'Aussi en ligne')}</small>
+                      </>
+                    )}
+                  </span>
+                </li>
+              )}
+              {format !== 'in_person' && (
+                <li>
+                  <span className="ico"><Link2 size={17} /></span>
+                  <span>
+                    {t('events.formatOnline', 'En ligne')}
+                    {event.online_url && (
+                      <>
+                        {' · '}
+                        <a href={event.online_url} target="_blank" rel="noopener noreferrer">
+                          {t('events.onlineLink', 'lien de l’événement')}
+                        </a>
+                      </>
+                    )}
+                  </span>
+                </li>
+              )}
               {event.languages?.length > 0 && (
                 <li>
                   <span className="ico"><Languages size={17} /></span>
@@ -250,9 +344,17 @@ export default function EventDetail() {
                 </li>
               )}
               <li>
+                <span className="ico"><Ticket size={17} /></span>
+                <span>{priceLabel(event, t, i18n.language)}</span>
+              </li>
+              <li>
                 <span className="ico"><Users size={17} /></span>
                 <span>
-                  {full
+                  {event.registration_required === false
+                    ? t('organizer.eventForm.freeEntry', 'Entrée libre')
+                    : event.unlimited_capacity
+                    ? t('organizer.eventForm.unlimited', 'Places illimitées')
+                    : full
                     ? t('events.full', 'Complet')
                     : t('events.placesOf', {
                         left: event.places_left,
@@ -263,16 +365,55 @@ export default function EventDetail() {
               </li>
             </ul>
 
+            {/* Lot G : billets d'un événement payant */}
+            {event.is_free === false && (
+              <div className="ev-panel" style={{ marginTop: 14 }}>
+                <h3>{t('events.tickets', 'Billets')}</h3>
+                <ul className="ev-tickets">
+                  {(event.tickets ?? []).filter((tk) => tk.on_sale && !tk.sold_out).map((tk) => {
+                    const canBuy = !registration && !isAdmin && !event.is_own && !full;
+                    return (
+                      <li key={tk.id}>
+                        <button type="button" className="ev-ticket" disabled={!canBuy} onClick={() => setTicketId(tk.id)}>
+                          <span className="ev-ticket-name">
+                            <strong>{tk.name}</strong>
+                            {tk.description && <small>{tk.description}</small>}
+                          </span>
+                          <span className="ev-ticket-price">
+                            <strong>{money(tk.price, event.currency, i18n.language)}</strong>
+                            {canBuy && <small>{t('events.reserve', 'Réserver')}</small>}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {!(event.tickets ?? []).some((tk) => tk.on_sale && !tk.sold_out) && (
+                  <p className="queue-meta">{t('events.noTicket', 'Aucun billet en vente')}</p>
+                )}
+              </div>
+            )}
+
             {registration && <TicketCard registration={registration} />}
 
             <div className="ev-actions">
               {registration ? (
-                <button className="ev-btn ev-btn-outline ev-btn-block" disabled={busy} onClick={unregister}>
-                  {t('events.unregister', 'Me désinscrire')}
-                </button>
-              ) : (
+                // Un billet payé ne s'annule pas en ligne
+                event.is_free === false ? null : (
+                  <button className="ev-btn ev-btn-outline ev-btn-block" disabled={busy} onClick={unregister}>
+                    {t('events.unregister', 'Me désinscrire')}
+                  </button>
+                )
+              ) : isAdmin ? null : event.is_own ? (
+                <p className="queue-meta">{t('events.ownEvent', "Tu organises cet événement : tu ne peux pas t'y inscrire.")}</p>
+              ) : event.is_free === false ? null : (
                 <button className="ev-btn ev-btn-orange ev-btn-block" disabled={busy || full} onClick={goToRegister}>
                   {full ? t('events.full', 'Complet') : `${t('events.registerEvent', "S'inscrire à l'événement")}`}
+                </button>
+              )}
+              {event.registration_required !== false && !isAdmin && !event.is_own && (
+                <button type="button" className="ev-btn ev-btn-outline ev-btn-block" onClick={() => setShowInvite(true)}>
+                  {t('invitation.title', 'Demander une invitation')}
                 </button>
               )}
               <button className="ev-btn ev-btn-plum ev-btn-block" disabled={busy} onClick={contactOrganizer}>
@@ -321,11 +462,27 @@ export default function EventDetail() {
                   <span className="ev-avatar">{organizerName.charAt(0).toUpperCase()}</span>
                   {organizerName}
                 </div>
+                {info.official_website && (
+                  <p style={{ marginTop: 8 }}>
+                    <a href={info.official_website} target="_blank" rel="noopener noreferrer">{t('events.infoWebsite', 'Site officiel')}</a>
+                  </p>
+                )}
               </div>
             )}
           </aside>
         </div>
       </div>
+      {/* Gratuit : formulaire de demande seul. Payant : réservation du billet avec la case lettre cochée. */}
+      {showInvite && event.is_free !== false && !event.is_own && !isAdmin && (
+        <InvitationRequest eventId={id} onClose={() => setShowInvite(false)} />
+      )}
+      {showInvite && event.is_free === false && !event.is_own && !isAdmin && ticketId === null && (
+        <EventRegisterForm eventId={id} initialLetter onClose={() => setShowInvite(false)} />
+      )}
+      <RelatedEvents data={extras} />
+      {ticketId !== null && (
+        <EventRegisterForm eventId={id} initialTicket={ticketId} onClose={() => setTicketId(null)} />
+      )}
     </div>
   );
 }

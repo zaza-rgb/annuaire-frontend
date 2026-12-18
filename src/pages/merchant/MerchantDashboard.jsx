@@ -110,7 +110,7 @@ function LineChart({ data }) {
 export default function MerchantDashboard() {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || i18n.language || 'fr';
-  const { unread = 0 } = useOutletContext() || {}; // messages non lus, fournis par MerchantLayout
+  const { unread = 0, profileComplete } = useOutletContext() || {}; // messages non lus, fournis par MerchantLayout
   const [me, setMe] = useState(null);
   const [items, setItems] = useState(null);
   const [details, setDetails] = useState(null);
@@ -162,7 +162,7 @@ export default function MerchantDashboard() {
   const hasRating = business && business.average_rating !== null && business.average_rating !== undefined;
 
   // Bandeau : seulement quand /me répond que le profil n'est pas complet (profile_complete === false)
-  const profileIncomplete = me?.profile_complete === false;
+  const profileIncomplete = profileComplete === false;
 
   if (error) {
     return (
@@ -252,12 +252,20 @@ export default function MerchantDashboard() {
           </h2>
           <p>{t('merchant.home.subtitle')}</p>
           <div className="mh-hero-actions">
-            <Link to={cta.to} className="mh-cta">
-              {!active ? <Store size={20} /> : null}
-              {cta.label}
-              <ArrowRight size={20} />
-            </Link>
-            {approved && (
+            {profileIncomplete ? (
+              <span className="mh-cta" style={{ opacity: 0.5, filter: 'grayscale(1)', cursor: 'not-allowed' }} aria-disabled="true">
+                {!active ? <Store size={20} /> : null}
+                {cta.label}
+                <ArrowRight size={20} />
+              </span>
+            ) : (
+              <Link to={cta.to} className="mh-cta">
+                {!active ? <Store size={20} /> : null}
+                {cta.label}
+                <ArrowRight size={20} />
+              </Link>
+            )}
+            {approved && !profileIncomplete && (
               <Link to={`/merchant/${business.id}/edit`} className="mh-cta-light">
                 {t('merchant.home.ctaEdit')}
               </Link>
